@@ -494,17 +494,131 @@
                     <h1 class="page-title">Services</h1>
                     <div class="breadcrumbs"><a href="dashboard.html">Dashboard</a> / <span>Services</span></div>
                 </div>
-                 <!-- SMMARIA GLOBAL SEARCH BANNER -->
-                  <a href="search engine.html"
-                         class="smmaria-search-banner"
-                     aria-label="Explore SMMARIA Global Search Engine">
+               <!-- SMMARIA PROMOTIONAL BANNER SLIDER -->
+<section class="smmaria-banner-slider" id="smmariaBannerSlider">
 
-                        <img
-                       src="assets/images/smmaria-global-search-banner.jpg"
-                      alt="SMMARIA Global Search Engine"
-                     loading="lazy"
-                     >
-                   </a>
+    <div class="smmaria-banner-track" id="smmariaBannerTrack">
+
+        <!-- FIRST BANNER: GLOBAL SEARCH -->
+        <a href="search engine.html"
+           class="smmaria-banner-slide"
+           aria-label="Explore SMMARIA Global Search Engine">
+
+            <img
+                src="assets/images/smmaria-global-search-banner.jpg"
+                alt="SMMARIA Global Search Engine"
+                loading="eager"
+            >
+        </a>
+
+        <!-- SECOND BANNER: SOCIAL TOOLS -->
+        <a href="social tools.html"
+           class="smmaria-banner-slide"
+           aria-label="Explore SMMARIA Social Tools">
+
+            <img
+                src="assets/images/smmaria-social-tools-banner.jpg"
+                alt="SMMARIA Social Tools"
+                loading="lazy"
+            >
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SMMARIA BANNER SLIDER JAVASCRIPT -->
+<script>
+(function () {
+
+    const slider = document.getElementById("smmariaBannerSlider");
+    const track = document.getElementById("smmariaBannerTrack");
+
+    if (!slider || !track) return;
+
+    const slides = track.querySelectorAll(".smmaria-banner-slide");
+
+    if (slides.length < 2) return;
+
+    let currentSlide = 0;
+    let autoplay = null;
+
+    const interval = 5000;
+
+    function showSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+
+        track.style.transform =
+            `translateX(-${currentSlide * 100}%)`;
+    }
+
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    function startAutoplay() {
+        stopAutoplay();
+
+        if (window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches) return;
+
+        autoplay = setInterval(nextSlide, interval);
+    }
+
+    function stopAutoplay() {
+        if (autoplay) {
+            clearInterval(autoplay);
+            autoplay = null;
+        }
+    }
+
+    // Pause when user hovers over the banner
+    slider.addEventListener("mouseenter", stopAutoplay);
+    slider.addEventListener("mouseleave", startAutoplay);
+
+    // Pause when browser tab is hidden
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            stopAutoplay();
+        } else {
+            startAutoplay();
+        }
+    });
+
+    // Manual mobile swipe
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    slider.addEventListener("touchstart", function (event) {
+        touchStartX = event.changedTouches[0].screenX;
+        stopAutoplay();
+    }, { passive: true });
+
+    slider.addEventListener("touchend", function (event) {
+        touchEndX = event.changedTouches[0].screenX;
+
+        const difference = touchStartX - touchEndX;
+
+        if (Math.abs(difference) > 45) {
+            if (difference > 0) {
+                nextSlide();
+            } else {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        startAutoplay();
+
+    }, { passive: true });
+
+    // Start from the first banner
+    showSlide(0);
+    startAutoplay();
+
+})();
+</script>
                 <!-- Search & Category Filter -->
                 <div class="card filter-card">
                     <div class="filter-grid">
