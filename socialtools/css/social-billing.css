@@ -1,0 +1,75 @@
+/* Social Tools token balance and transaction UI */
+
+.st-token-card__side .st-token-price strong { white-space: nowrap; }
+
+.st-token-stats > div {
+  min-width: 78px;
+}
+
+.st-sidebar-wallet .widget-balance__btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+/* Transaction list styles for markup inserted by the JS */
+.st-transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.st-transaction-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 2px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.st-transaction-row:last-child { border-bottom: 0; }
+
+.st-transaction-row strong {
+  display: block;
+  color: #263246;
+  font-size: 12px;
+}
+
+.st-transaction-row small {
+  display: block;
+  margin-top: 4px;
+  color: #8792a2;
+  font-size: 10px;
+}
+
+.st-transaction-amount {
+  color: #263246;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.st-transaction-amount.credit { color: #169b5a; }
+.st-transaction-amount.debit { color: #d97706; }
+
+.st-billing-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 21px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: #edf9f1;
+  color: #16834c;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.st-billing-status.pending { background: #fff6e5; color: #a86d0c; }
+.st-billing-status.failed { background: #fff0f0; color: #c62828; }
+
+@media (max-width: 520px) {
+  .st-token-stats { gap: 15px 20px; }
+}

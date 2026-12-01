@@ -1,0 +1,201 @@
+/* Token purchase and invoice dialogs — matches .st-modal markup */
+
+.st-modal[hidden] { display: none !important; }
+
+.st-modal:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.st-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,18,33,.66);
+  backdrop-filter: blur(2px);
+}
+
+.st-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 510px);
+  max-height: min(88vh, 760px);
+  overflow: auto;
+  border: 1px solid #e5e9f0;
+  border-radius: 16px;
+  background: #fff;
+  color: #202a3a;
+  box-shadow: 0 25px 80px rgba(0,0,0,.25);
+  animation: st-dialog-in .18s ease-out;
+}
+
+@keyframes st-dialog-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.st-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 19px 21px;
+  border-bottom: 1px solid #e8ebf0;
+}
+
+.st-modal__header h2 {
+  margin: 6px 0 0;
+  color: #202a3a;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.st-modal__close {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e2e6ed;
+  border-radius: 9px;
+  background: #f7f8fa;
+  color: #687487;
+  cursor: pointer;
+}
+
+.st-modal__close:hover { color: #172b49; background: #eef1f5; }
+
+.st-modal__body { padding: 21px; }
+
+.st-purchase-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid #f2dfbd;
+  border-radius: 10px;
+  background: #fff8eb;
+}
+
+.st-purchase-info span { color: #8a6a34; font-size: 10px; font-weight: 750; }
+.st-purchase-info strong { color: #a86d0c; font-size: 17px; font-weight: 850; }
+.st-purchase-info small { color: #887b66; font-size: 10px; line-height: 1.5; }
+
+.st-modal__body > label {
+  display: block;
+  margin-bottom: 7px;
+  color: #344054;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+#st-purchase-amount {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #dce2ea;
+  border-radius: 8px;
+  outline: 0;
+  background: #fff;
+  color: #202a3a;
+  font-size: 14px;
+}
+
+#st-purchase-amount:focus {
+  border-color: #e5aa3c;
+  box-shadow: 0 0 0 3px rgba(239,169,46,.12);
+}
+
+.st-purchase-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin: 10px 0 17px;
+}
+
+.st-purchase-presets button {
+  min-height: 34px;
+  border: 1px solid #e1e6ed;
+  border-radius: 7px;
+  background: #f8f9fb;
+  color: #536074;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.st-purchase-presets button:hover {
+  border-color: #e8b04d;
+  background: #fff8eb;
+  color: #a86d0c;
+}
+
+.st-purchase-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 13px;
+  border: 1px solid #e8ebf0;
+  border-radius: 9px;
+  background: #fafbfc;
+}
+
+.st-purchase-summary > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e9edf2;
+}
+
+.st-purchase-summary > div:last-child { border-bottom: 0; }
+.st-purchase-summary span { color: #758094; font-size: 11px; }
+.st-purchase-summary strong { color: #202a3a; font-size: 12px; font-weight: 800; }
+
+.st-purchase-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #c62828;
+  font-size: 11px;
+}
+
+.st-confirm-purchase {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.st-modal-footnote {
+  margin: 11px 0 0;
+  color: #8a94a3;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.st-invoice-list .st-empty-inline {
+  justify-content: center;
+  min-height: 90px;
+  color: #7b8798;
+}
+
+@media (max-width: 520px) {
+  .st-modal:not([hidden]) { align-items: flex-end; padding: 0; }
+  .st-modal__dialog { width: 100%; max-height: 91vh; border-radius: 16px 16px 0 0; }
+  .st-modal__header, .st-modal__body { padding: 17px; }
+  .st-purchase-presets { grid-template-columns: repeat(2, 1fr); }
+}
