@@ -296,4 +296,46 @@ html[data-theme="dark"] .balance-card__amount { color: #fff; }
         border-radius: 6px;
     }
 }
+/* SMMARIA BANNER SLIDER - FIXED IDENTICAL SIZE */
+
+.smmaria-banner-slider {
+    width: 100%;
+    aspect-ratio: 3.86 / 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    margin: 20px 0;
+    background: #08164a;
+}
+
+.smmaria-banner-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 650ms ease-in-out;
+}
+
+.smmaria-banner-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: hidden;
+}
+
+.smmaria-banner-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Keep exactly the same proportional size on mobile */
+@media (max-width: 600px) {
+    .smmaria-banner-slider {
+        aspect-ratio: 3.86 / 1;
+        border-radius: 12px;
+    }
+}
 
