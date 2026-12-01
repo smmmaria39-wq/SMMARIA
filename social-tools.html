@@ -1,0 +1,1985 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <title>Social Tools | SMMARIA</title>
+
+    <meta name="description" content="SMMARIA Social Tools - Your all-in-one social media toolkit for Instagram, TikTok, YouTube, Facebook, Telegram, WhatsApp and X.">
+    <meta name="author" content="SMMARIA">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- EXISTING SHARED SMMARIA CSS -->
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/cards.css">
+    <link rel="stylesheet" href="assets/css/buttons.css">
+    <link rel="stylesheet" href="assets/css/forms.css">
+    <link rel="stylesheet" href="assets/css/tables.css">
+    <link rel="stylesheet" href="assets/css/modal.css">
+    <link rel="stylesheet" href="assets/css/notifications.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- NEW SOCIAL TOOLS CSS -->
+    <link rel="stylesheet" href="socialtools/css/socialtools.css">
+    <link rel="stylesheet" href="socialtools/css/social-responsive.css">
+    <link rel="stylesheet" href="socialtools/css/social-skeleton.css">
+    <link rel="stylesheet" href="socialtools/css/social-modals.css">
+    <link rel="stylesheet" href="socialtools/css/social-billing.css">
+</head>
+
+<body data-page="social-tools">
+
+<div class="app-container">
+
+<!-- =========================================
+     SMMARIA SOCIAL TOOLS SIDEBAR
+========================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- SIDEBAR HEADER -->
+    <div class="sidebar__header">
+
+        <a href="social-tools.html" class="sidebar__logo">
+            <span class="logo-text">SMM<span class="text-gold">MARIA</span></span>
+        </a>
+
+        <button
+            class="sidebar__collapse-btn"
+            id="collapse-btn"
+            type="button"
+            aria-label="Collapse Sidebar"
+        >
+            <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+            >
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+
+    </div>
+
+
+    <!-- =====================================
+         WORKSPACE SWITCHER
+    ====================================== -->
+
+    <div class="st-workspace-switch">
+
+        <div class="st-workspace-label">
+            CURRENT WORKSPACE
+        </div>
+
+        <button
+            type="button"
+            class="st-workspace-button"
+            id="workspace-switch"
+            data-workspace-switch
+            aria-label="Switch workspace"
+        >
+
+            <span class="st-workspace-button__icon">
+                <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <rect x="3" y="3" width="8" height="8" rx="2"></rect>
+                    <rect x="13" y="3" width="8" height="8" rx="2"></rect>
+                    <rect x="13" y="13" width="8" height="8" rx="2"></rect>
+                    <rect x="3" y="13" width="8" height="8" rx="2"></rect>
+                </svg>
+            </span>
+
+            <span class="st-workspace-button__text">
+                <strong>Social Tools</strong>
+                <small>Switch workspace</small>
+            </span>
+
+            <svg
+                class="st-workspace-chevron"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+            >
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+
+        </button>
+
+    </div>
+
+
+    <!-- =====================================
+         SOCIAL TOOLS NAVIGATION
+    ====================================== -->
+
+    <nav class="sidebar__nav st-sidebar-nav">
+
+        <ul class="sidebar__menu">
+
+            <!-- OVERVIEW -->
+            <li class="sidebar__item active">
+
+                <a
+                    href="#overview"
+                    class="sidebar__link"
+                    data-st-section="overview"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+
+                    <span class="link-text">Overview</span>
+                </a>
+
+            </li>
+
+
+            <!-- INSTAGRAM -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#instagram"
+                    class="sidebar__link"
+                    data-st-category="instagram"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <circle cx="18" cy="6" r="1"></circle>
+                    </svg>
+
+                    <span class="link-text">Instagram</span>
+                </a>
+
+            </li>
+
+
+            <!-- TIKTOK -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#tiktok"
+                    class="sidebar__link"
+                    data-st-category="tiktok"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="M14 3v11.5a4.5 4.5 0 1 1-4-4.47"></path>
+                        <path d="M14 3c.5 3 2.5 5 5 5"></path>
+                    </svg>
+
+                    <span class="link-text">TikTok</span>
+                </a>
+
+            </li>
+
+
+            <!-- YOUTUBE -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#youtube"
+                    class="sidebar__link"
+                    data-st-category="youtube"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+                        <path d="m10 9 5 3-5 3z"></path>
+                    </svg>
+
+                    <span class="link-text">YouTube</span>
+                </a>
+
+            </li>
+
+
+            <!-- FACEBOOK -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#facebook"
+                    class="sidebar__link"
+                    data-st-category="facebook"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="M15 3h-3a5 5 0 0 0-5 5v3H4v4h3v6h4v-6h4l1-4h-5V8a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+
+                    <span class="link-text">Facebook</span>
+                </a>
+
+            </li>
+
+
+            <!-- TELEGRAM -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#telegram"
+                    class="sidebar__link"
+                    data-st-category="telegram"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="m22 2-7 20-4-9-9-4z"></path>
+                        <path d="M22 2 11 13"></path>
+                    </svg>
+
+                    <span class="link-text">Telegram</span>
+                </a>
+
+            </li>
+
+
+            <!-- WHATSAPP -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#whatsapp"
+                    class="sidebar__link"
+                    data-st-category="whatsapp"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"></path>
+                        <path d="M9 9c1 3 3 5 6 6"></path>
+                    </svg>
+
+                    <span class="link-text">WhatsApp</span>
+                </a>
+
+            </li>
+
+
+            <!-- X / TWITTER -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#twitter"
+                    class="sidebar__link"
+                    data-st-category="twitter"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="M4 4 20 20M20 4 4 20"></path>
+                    </svg>
+
+                    <span class="link-text">X / Twitter</span>
+                </a>
+
+            </li>
+
+
+            <!-- UNIVERSAL TOOLS -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#universal"
+                    class="sidebar__link"
+                    data-st-category="universal"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="M12 3v18M3 12h18"></path>
+                        <circle cx="12" cy="12" r="9"></circle>
+                    </svg>
+
+                    <span class="link-text">Universal Tools</span>
+                </a>
+
+            </li>
+
+
+            <!-- AI TOOLS -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#ai-tools"
+                    class="sidebar__link"
+                    data-st-category="ai"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="M12 3 14 9l6 3-6 2-2 7-2-7-6-2 6-3z"></path>
+                    </svg>
+
+                    <span class="link-text">AI Tools</span>
+
+                    <span class="badge badge--notification">AI</span>
+                </a>
+
+            </li>
+
+
+            <!-- DIVIDER -->
+            <li class="sidebar__item sidebar__item--divider">
+                <span class="sidebar__section-label">MY WORKSPACE</span>
+            </li>
+
+
+            <!-- FAVORITES -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#favorites"
+                    class="sidebar__link"
+                    data-st-section="favorites"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"></path>
+                    </svg>
+
+                    <span class="link-text">My Favorites</span>
+                </a>
+
+            </li>
+
+
+            <!-- RECENT TOOLS -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#recent"
+                    class="sidebar__link"
+                    data-st-section="recent"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M12 7v5l3 2"></path>
+                    </svg>
+
+                    <span class="link-text">Recent Tools</span>
+                </a>
+
+            </li>
+
+
+            <!-- TOKEN HISTORY -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#token-history"
+                    class="sidebar__link"
+                    data-st-section="token-history"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                        <path d="M16 2v4M8 2v4M3 10h18M8 14h3"></path>
+                    </svg>
+
+                    <span class="link-text">Token History</span>
+                </a>
+
+            </li>
+
+
+            <!-- SETTINGS -->
+            <li class="sidebar__item">
+
+                <a
+                    href="#settings"
+                    class="sidebar__link"
+                    data-st-section="settings"
+                >
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5v.2h-4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1-2.8-2.8.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3v-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1 2.8-2.8.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3h4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1 2.8 2.8-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1h.2v4h-.2a1.7 1.7 0 0 0-1.5 1z"></path>
+                    </svg>
+
+                    <span class="link-text">Settings</span>
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- =====================================
+         SOCIAL TOOLS SIDEBAR WIDGETS
+    ====================================== -->
+
+    <div class="sidebar__widgets">
+
+
+        <!-- SOCIAL TOOLS TOKEN BALANCE -->
+        <div class="sidebar__widget st-sidebar-wallet">
+
+            <span class="sidebar__widget-label">
+                Social Tools Balance
+            </span>
+
+            <div class="st-sidebar-wallet__balance">
+
+                <strong id="st-sidebar-token-balance">--</strong>
+
+                <span>tokens</span>
+
+            </div>
+
+            <button
+                type="button"
+                class="widget-balance__btn"
+                data-open-purchase
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path d="M12 5v14M5 12h14"></path>
+                </svg>
+
+                Buy Tokens
+            </button>
+
+        </div>
+
+
+        <!-- TOKEN PRICING -->
+        <div class="sidebar__widget">
+
+            <span class="sidebar__widget-label">
+
+                <svg
+                    class="widget-label__icon"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+
+                Token Pricing
+
+            </span>
+
+            <div class="st-sidebar-pricing">
+
+                <strong>1,000 tokens = $1</strong>
+
+                <small>500 welcome tokens for new users</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- HELP & SUPPORT -->
+        <div
+            class="sidebar__widget"
+            data-widget-section="help"
+        >
+
+            <span class="sidebar__widget-label">
+
+                <svg
+                    class="widget-label__icon"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+
+                Help & Support
+
+            </span>
+
+
+            <div class="widget-help">
+
+                <!-- LIVE CHAT -->
+                <a
+                    href="support.html"
+                    class="widget-help__btn widget-help__btn--chat"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+
+                    Live Chat
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+<!-- =========================================
+     END SOCIAL TOOLS SIDEBAR
+========================================== -->
+
+        <div class="sidebar__footer">
+            <a href="login.html" class="sidebar__link sidebar__link--logout"
+               onclick="handleLogout()">
+                <svg class="icon" viewBox="0 0 24 24" width="18" height="18"
+                     fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span class="link-text">Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN WRAPPER
+    ========================================== -->
+    <div class="main-wrapper">
+
+        <!-- EXISTING SMMARIA HEADER -->
+        <header class="navbar">
+
+            <div class="navbar__left">
+
+                <button class="navbar__toggle" id="mobile-menu-toggle"
+                        aria-label="Open Menu">
+                    <svg viewBox="0 0 24 24" width="24" height="24"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+
+                <div class="navbar__search st-navbar-search">
+                    <svg viewBox="0 0 24 24" width="18" height="18"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+
+                    <input type="search"
+                           id="st-global-search"
+                           placeholder="Search social media tools..."
+                           class="navbar__search-input"
+                           aria-label="Search social media tools">
+                </div>
+
+            </div>
+
+            <div class="navbar__right">
+
+                <div class="navbar__balance">
+                    <span class="balance-label">SMMARIA Balance:</span>
+                    <span class="balance-amount text-gold" data-widget="balance-value">0.00</span>
+                </div>
+
+                <a href="notifications.html"
+                   class="navbar__icon-btn"
+                   id="notif-btn"
+                   aria-label="Notifications"
+                   style="position:relative;">
+
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </a>
+
+                <button class="navbar__icon-btn"
+                        id="theme-toggle"
+                        aria-label="Toggle Dark Mode">
+
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <div class="navbar__profile">
+                    <div class="avatar">..</div>
+                    <div class="profile__info">
+                        <span class="profile__name">Guest</span>
+                        <span class="profile__role">User</span>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+
+        <!-- =========================================
+             SOCIAL TOOLS PAGE CONTENT
+        ========================================== -->
+        <main class="content-area st-content" id="page-content">
+
+            <!-- PAGE INTRO -->
+            <section class="st-hero" id="overview">
+
+                <div class="st-hero__content">
+
+                    <div class="st-eyebrow">
+                        <span class="st-eyebrow__dot"></span>
+                        SMMARIA DIGITAL WORKSPACE
+                    </div>
+
+                    <h1>Social Tools <span class="text-gold">Workspace</span></h1>
+
+                    <p>
+                        Everything you need to create, analyze and optimize
+                        your social media presence, all in one place.
+                    </p>
+
+                    <div class="st-hero__actions">
+
+                        <button type="button" class="btn btn--primary"
+                                data-scroll-tools>
+                            <svg viewBox="0 0 24 24" width="18" height="18"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            Explore Tools
+                        </button>
+
+                        <button type="button" class="btn btn--outline"
+                                data-open-purchase>
+                            <svg viewBox="0 0 24 24" width="18" height="18"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                <path d="M2 10h20"></path>
+                            </svg>
+                            Buy Tokens
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="st-hero__visual" aria-hidden="true">
+                    <div class="st-hero-orbit st-hero-orbit--one"></div>
+                    <div class="st-hero-orbit st-hero-orbit--two"></div>
+                    <div class="st-hero-center">
+                        <svg viewBox="0 0 24 24" width="48" height="48"
+                             fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- TOKEN WALLET -->
+            <section class="st-token-section" id="st-token-wallet">
+
+                <div class="st-token-card">
+
+                    <div class="st-token-card__main">
+
+                        <div class="st-token-heading">
+                            <span class="st-token-icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <path d="M8 12h8M12 8v8"></path>
+                                </svg>
+                            </span>
+
+                            <div>
+                                <span class="st-token-label">YOUR SOCIAL TOOLS BALANCE</span>
+                                <h2><span id="st-token-balance">--</span> <small>tokens</small></h2>
+                            </div>
+                        </div>
+
+                        <div class="st-token-stats">
+                            <div>
+                                <span>Purchased</span>
+                                <strong id="st-token-purchased">--</strong>
+                            </div>
+
+                            <div>
+                                <span>Used</span>
+                                <strong id="st-token-used">--</strong>
+                            </div>
+
+                            <div>
+                                <span>Welcome reward</span>
+                                <strong id="st-token-reward">--</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="st-token-card__side">
+
+                        <div class="st-token-price">
+                            <span>Token price</span>
+                            <strong>1,000 = $1</strong>
+                            <small>500 free tokens for new users</small>
+                        </div>
+
+                        <button type="button" class="btn btn--primary"
+                                data-open-purchase>
+                            <svg viewBox="0 0 24 24" width="18" height="18"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                            Purchase Tokens
+                        </button>
+
+                        <button type="button" class="st-text-button"
+                                data-open-invoices>
+                            <svg viewBox="0 0 24 24" width="16" height="16"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <path d="M14 2v6h6M8 13h8M8 17h8"></path>
+                            </svg>
+                            View transactions
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p class="st-wallet-note">
+                    <svg viewBox="0 0 24 24" width="15" height="15"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 11v5M12 7h.01"></path>
+                    </svg>
+                    Token purchases are paid for using your existing SMMARIA wallet.
+                    Your Social Tools balance is separate from Global Search.
+                </p>
+
+            </section>
+
+
+            <!-- QUICK ACCESS -->
+            <section class="st-section">
+
+                <div class="st-section-heading">
+                    <div>
+                        <span class="st-section-kicker">GET STARTED</span>
+                        <h2>Explore your workspace</h2>
+                        <p>Choose a platform or discover tools for everyday tasks.</p>
+                    </div>
+                </div>
+
+                <div class="st-platform-grid">
+
+                    <button type="button" class="st-platform-card"
+                            data-st-category="instagram">
+                        <span class="st-platform-icon st-instagram">
+                            <svg viewBox="0 0 24 24" width="25" height="25"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <circle cx="18" cy="6" r="1"></circle>
+                            </svg>
+                        </span>
+                        <strong>Instagram</strong>
+                        <small>Profile, bio and engagement tools</small>
+                        <span class="st-platform-arrow">Explore →</span>
+                    </button>
+
+                    <button type="button" class="st-platform-card"
+                            data-st-category="tiktok">
+                        <span class="st-platform-icon st-tiktok">
+                            <svg viewBox="0 0 24 24" width="25" height="25"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 3v11.5a4.5 4.5 0 1 1-4-4.47"></path>
+                                <path d="M14 3c.5 3 2.5 5 5 5"></path>
+                            </svg>
+                        </span>
+                        <strong>TikTok</strong>
+                        <small>Creator and video tools</small>
+                        <span class="st-platform-arrow">Explore →</span>
+                    </button>
+
+                    <button type="button" class="st-platform-card"
+                            data-st-category="youtube">
+                        <span class="st-platform-icon st-youtube">
+                            <svg viewBox="0 0 24 24" width="25" height="25"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+                                <path d="m10 9 5 3-5 3z"></path>
+                            </svg>
+                        </span>
+                        <strong>YouTube</strong>
+                        <small>Channel and video optimization</small>
+                        <span class="st-platform-arrow">Explore →</span>
+                    </button>
+
+                    <button type="button" class="st-platform-card"
+                            data-st-category="facebook">
+                        <span class="st-platform-icon st-facebook">
+                            <svg viewBox="0 0 24 24" width="25" height="25"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 3h-3a5 5 0 0 0-5 5v3H4v4h3v6h4v-6h4l1-4h-5V8a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </span>
+                        <strong>Facebook</strong>
+                        <small>Page and content tools</small>
+                        <span class="st-platform-arrow">Explore →</span>
+                    </button>
+
+                    <button type="button" class="st-platform-card"
+                            data-st-category="telegram">
+                        <span class="st-platform-icon st-telegram">
+                            <svg viewBox="0 0 24 24" width="25" height="25"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m22 2-7 20-4-9-9-4z"></path>
+                                <path d="M22 2 11 13"></path>
+                            </svg>
+                        </span>
+                        <strong>Telegram</strong>
+                        <small>Channel and messaging tools</small>
+                        <span class="st-platform-arrow">Explore →</span>
+                    </button>
+
+                    <button type="button" class="st-platform-card"
+                            data-st-category="whatsapp">
+                        <span class="st-platform-icon st-whatsapp">
+                            <svg viewBox="0 0 24 24" width="25" height="25"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"></path>
+                            </svg>
+                        </span>
+                        <strong>WhatsApp</strong>
+                        <small>Links and business utilities</small>
+                        <span class="st-platform-arrow">Explore →</span>
+                    </button>
+
+                    <button type="button" class="st-platform-card"
+                            data-st-category="twitter">
+                        <span class="st-platform-icon st-twitter">
+                            <svg viewBox="0 0 24 24" width="25" height="25"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4 20 20M20 4 4 20"></path>
+                            </svg>
+                        </span>
+                        <strong>X / Twitter</strong>
+                        <small>Profile and post tools</small>
+                        <span class="st-platform-arrow">Explore →</span>
+                    </button>
+
+                    <button type="button" class="st-platform-card"
+                            data-st-category="universal">
+                        <span class="st-platform-icon st-universal">
+                            <svg viewBox="0 0 24 24" width="25" height="25"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M12 3v18M3 12h18"></path>
+                            </svg>
+                        </span>
+                        <strong>Universal Tools</strong>
+                        <small>Tools for every platform</small>
+                        <span class="st-platform-arrow">Explore →</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- TOOL DIRECTORY -->
+            <section class="st-section" id="st-tools">
+
+                <div class="st-section-heading st-tools-heading">
+                    <div>
+                        <span class="st-section-kicker">TOOL DIRECTORY</span>
+                        <h2>Discover social tools</h2>
+                        <p>Find the right tool for your next task.</p>
+                    </div>
+
+                    <div class="st-tool-count">
+                        <strong id="st-tool-count">15+</strong>
+                        <span>Available tools</span>
+                    </div>
+                </div>
+
+                <!-- SEARCH -->
+                <div class="st-tool-search">
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+
+                    <input type="search"
+                           id="st-tool-search"
+                           placeholder="Search tools by name or function..."
+                           autocomplete="off">
+
+                    <button type="button" id="st-clear-search"
+                            aria-label="Clear search">
+                        <svg viewBox="0 0 24 24" width="17" height="17"
+                             fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m18 6-12 12M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- CATEGORY FILTERS -->
+                <div class="st-filter-row" id="st-category-filters">
+
+                    <button type="button" class="st-filter active"
+                            data-filter="all">
+                        <svg viewBox="0 0 24 24" width="15" height="15"
+                             fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        All Tools
+                    </button>
+
+                    <button type="button" class="st-filter" data-filter="instagram">Instagram</button>
+                    <button type="button" class="st-filter" data-filter="tiktok">TikTok</button>
+                    <button type="button" class="st-filter" data-filter="youtube">YouTube</button>
+                    <button type="button" class="st-filter" data-filter="facebook">Facebook</button>
+                    <button type="button" class="st-filter" data-filter="telegram">Telegram</button>
+                    <button type="button" class="st-filter" data-filter="whatsapp">WhatsApp</button>
+                    <button type="button" class="st-filter" data-filter="twitter">X / Twitter</button>
+                    <button type="button" class="st-filter" data-filter="universal">Universal</button>
+                    <button type="button" class="st-filter" data-filter="ai">AI Tools</button>
+
+                </div>
+
+
+                <!-- POPULAR TOOLS -->
+                <div class="st-tool-subheading">
+                    <div>
+                        <h3>Popular tools</h3>
+                        <p>Useful tools to get you started.</p>
+                    </div>
+
+                    <button type="button" class="st-view-all"
+                            data-filter="all">
+                        View all
+                        <svg viewBox="0 0 24 24" width="16" height="16"
+                             fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M13 6l6 6-6 6"></path>
+                        </svg>
+                    </button>
+                </div>
+
+
+                <!-- TOOL CARDS: JS REGISTRY CAN POPULATE OR ENHANCE THESE -->
+                <div class="st-tool-grid" id="st-tool-grid">
+
+                    <article class="st-tool-card"
+                             data-tool-id="username-checker"
+                             data-category="universal"
+                             data-search="username availability social media">
+
+                        <div class="st-tool-card__top">
+                            <span class="st-tool-card__icon">
+                                <svg viewBox="0 0 24 24" width="23" height="23"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="10" cy="10" r="7"></circle>
+                                    <path d="m15 15 6 6M7 10h6"></path>
+                                </svg>
+                            </span>
+
+                            <button type="button" class="st-favorite-btn"
+                                    data-favorite="username-checker"
+                                    aria-label="Add Username Checker to favorites">
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <span class="st-tool-category">UNIVERSAL</span>
+                        <h3>Username Checker</h3>
+                        <p>Check username availability across supported social platforms.</p>
+
+                        <div class="st-tool-card__footer">
+                            <span class="st-tool-cost" data-tool-cost="username-checker">Token cost varies</span>
+                            <button type="button" class="st-open-tool"
+                                    data-open-tool="username-checker">
+                                Open Tool
+                                <svg viewBox="0 0 24 24" width="15" height="15"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+
+                    <article class="st-tool-card"
+                             data-tool-id="engagement-calculator"
+                             data-category="universal"
+                             data-search="engagement rate calculator likes comments views">
+
+                        <div class="st-tool-card__top">
+                            <span class="st-tool-card__icon">
+                                <svg viewBox="0 0 24 24" width="23" height="23"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 3v18h18"></path>
+                                    <path d="m7 14 4-4 4 3 6-7"></path>
+                                </svg>
+                            </span>
+
+                            <button type="button" class="st-favorite-btn"
+                                    data-favorite="engagement-calculator"
+                                    aria-label="Add Engagement Calculator to favorites">
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <span class="st-tool-category">ANALYTICS</span>
+                        <h3>Engagement Calculator</h3>
+                        <p>Calculate engagement rates using likes, comments and followers.</p>
+
+                        <div class="st-tool-card__footer">
+                            <span class="st-tool-cost">Token cost varies</span>
+                            <button type="button" class="st-open-tool"
+                                    data-open-tool="engagement-calculator">
+                                Open Tool
+                                <svg viewBox="0 0 24 24" width="15" height="15"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+
+                    <article class="st-tool-card"
+                             data-tool-id="hashtag-generator"
+                             data-category="instagram"
+                             data-search="instagram hashtag generator">
+
+                        <div class="st-tool-card__top">
+                            <span class="st-tool-card__icon">
+                                <svg viewBox="0 0 24 24" width="23" height="23"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 9h14M4 15h14M11 3 8 21M17 3l-3 18"></path>
+                                </svg>
+                            </span>
+
+                            <button type="button" class="st-favorite-btn"
+                                    data-favorite="hashtag-generator"
+                                    aria-label="Add Hashtag Generator to favorites">
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <span class="st-tool-category">INSTAGRAM</span>
+                        <h3>Hashtag Generator</h3>
+                        <p>Generate relevant hashtags for your social media content.</p>
+
+                        <div class="st-tool-card__footer">
+                            <span class="st-tool-cost">Token cost varies</span>
+                            <button type="button" class="st-open-tool"
+                                    data-open-tool="hashtag-generator">
+                                Open Tool
+                                <svg viewBox="0 0 24 24" width="15" height="15"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+
+                    <article class="st-tool-card"
+                             data-tool-id="caption-generator"
+                             data-category="ai"
+                             data-search="ai caption generator social media">
+
+                        <div class="st-tool-card__top">
+                            <span class="st-tool-card__icon">
+                                <svg viewBox="0 0 24 24" width="23" height="23"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 3 14 9l6 3-6 2-2 7-2-7-6-2 6-3z"></path>
+                                </svg>
+                            </span>
+
+                            <button type="button" class="st-favorite-btn"
+                                    data-favorite="caption-generator"
+                                    aria-label="Add Caption Generator to favorites">
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <span class="st-tool-category">AI TOOLS</span>
+                        <h3>AI Caption Generator</h3>
+                        <p>Create engaging captions for your social media posts.</p>
+
+                        <div class="st-tool-card__footer">
+                            <span class="st-tool-cost">Token cost varies</span>
+                            <button type="button" class="st-open-tool"
+                                    data-open-tool="caption-generator">
+                                Open Tool
+                                <svg viewBox="0 0 24 24" width="15" height="15"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+
+                    <article class="st-tool-card"
+                             data-tool-id="bio-generator"
+                             data-category="universal"
+                             data-search="social media bio generator">
+
+                        <div class="st-tool-card__top">
+                            <span class="st-tool-card__icon">
+                                <svg viewBox="0 0 24 24" width="23" height="23"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="8" r="4"></circle>
+                                    <path d="M4 21a8 8 0 0 1 16 0"></path>
+                                </svg>
+                            </span>
+
+                            <button type="button" class="st-favorite-btn"
+                                    data-favorite="bio-generator"
+                                    aria-label="Add Bio Generator to favorites">
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <span class="st-tool-category">UNIVERSAL</span>
+                        <h3>Social Bio Generator</h3>
+                        <p>Create professional profile bios for your social accounts.</p>
+
+                        <div class="st-tool-card__footer">
+                            <span class="st-tool-cost">Token cost varies</span>
+                            <button type="button" class="st-open-tool"
+                                    data-open-tool="bio-generator">
+                                Open Tool
+                                <svg viewBox="0 0 24 24" width="15" height="15"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+
+                    <article class="st-tool-card"
+                             data-tool-id="youtube-tags"
+                             data-category="youtube"
+                             data-search="youtube video tag generator seo">
+
+                        <div class="st-tool-card__top">
+                            <span class="st-tool-card__icon">
+                                <svg viewBox="0 0 24 24" width="23" height="23"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m20 13-7 7-10-10V3h7z"></path>
+                                    <circle cx="7.5" cy="7.5" r="1"></circle>
+                                </svg>
+                            </span>
+
+                            <button type="button" class="st-favorite-btn"
+                                    data-favorite="youtube-tags"
+                                    aria-label="Add YouTube Tag Generator to favorites">
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <span class="st-tool-category">YOUTUBE</span>
+                        <h3>YouTube Tag Generator</h3>
+                        <p>Generate relevant tags to help organize and optimize videos.</p>
+
+                        <div class="st-tool-card__footer">
+                            <span class="st-tool-cost">Token cost varies</span>
+                            <button type="button" class="st-open-tool"
+                                    data-open-tool="youtube-tags">
+                                Open Tool
+                                <svg viewBox="0 0 24 24" width="15" height="15"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+
+                    <article class="st-tool-card"
+                             data-tool-id="whatsapp-link"
+                             data-category="whatsapp"
+                             data-search="whatsapp click to chat link generator">
+
+                        <div class="st-tool-card__top">
+                            <span class="st-tool-card__icon">
+                                <svg viewBox="0 0 24 24" width="23" height="23"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"></path>
+                                    <path d="M9 9c1 3 3 5 6 6"></path>
+                                </svg>
+                            </span>
+
+                            <button type="button" class="st-favorite-btn"
+                                    data-favorite="whatsapp-link"
+                                    aria-label="Add WhatsApp Link Generator to favorites">
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <span class="st-tool-category">WHATSAPP</span>
+                        <h3>WhatsApp Link Generator</h3>
+                        <p>Create click-to-chat links for your WhatsApp number.</p>
+
+                        <div class="st-tool-card__footer">
+                            <span class="st-tool-cost">Token cost varies</span>
+                            <button type="button" class="st-open-tool"
+                                    data-open-tool="whatsapp-link">
+                                Open Tool
+                                <svg viewBox="0 0 24 24" width="15" height="15"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+
+                    <article class="st-tool-card"
+                             data-tool-id="qr-generator"
+                             data-category="universal"
+                             data-search="qr code generator social media links">
+
+                        <div class="st-tool-card__top">
+                            <span class="st-tool-card__icon">
+                                <svg viewBox="0 0 24 24" width="23" height="23"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="3" width="7" height="7"></rect>
+                                    <rect x="3" y="14" width="7" height="7"></rect>
+                                    <path d="M14 14h3v3h-3zM20 14v2M14 20h2M20 20v1"></path>
+                                </svg>
+                            </span>
+
+                            <button type="button" class="st-favorite-btn"
+                                    data-favorite="qr-generator"
+                                    aria-label="Add QR Generator to favorites">
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <span class="st-tool-category">UNIVERSAL</span>
+                        <h3>QR Code Generator</h3>
+                        <p>Create QR codes for links, profiles and contact information.</p>
+
+                        <div class="st-tool-card__footer">
+                            <span class="st-tool-cost">Token cost varies</span>
+                            <button type="button" class="st-open-tool"
+                                    data-open-tool="qr-generator">
+                                Open Tool
+                                <svg viewBox="0 0 24 24" width="15" height="15"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+
+                    <article class="st-tool-card"
+                             data-tool-id="tiktok-earnings"
+                             data-category="tiktok"
+                             data-search="tiktok creator earnings estimator">
+
+                        <div class="st-tool-card__top">
+                            <span class="st-tool-card__icon">
+                                <svg viewBox="0 0 24 24" width="23" height="23"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v20M17 5H9a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8H6"></path>
+                                </svg>
+                            </span>
+
+                            <button type="button" class="st-favorite-btn"
+                                    data-favorite="tiktok-earnings"
+                                    aria-label="Add TikTok Earnings Estimator to favorites">
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <span class="st-tool-category">TIKTOK</span>
+                        <h3>TikTok Earnings Estimator</h3>
+                        <p>Explore estimated creator earnings using your video metrics.</p>
+
+                        <div class="st-tool-card__footer">
+                            <span class="st-tool-cost">Token cost varies</span>
+                            <button type="button" class="st-open-tool"
+                                    data-open-tool="tiktok-earnings">
+                                Open Tool
+                                <svg viewBox="0 0 24 24" width="15" height="15"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+
+                    <article class="st-tool-card"
+                             data-tool-id="content-calendar"
+                             data-category="universal"
+                             data-search="social media content calendar planner">
+
+                        <div class="st-tool-card__top">
+                            <span class="st-tool-card__icon">
+                                <svg viewBox="0 0 24 24" width="23" height="23"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                                    <path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 17h2"></path>
+                                </svg>
+                            </span>
+
+                            <button type="button" class="st-favorite-btn"
+                                    data-favorite="content-calendar"
+                                    aria-label="Add Content Calendar to favorites">
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <span class="st-tool-category">UNIVERSAL</span>
+                        <h3>Content Calendar</h3>
+                        <p>Organize and plan your upcoming social media content.</p>
+
+                        <div class="st-tool-card__footer">
+                            <span class="st-tool-cost">Token cost varies</span>
+                            <button type="button" class="st-open-tool"
+                                    data-open-tool="content-calendar">
+                                Open Tool
+                                <svg viewBox="0 0 24 24" width="15" height="15"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+
+
+                <!-- EMPTY SEARCH STATE -->
+                <div class="st-empty-state" id="st-empty-state" hidden>
+                    <svg viewBox="0 0 24 24" width="42" height="42"
+                         fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+
+                    <h3>No tools found</h3>
+                    <p>Try another search term or select a different category.</p>
+
+                    <button type="button" class="btn btn--outline"
+                            data-reset-filters>
+                        Clear filters
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- RECENTLY USED -->
+            <section class="st-section st-secondary-section" id="recent">
+
+                <div class="st-section-heading">
+                    <div>
+                        <span class="st-section-kicker">YOUR ACTIVITY</span>
+                        <h2>Recently used tools</h2>
+                        <p>Quickly return to tools you've used before.</p>
+                    </div>
+
+                    <button type="button" class="st-view-all"
+                            data-view-recent>
+                        View history →
+                    </button>
+                </div>
+
+                <div class="st-activity-panel" id="st-recent-tools">
+                    <div class="st-empty-inline">
+                        <span class="st-empty-inline__icon">
+                            <svg viewBox="0 0 24 24" width="23" height="23"
+                                 fill="none" stroke="currentColor" stroke-width="1.7">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M12 7v5l3 2"></path>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <strong>No recent tools yet</strong>
+                            <p>Your recently used tools will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- FAVORITES -->
+            <section class="st-section st-secondary-section" id="favorites">
+
+                <div class="st-section-heading">
+                    <div>
+                        <span class="st-section-kicker">QUICK ACCESS</span>
+                        <h2>Your favorite tools</h2>
+                        <p>Keep your most useful tools close at hand.</p>
+                    </div>
+                </div>
+
+                <div class="st-activity-panel" id="st-favorite-tools">
+                    <div class="st-empty-inline">
+                        <span class="st-empty-inline__icon">
+                            <svg viewBox="0 0 24 24" width="23" height="23"
+                                 fill="none" stroke="currentColor" stroke-width="1.7">
+                                <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"></path>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <strong>No favorites saved</strong>
+                            <p>Use the star icon on a tool to add it to favorites.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- TOOL WORKSPACE -->
+            <section class="st-section st-tool-workspace" id="st-tool-workspace" hidden>
+
+                <div class="st-workspace-header">
+                    <button type="button" class="st-back-button"
+                            data-close-tool>
+                        <svg viewBox="0 0 24 24" width="18" height="18"
+                             fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                        </svg>
+                        Back to tools
+                    </button>
+
+                    <span class="st-workspace-status">
+                        <span></span>
+                        TOOL WORKSPACE
+                    </span>
+                </div>
+
+                <div id="st-tool-workspace-content">
+                    <!-- Selected tool interface is rendered here by socialtools.js -->
+                </div>
+
+            </section>
+
+
+            <!-- TOKEN HISTORY -->
+            <section class="st-section st-secondary-section"
+                     id="token-history"
+                     hidden>
+
+                <div class="st-section-heading">
+                    <div>
+                        <span class="st-section-kicker">BILLING</span>
+                        <h2>Token transactions</h2>
+                        <p>Review your Social Tools purchases and usage.</p>
+                    </div>
+
+                    <button type="button" class="btn btn--outline btn--sm"
+                            data-open-invoices>
+                        <svg viewBox="0 0 24 24" width="17" height="17"
+                             fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4v6h6M20 20v-6h-6"></path>
+                            <path d="M5 15a8 8 0 0 0 13 3l2-2M19 9A8 8 0 0 0 6 6L4 8"></path>
+                        </svg>
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="st-activity-panel" id="st-token-transactions">
+                    <div class="st-empty-inline">
+                        <span class="st-empty-inline__icon">
+                            <svg viewBox="0 0 24 24" width="23" height="23"
+                                 fill="none" stroke="currentColor" stroke-width="1.7">
+                                <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                                <path d="M16 2v4M8 2v4M3 10h18"></path>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <strong>Transaction history</strong>
+                            <p>Your token purchases and usage will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- SETTINGS -->
+            <section class="st-section st-secondary-section"
+                     id="settings"
+                     hidden>
+
+                <div class="st-section-heading">
+                    <div>
+                        <span class="st-section-kicker">PREFERENCES</span>
+                        <h2>Social Tools settings</h2>
+                        <p>Manage your Social Tools workspace preferences.</p>
+                    </div>
+                </div>
+
+                <div class="st-activity-panel">
+                    <div class="st-empty-inline">
+                        <span class="st-empty-inline__icon">
+                            <svg viewBox="0 0 24 24" width="23" height="23"
+                                 fill="none" stroke="currentColor" stroke-width="1.7">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5v.2h-4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1-2.8-2.8.1-.1a1.7 1.7 0 0 0 .3-1.8"></path>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <strong>Workspace preferences</strong>
+                            <p>Additional settings will be available here.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- AI TOOLS SECTION -->
+            <section class="st-section st-secondary-section"
+                     id="ai-tools"
+                     hidden>
+
+                <div class="st-section-heading">
+                    <div>
+                        <span class="st-section-kicker">ARTIFICIAL INTELLIGENCE</span>
+                        <h2>AI-powered tools</h2>
+                        <p>Creative assistants for your social media workflow.</p>
+                    </div>
+                </div>
+
+                <div class="st-ai-banner">
+                    <div class="st-ai-banner__icon">
+                        <svg viewBox="0 0 24 24" width="32" height="32"
+                             fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"></path>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3>Your AI content assistant</h3>
+                        <p>Generate captions, bios, hashtags and content ideas.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- GLOBAL NOTIFICATION AREA -->
+            <div id="st-notification-area" aria-live="polite"></div>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <p class="footer__text">© 2026 SMMARIA. All rights reserved.</p>
+
+                <div class="footer__links">
+                    <a href="terms.html">Terms</a>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================
+         PURCHASE TOKENS MODAL
+    ========================================== -->
+    <div class="st-modal" id="st-purchase-modal"
+         role="dialog" aria-modal="true"
+         aria-labelledby="st-purchase-title"
+         hidden>
+
+        <div class="st-modal__backdrop" data-close-modal></div>
+
+        <div class="st-modal__dialog">
+
+            <div class="st-modal__header">
+                <div>
+                    <span class="st-section-kicker">SOCIAL TOOLS WALLET</span>
+                    <h2 id="st-purchase-title">Purchase tokens</h2>
+                </div>
+
+                <button type="button" class="st-modal__close"
+                        data-close-modal aria-label="Close">
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m18 6-12 12M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="st-modal__body">
+
+                <div class="st-purchase-info">
+                    <span>Social Tools pricing</span>
+                    <strong>1,000 tokens = $1 USD</strong>
+                    <small>Payment is deducted from your existing SMMARIA wallet.</small>
+                </div>
+
+                <label for="st-purchase-amount">Choose token amount</label>
+
+                <input type="number"
+                       id="st-purchase-amount"
+                       min="1000"
+                       step="1000"
+                       value="1000"
+                       placeholder="Enter token amount">
+
+                <div class="st-purchase-presets">
+                    <button type="button" data-token-preset="1000">1,000</button>
+                    <button type="button" data-token-preset="5000">5,000</button>
+                    <button type="button" data-token-preset="10000">10,000</button>
+                    <button type="button" data-token-preset="50000">50,000</button>
+                </div>
+
+                <div class="st-purchase-summary">
+                    <div>
+                        <span>Tokens</span>
+                        <strong id="st-purchase-token-display">1,000</strong>
+                    </div>
+
+                    <div>
+                        <span>Amount to pay</span>
+                        <strong id="st-purchase-cost">$1.00</strong>
+                    </div>
+
+                    <div>
+                        <span>SMMARIA wallet balance</span>
+                        <strong id="st-purchase-wallet-balance">--</strong>
+                    </div>
+                </div>
+
+                <p class="st-purchase-error" id="st-purchase-error" hidden></p>
+
+                <button type="button" class="btn btn--primary st-confirm-purchase"
+                        id="st-confirm-purchase">
+                    <svg viewBox="0 0 24 24" width="18" height="18"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                        <path d="M2 10h20"></path>
+                    </svg>
+                    Confirm Purchase
+                </button>
+
+                <p class="st-modal-footnote">
+                    Purchases are processed securely by the Social Tools backend.
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================================
+         INVOICES MODAL
+    ========================================== -->
+    <div class="st-modal" id="st-invoices-modal"
+         role="dialog" aria-modal="true"
+         aria-labelledby="st-invoices-title"
+         hidden>
+
+        <div class="st-modal__backdrop" data-close-modal></div>
+
+        <div class="st-modal__dialog">
+
+            <div class="st-modal__header">
+                <div>
+                    <span class="st-section-kicker">ACCOUNT ACTIVITY</span>
+                    <h2 id="st-invoices-title">Token transactions</h2>
+                </div>
+
+                <button type="button" class="st-modal__close"
+                        data-close-modal aria-label="Close">
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m18 6-12 12M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="st-modal__body">
+                <div id="st-invoice-list" class="st-invoice-list">
+                    <div class="st-empty-inline">
+                        <strong>Loading transactions...</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- MOBILE BOTTOM NAVIGATION - PRESERVED -->
+    <nav class="mobile-nav">
+
+        <a href="dashboard.html" class="mobile-nav__link">
+            <svg viewBox="0 0 24 24" width="22" height="22"
+                 fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="services.html" class="mobile-nav__link">
+            <svg viewBox="0 0 24 24" width="22" height="22"
+                 fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Services</span>
+        </a>
+
+        <a href="orders.html" class="mobile-nav__link">
+            <svg viewBox="0 0 24 24" width="22" height="22"
+                 fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"></path>
+                <polyline points="9 11 12 14 15 11"></polyline>
+                <line x1="12" y1="2" x2="12" y2="14"></line>
+            </svg>
+            <span>Orders</span>
+        </a>
+
+        <a href="wallet.html" class="mobile-nav__link">
+            <svg viewBox="0 0 24 24" width="22" height="22"
+                 fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+            <span>Wallet</span>
+        </a>
+
+        <a href="updates.html" class="mobile-nav__link">
+            <svg viewBox="0 0 24 24" width="22" height="22"
+                 fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"></path>
+                <path d="M8 9h8M8 13h5M8 17h3M2 11h4"></path>
+            </svg>
+            <span>Updates</span>
+        </a>
+
+    </nav>
+
+
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+</div>
+
+<script type="module" src="assets/j/app.js"></script>
+</body>
+
+<!-- ONLY JAVASCRIPT ENTRY POINT -->
+<script type="module" src="socialtools/js/socialtools.js"></script>
+
+</body>
+</html>
