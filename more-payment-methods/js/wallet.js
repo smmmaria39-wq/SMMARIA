@@ -1,48 +1,243 @@
-import { CONFIG } from "./config.js";
-import { authHeaders, getAuthToken } from "./auth.js";
 
-async function getJson(url) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), CONFIG.REQUEST_TIMEOUT_MS);
-  try {
-    const res = await fetch(url, { headers: authHeaders({ Accept: "application/json" }), signal: controller.signal });
-    if (res.status === 401) { localStorage.removeItem(CONFIG.AUTH_TOKEN_KEY); location.href = "login.html"; throw new Error("Session expired. Sign in again."); }
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.message || data.error || `Request failed (${res.status})`);
-    return data;
-  } finally { clearTimeout(timer); }
+import { api } from "../../assets/utils/api.js";
+import { getAuthToken } from "./auth.js";
+
+const money = value =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD"
+  }).format(Number(value) || 0);
+
+const escapeHtml = value =>
+  String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+
+function responseData(response) {
+  return response?.data ?? response ?? {};
 }
-const money = n => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(n) || 0);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+function getTransactions(walletData, paymentsResponse) {
+  if (Array.isArray(walletData?.transactions)) {
+    return walletData.transactions;
+  }
+
+  const payments = responseData(paymentsResponse);
+
+  if (Array.isArray(payments)) return payments;
+  if (Array.isArray(payments?.payments)) return payments.payments;
+  if (Array.isArray(payments?.transactions)) return payments.transactions;
+  if (Array.isArray(payments?.data)) return payments.data;
+
+  return [];
+}
 
 export async function loadWallet() {
-  if (!getAuthToken()) throw new Error("Not signed in.");
-  const [walletData, txData] = await Promise.all([
-    getJson(CONFIG.MAIN_API_BASE_URL + CONFIG.WALLET_ENDPOINT),
-    getJson(CONFIG.MAIN_API_BASE_URL + CONFIG.TRANSACTIONS_ENDPOINT).catch(() => null)
+  if (!getAuthToken()) {
+    throw new Error("Not signed in.");
+  }
+
+  // Use the same API helper as the main SMMARIA frontend.
+  const [
+    profileResult,
+    walletResult,
+    paymentsResult
+  ] = await Promise.allSettled([
+    api.getMe(),
+    api.getWallet(),
+    api.getPayments()
   ]);
-  const wallet = walletData?.data?.wallet || walletData?.wallet || walletData?.data || walletData || {};
-  const user = wallet.user || wallet.profile || walletData.user || {};
-  const name = user.name || user.fullName || user.username || "SMMARIA User";
-  document.getElementById("userName").textContent = name;
-  document.getElementById("userEmail").textContent = user.email || "";
-  document.getElementById("userAvatar").textContent = name.trim().charAt(0).toUpperCase();
-  document.getElementById("walletBalance").textContent = money(wallet.balance ?? wallet.walletBalance ?? 0);
-  const list = txData?.data?.payments || txData?.data?.transactions || txData?.payments || txData?.transactions || (Array.isArray(txData?.data) ? txData.data : []);
-  renderTransactions(list);
-  return wallet;
+
+  const profile = profileResult.status === "fulfilled"
+    ? responseData(profileResult.value)
+    : {};
+
+  const wallet = walletResult.status === "fulfilled"
+    ? responseData(walletResult.value)
+    : {};
+
+  const balance =
+    wallet.balance ??
+    wallet.walletBalance ??
+    wallet.availableBalance ??
+    profile.balance ??
+    profile.walletBalance ??
+    profile.availableBalance;
+
+  const name =
+    profile.name ||
+    profile.fullName ||
+    profile.username ||
+    wallet.user?.name ||
+    wallet.user?.username ||
+    "SMMARIA User";
+
+  const email =
+    profile.email ||
+    wallet.user?.email ||
+    "";
+
+  const nameElement = document.getElementById("userName");
+  const emailElement = document.getElementById("userEmail");
+  const avatarElement = document.getElementById("userAvatar");
+  const balanceElement = document.getElementById("walletBalance");
+
+  if (nameElement) {
+    nameElement.textContent = name;
+  }
+
+  if (emailElement) {
+    emailElement.textContent = email;
+  }
+
+  if (avatarElement) {
+    avatarElement.textContent =
+      name.trim().charAt(0).toUpperCase();
+  }
+
+  if (balanceElement) {
+    balanceElement.textContent =
+      balance !== undefined &&
+      balance !== null &&
+      Number.isFinite(Number(balance))
+        ? money(balance)
+        : "Unavailable";
+  }
+
+  const transactions = getTransactions(
+    wallet,
+    paymentsResult.status === "fulfilled"
+      ? paymentsResult.value
+      : null
+  );
+
+  renderTransactions(transactions);
+
+  // A history endpoint failure should not prevent
+  // a successfully retrieved balance from displaying.
+  if (
+    walletResult.status === "rejected" &&
+    profileResult.status === "rejected"
+  ) {
+    throw walletResult.reason ||
+      profileResult.reason ||
+      new Error("Unable to load your SMMARIA wallet.");
+  }
+
+  if (
+    balance === undefined ||
+    balance === null ||
+    !Number.isFinite(Number(balance))
+  ) {
+    throw new Error(
+      walletResult.status === "rejected"
+        ? walletResult.reason?.message ||
+          "Unable to retrieve wallet balance."
+        : "The wallet response did not include a balance."
+    );
+  }
+
+  if (
+    paymentsResult.status === "rejected" &&
+    !Array.isArray(wallet.transactions)
+  ) {
+    renderTransactionError(
+      paymentsResult.reason?.message ||
+      "Unable to load recent transactions."
+    );
+  }
+
+  return {
+    ...wallet,
+    balance: Number(balance),
+    user: profile
+  };
 }
+
 function renderTransactions(items) {
-  const el = document.getElementById("transactionList");
-  if (!items?.length) { el.innerHTML = '<p class="empty">No recent transactions found.</p>'; return; }
-  el.innerHTML = items.slice(0, 8).map(item => {
-    const status = String(item.status || "pending").toLowerCase();
-    const rawDate = item.createdAt || item.timestamp || item.date;
-    const date = rawDate ? new Date(typeof rawDate === "number" && rawDate < 1e12 ? rawDate * 1000 : rawDate).toLocaleString() : "Date unavailable";
-    return `<div class="transaction"><div><b>${esc(item.description || item.method || item.gateway || item.type || "Wallet transaction")}</b><small>${esc(date)}</small></div><div class="tx-right"><b>${money(item.amount ?? item.totalCreditUSD)}</b><small class="status-${esc(status)}">${esc(status)}</small></div></div>`;
+  const element = document.getElementById("transactionList");
+
+  if (!element) return;
+
+  if (!Array.isArray(items) || items.length === 0) {
+    element.innerHTML =
+      '<p class="empty">No recent transactions found.</p>';
+    return;
+  }
+
+  element.innerHTML = items.slice(0, 8).map(item => {
+    const status = String(
+      item.status || "pending"
+    ).toLowerCase();
+
+    const rawDate =
+      item.createdAt ||
+      item.date ||
+      item.timestamp;
+
+    const date = rawDate
+      ? new Date(
+          typeof rawDate === "number" && rawDate < 1e12
+            ? rawDate * 1000
+            : rawDate
+        ).toLocaleString()
+      : "Date unavailable";
+
+    const amount =
+      item.amount ??
+      item.amountUSD ??
+      item.totalCreditUSD ??
+      item.totalCredit ??
+      0;
+
+    return `
+      <article class="transaction">
+        <div>
+          <b>${escapeHtml(
+            item.description ||
+            item.method ||
+            item.gateway ||
+            item.type ||
+            "Wallet transaction"
+          )}</b>
+          <small>${escapeHtml(date)}</small>
+        </div>
+
+        <div class="tx-right">
+          <b>${money(amount)}</b>
+          <small class="status-${escapeHtml(status)}">
+            ${escapeHtml(status)}
+          </small>
+        </div>
+      </article>
+    `;
   }).join("");
 }
+
+function renderTransactionError(message) {
+  const element = document.getElementById("transactionList");
+
+  if (!element) return;
+
+  element.innerHTML =
+    `<p class="empty error">${escapeHtml(message)}</p>`;
+}
+
 export function showWalletError(error) {
-  document.getElementById("walletBalance").textContent = "Unavailable";
-  document.getElementById("transactionList").innerHTML = `<p class="empty error">${esc(error.message || "Unable to load wallet.")}</p>`;
+  const balanceElement =
+    document.getElementById("walletBalance");
+
+  if (balanceElement) {
+    balanceElement.textContent = "Unavailable";
+  }
+
+  renderTransactionError(
+    error?.message || "Unable to load wallet."
+  );
+
+  console.error("[SMMARIA wallet]", error);
 }
