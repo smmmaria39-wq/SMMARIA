@@ -499,7 +499,6 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="#F4B342" stroke-width="2" style="height: 24px; width: 24px; margin-bottom: 5px;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
                         <div style="font-weight: 600; font-size: 14px;">Other Methods</div>
                     </label>
-
                    
                 </div>
             </div>
@@ -810,98 +809,228 @@
     </div>
 </div>
 
-<!-- Script to populate and search payment methods -->
+<!-- INFINITEPAY SUPPORTED PAYMENT METHODS -->
 <script>
-    // List of global payment methods. 
-    // 'status: active' means it's currently integrated. 'status: coming_soon' means it's pending API integration.
+    // Payment methods supported by InfinitePay
     const allPaymentMethods = [
-        { name: "MTN Mobile Money", region: "Uganda/Africa", status: "active", methodId: "mtn", icon: "📱" },
-        { name: "Airtel Money", region: "Uganda/Africa", status: "active", methodId: "airtel", icon: "📱" },
-        { name: "Binance Pay", region: "Global", status: "active", methodId: "binance", icon: "🟡" },
-        { name: "Visa / Mastercard", region: "Global", status: "active", methodId: "card", icon: "💳" },
-        
-        // --- Coming Soon ---
-        { name: "PayPal", region: "Global", status: "coming_soon", methodId: "paypal", icon: "🅿️" },
-        { name: "Bitcoin (BTC)", region: "Crypto", status: "coming_soon", methodId: "btc", icon: "₿" },
-        { name: "Ethereum (ETH)", region: "Crypto", status: "coming_soon", methodId: "eth", icon: "Ξ" },
-        { name: "USDT (TRC20)", region: "Crypto", status: "coming_soon", methodId: "usdt_trc20", icon: "₮" },
-        { name: "M-Pesa", region: "Kenya/Tanzania", status: "coming_soon", methodId: "mpesa", icon: "📱" },
-        { name: "MoMo", region: "Ghana/Cameroon", status: "coming_soon", methodId: "momo", icon: "📱" },
-        { name: "Apple Pay", region: "Global", status: "coming_soon", methodId: "apple_pay", icon: "🍎" },
-        { name: "Google Pay", region: "Global", status: "coming_soon", methodId: "google_pay", icon: "🇬" },
-        { name: "Skrill", region: "Global", status: "coming_soon", methodId: "skrill", icon: " 💳" },
-        { name: "Neteller", region: "Global", status: "coming_soon", methodId: "neteller", icon: " 💳" },
-        { name: "Alipay", region: "China", status: "coming_soon", methodId: "alipay", icon: "🇨🇳" },
-        { name: "WeChat Pay", region: "China", status: "coming_soon", methodId: "wechat", icon: "🇨🇳" },
-        { name: "UPI", region: "India", status: "coming_soon", methodId: "upi", icon: "🇮🇳" },
-        { name: "Pix", region: "Brazil", status: "coming_soon", methodId: "pix", icon: "🇧🇷" },
-        { name: "OXXO", region: "Mexico", status: "coming_soon", methodId: "oxxo", icon: "🇲🇽" },
-        { name: "SEPA Bank Transfer", region: "Europe", status: "coming_soon", methodId: "sepa", icon: "🏦" },
-        { name: "iDEAL", region: "Netherlands", status: "coming_soon", methodId: "ideal", icon: "🇳🇱" },
-        { name: "Sofort", region: "Germany", status: "coming_soon", methodId: "sofort", icon: "🇩🇪" },
-        { name: "GCash", region: "Philippines", status: "coming_soon", methodId: "gcash", icon: "🇵🇭" }
+        {
+            name: "Cash App",
+            region: "Global",
+            status: "gateway_supported",
+            methodId: "cashapp",
+            icon: "💵"
+        },
+        {
+            name: "Cash App Personal",
+            region: "Global",
+            status: "gateway_supported",
+            methodId: "ecashapp",
+            icon: "💵"
+        },
+        {
+            name: "Zelle",
+            region: "United States",
+            status: "gateway_supported",
+            methodId: "zelle",
+            icon: "💜"
+        },
+        {
+            name: "Bitcoin Pay",
+            region: "Crypto",
+            status: "gateway_supported",
+            methodId: "btcpay",
+            icon: "₿"
+        },
+        {
+            name: "PayPal",
+            region: "Global",
+            status: "gateway_supported",
+            methodId: "paypal",
+            icon: "🅿️"
+        },
+        {
+            name: "Apple Pay",
+            region: "Global",
+            status: "gateway_supported",
+            methodId: "applepay",
+            icon: "🍎"
+        },
+        {
+            name: "Google Pay",
+            region: "Global",
+            status: "gateway_supported",
+            methodId: "googlepay",
+            icon: "🇬"
+        },
+        {
+            name: "Visa / Mastercard",
+            region: "Global",
+            status: "gateway_supported",
+            methodId: "card",
+            icon: "💳"
+        },
+        {
+            name: "Chime",
+            region: "United States",
+            status: "gateway_supported",
+            methodId: "chime",
+            icon: "🏦"
+        }
     ];
-    
-    const paymentListContainer = document.getElementById('countryListContainer');
-    const paymentSearchInput = document.getElementById('countrySearchInput');
-    
-    // Sort methods alphabetically
-    allPaymentMethods.sort((a, b) => a.name.localeCompare(b.name));
-    
-    // Function to render the list
+
+    const paymentListContainer =
+        document.getElementById('countryListContainer');
+
+    const paymentSearchInput =
+        document.getElementById('countrySearchInput');
+
+    // Sort payment methods alphabetically
+    allPaymentMethods.sort((a, b) =>
+        a.name.localeCompare(b.name)
+    );
+
+    // Redirect to the independent payment page
+    function openPaymentMethod(method) {
+        const params = new URLSearchParams({
+            method: method.methodId,
+            name: method.name
+        });
+
+        window.location.href =
+            `more-payment-methods.html?${params.toString()}`;
+    }
+
+    // Render payment methods
     function renderPaymentMethods(methods) {
+
+        if (!paymentListContainer) return;
+
         if (methods.length === 0) {
-            paymentListContainer.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 20px;">Payment method not found.</p>';
+            paymentListContainer.innerHTML = `
+                <p style="
+                    text-align:center;
+                    color:var(--text-muted);
+                    padding:20px;
+                ">
+                    Payment method not found.
+                </p>
+            `;
             return;
         }
-        
+
         paymentListContainer.innerHTML = methods.map(method => {
-            const badgeClass = method.status === 'active' ? 'badge--success' : 'badge--warning';
-            const badgeText = method.status === 'active' ? 'Active' : 'Coming Soon';
-            const iconHtml = method.icon ? `<span style="font-size: 18px; margin-right: 10px;">${method.icon}</span>` : '';
-            
-            return `<div data-method-id="${method.methodId}" data-status="${method.status}" style="padding: 12px 10px; border-bottom: 1px solid var(--border-color); color: var(--text-primary); font-weight: 500; font-size: 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background 0.2s;">
-                        <div style="display: flex; align-items: center; gap: 5px;">
-                            ${iconHtml}
-                            <div>
-                                <div>${method.name}</div>
-                                <small style="font-size: 11px; color: var(--text-muted);">${method.region}</small>
-                            </div>
+
+            return `
+                <div
+                    data-method-id="${method.methodId}"
+                    style="
+                        padding:12px 10px;
+                        border-bottom:1px solid var(--border-color);
+                        color:var(--text-primary);
+                        font-weight:500;
+                        font-size:14px;
+                        display:flex;
+                        align-items:center;
+                        justify-content:space-between;
+                        cursor:pointer;
+                        transition:background 0.2s;
+                    "
+                    role="button"
+                    tabindex="0"
+                    aria-label="Select ${method.name}"
+                >
+
+                    <div style="
+                        display:flex;
+                        align-items:center;
+                        gap:10px;
+                    ">
+
+                        <span style="font-size:20px;">
+                            ${method.icon}
+                        </span>
+
+                        <div>
+                            <div>${method.name}</div>
+
+                            <small style="
+                                font-size:11px;
+                                color:var(--text-muted);
+                            ">
+                                ${method.region}
+                            </small>
                         </div>
-                        <span class="badge ${badgeClass}" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">${badgeText}</span>
-                    </div>`;
+
+                    </div>
+
+                    <span class="badge badge--success"
+                        style="
+                            font-size:10px;
+                            text-transform:uppercase;
+                            letter-spacing:0.5px;
+                        ">
+                        Supported
+                    </span>
+
+                </div>
+            `;
+
         }).join('');
-        
-        // Attach click listeners to "Coming Soon" items
-        document.querySelectorAll('#countryListContainer > div').forEach(item => {
-            item.addEventListener('click', (e) => {
-                const status = e.currentTarget.getAttribute('data-status');
-                const methodId = e.currentTarget.getAttribute('data-method-id');
-                const methodName = e.currentTarget.querySelector('div > div > div').innerText;
-                
-                if (status === 'coming_soon') {
-                    showToast(`${methodName} is coming soon! We are working to add this payment method.`, 'info');
-                } else {
-                    // In the future, you can hook this up to your wallet.js 
-                    // e.g., selectPaymentMethod(methodId)
-                    showToast(`${methodName} is already available in the deposit section below!`, 'success');
-                }
+
+        // Attach selection events
+        paymentListContainer
+            .querySelectorAll('[data-method-id]')
+            .forEach(item => {
+
+                const selectMethod = () => {
+
+                    const method = allPaymentMethods.find(
+                        m => m.methodId ===
+                        item.getAttribute('data-method-id')
+                    );
+
+                    if (method) {
+                        openPaymentMethod(method);
+                    }
+                };
+
+                item.addEventListener('click', selectMethod);
+
+                item.addEventListener('keydown', event => {
+                    if (
+                        event.key === 'Enter' ||
+                        event.key === ' '
+                    ) {
+                        event.preventDefault();
+                        selectMethod();
+                    }
+                });
+
             });
-        });
     }
-    
+
     // Initial render
     renderPaymentMethods(allPaymentMethods);
-    
+
     // Search functionality
-    paymentSearchInput.addEventListener('input', (e) => {
-        const searchTerm = e.target.value.toLowerCase();
-        const filtered = allPaymentMethods.filter(method =>
-            method.name.toLowerCase().includes(searchTerm) ||
-            method.region.toLowerCase().includes(searchTerm)
-        );
-        renderPaymentMethods(filtered);
-    });
+    if (paymentSearchInput) {
+
+        paymentSearchInput.addEventListener('input', event => {
+
+            const searchTerm =
+                event.target.value.trim().toLowerCase();
+
+            const filtered = allPaymentMethods.filter(method =>
+                method.name.toLowerCase().includes(searchTerm) ||
+                method.region.toLowerCase().includes(searchTerm) ||
+                method.methodId.toLowerCase().includes(searchTerm)
+            );
+
+            renderPaymentMethods(filtered);
+
+        });
+
+    }
 </script>
 
     <!-- JS Imports -->
