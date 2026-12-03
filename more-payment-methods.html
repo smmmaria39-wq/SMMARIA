@@ -1,0 +1,2246 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#08164A">
+
+    <title>More Payment Methods | SMMARIA</title>
+
+    <meta name="description" content="Discover additional secure ways to deposit money into your SMMARIA wallet.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- =================================================
+         INDEPENDENT MORE PAYMENT METHODS STYLES
+    ================================================== -->
+
+    <style>
+        :root {
+            --navy: #08164A;
+            --navy-light: #10265F;
+            --gold: #F5A623;
+            --gold-light: #FFF5E2;
+
+            --bg: #F4F6FA;
+            --surface: #FFFFFF;
+            --surface-soft: #F8F9FC;
+
+            --text: #172033;
+            --muted: #778197;
+            --border: #E7EAF0;
+
+            --green: #159A68;
+            --red: #D94848;
+
+            --radius: 12px;
+            --shadow: 0 4px 18px rgba(15, 30, 65, .045);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* APPLICATION */
+
+        .more-payment-app {
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .more-payment-layout {
+            width: min(1440px, 100%);
+            margin: auto;
+            padding: 30px 34px 55px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 26px;
+            align-items: start;
+        }
+
+        .more-payment-main {
+            min-width: 0;
+        }
+
+        /* NAVIGATION */
+
+        .more-payment-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 48px;
+            margin-bottom: 30px;
+        }
+
+        .back-to-wallet {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .back-to-wallet:hover {
+            color: var(--navy);
+        }
+
+        .back-to-wallet span {
+            font-size: 20px;
+        }
+
+        .payment-brand,
+        .footer-brand {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--navy);
+        }
+
+        .payment-brand span,
+        .footer-brand span {
+            color: var(--gold);
+        }
+
+        /* HERO */
+
+        .payment-intro {
+            padding: 35px;
+            border-radius: var(--radius);
+            background: linear-gradient(120deg, #08164A, #172F70);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .payment-intro::after {
+            content: "";
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            right: -100px;
+            top: -140px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 35px rgba(255,255,255,.025),
+                0 0 0 75px rgba(255,255,255,.025);
+            pointer-events: none;
+        }
+
+        .payment-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #F5C66E;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            margin-bottom: 17px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #35D69A;
+            display: inline-block;
+            box-shadow: 0 0 0 4px rgba(53,214,154,.13);
+        }
+
+        .payment-intro h1 {
+            max-width: 600px;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(28px, 4vw, 42px);
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .payment-intro > p {
+            max-width: 590px;
+            color: rgba(255,255,255,.78);
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .payment-hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 26px;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 23px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .panel-head small {
+            display: block;
+            color: #C58A27;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            margin-bottom: 7px;
+        }
+
+        .panel-head h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            line-height: 1.4;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .section-description {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        /* DEPOSIT LIMITS */
+
+        .payment-limits-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 23px;
+            box-shadow: var(--shadow);
+        }
+
+        .limits-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .limits-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gold-light);
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .limits-heading h2 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--navy);
+            font-size: 19px;
+        }
+
+        .limits-heading p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .limits-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .limit-item {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            padding: 14px 10px;
+            border-radius: 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .limit-item span {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .limit-item strong {
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .limits-note {
+            font-size: 11px;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-top: 16px;
+        }
+
+        /* SEARCH */
+
+        .payment-search-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            height: 46px;
+            padding: 0 14px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 21px;
+        }
+
+        .payment-search-wrapper > span {
+            color: var(--muted);
+            font-size: 22px;
+        }
+
+        .payment-search-wrapper input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .payment-search-wrapper:focus-within {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(245,166,35,.1);
+        }
+
+        /* PAYMENT METHOD CARDS */
+
+        .payment-method-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .method-card {
+            min-width: 0;
+            padding: 18px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            transition: .2s;
+        }
+
+        .method-card:hover {
+            border-color: #E5B75D;
+            box-shadow: 0 7px 22px rgba(8,22,74,.07);
+            transform: translateY(-2px);
+        }
+
+        .method-card.selected-method {
+            border: 1.5px solid var(--gold);
+            background: #FFFCF6;
+        }
+
+        .method-card-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .method-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #F1F3F8;
+            color: var(--navy);
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .apple-icon {
+            background: #F0F0F0;
+            color: #111;
+        }
+
+        .google-icon {
+            background: #EEF3FF;
+            color: #4285F4;
+        }
+
+        .paypal-icon {
+            background: #EAF1FF;
+            color: #1465BD;
+        }
+
+        .cashapp-icon {
+            background: #E6F8EE;
+            color: #159A68;
+        }
+
+        .zelle-icon {
+            background: #F3EFFF;
+            color: #6A3CB8;
+        }
+
+        .bitcoin-icon {
+            background: #FFF3E4;
+            color: #E78A18;
+        }
+
+        .card-icon {
+            background: #EDF1FA;
+        }
+
+        .chime-icon {
+            background: #E6F8EE;
+            color: #159A68;
+        }
+
+        .method-information {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .method-information h3 {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 3px;
+        }
+
+        .method-information p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .method-region {
+            background: #F2F4F8;
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 9px;
+            color: #667085;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .method-pricing {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 11px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+
+        .method-pricing span {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .method-pricing strong {
+            font-size: 11px;
+            color: var(--navy);
+        }
+
+        /* METHOD GUIDES */
+
+        .method-guide {
+            background: #F8F9FC;
+            padding: 11px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        .method-guide summary {
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .method-guide summary::marker {
+            color: var(--gold);
+        }
+
+        .method-guide ol {
+            padding: 12px 0 0 24px;
+        }
+
+        .method-guide li {
+            font-size: 11px;
+            line-height: 1.8;
+            color: #69758A;
+            margin-bottom: 5px;
+        }
+
+        .method-select-btn {
+            width: 100%;
+            min-height: 41px;
+            margin-top: auto;
+            border: 1px solid var(--navy);
+            border-radius: 7px;
+            background: white;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .method-select-btn:hover,
+        .method-card.selected-method .method-select-btn {
+            background: var(--navy);
+            color: white;
+        }
+
+        .empty-methods {
+            text-align: center;
+            padding: 35px 15px;
+            color: var(--muted);
+        }
+
+        .payment-availability-note {
+            margin-top: 18px;
+            font-size: 11px;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        /* BUTTONS */
+
+        .link {
+            background: transparent;
+            border: none;
+            padding: 7px;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .link:hover {
+            color: #C48113;
+        }
+
+        .primary {
+            width: 100%;
+            min-height: 47px;
+            border: none;
+            border-radius: 7px;
+            background: var(--navy);
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .primary:hover {
+            background: var(--navy-light);
+        }
+
+        .primary:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .secondary {
+            width: 100%;
+            min-height: 40px;
+            background: white;
+            color: var(--navy);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .secondary:hover {
+            background: var(--surface-soft);
+            border-color: var(--gold);
+        }
+
+        /* DEPOSIT FORM */
+
+        .payment-selection-panel {
+            border-top: 3px solid var(--gold);
+        }
+
+        .selected {
+            margin-bottom: 20px;
+        }
+
+        .empty-selection {
+            text-align: center;
+            padding: 28px 15px;
+            background: var(--surface-soft);
+            border-radius: 9px;
+        }
+
+        .empty-selection-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .empty-selection h3 {
+            font-size: 15px;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .empty-selection p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .deposit-form-heading {
+            margin-bottom: 18px;
+        }
+
+        .deposit-form-heading h3 {
+            color: var(--navy);
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .deposit-form-heading p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        #paymentFormWrap label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .amount {
+            display: flex;
+            align-items: center;
+            height: 53px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0 15px;
+        }
+
+        .amount:focus-within {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(245,166,35,.1);
+        }
+
+        .amount span {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-right: 12px;
+        }
+
+        .amount input {
+            width: 100%;
+            height: 100%;
+            outline: none;
+            border: none;
+            background: transparent;
+            color: var(--navy);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .deposit-amount-information {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 10px 0 18px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .deposit-security-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 13px;
+            border-radius: 7px;
+            background: #F4F7FC;
+            margin-bottom: 18px;
+        }
+
+        .deposit-security-note p {
+            color: #647086;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .message {
+            margin-top: 12px;
+            font-size: 12px;
+        }
+
+        .message.error {
+            color: var(--red);
+        }
+
+        .message.success {
+            color: var(--green);
+        }
+
+        /* DEPOSIT EXPLAINER */
+
+        .payment-explainer {
+            margin-bottom: 25px;
+        }
+
+        .explainer-heading {
+            margin-bottom: 19px;
+        }
+
+        .explainer-heading small {
+            color: #C48113;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .explainer-heading h2 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--navy);
+            font-size: 22px;
+            margin: 7px 0;
+        }
+
+        .explainer-heading p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .deposit-process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .process-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 19px;
+            box-shadow: var(--shadow);
+        }
+
+        .process-number {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .process-icon {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .process-card h3 {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 7px;
+        }
+
+        .process-card p {
+            font-size: 10px;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        /* TRANSACTIONS */
+
+        .transaction-list {
+            min-height: 70px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-item strong {
+            color: var(--navy);
+            font-size: 12px;
+        }
+
+        .transaction-item small {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .transaction-amount {
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        /* SUPPORT */
+
+        .payment-support-card {
+            background: #FFF9EC;
+            border: 1px solid #F2DFB9;
+            border-radius: 10px;
+            padding: 21px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .support-content {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .support-icon {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: white;
+            border-radius: 9px;
+            font-size: 20px;
+        }
+
+        .support-content h3 {
+            font-size: 13px;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .support-content p {
+            font-size: 11px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .support-link {
+            color: #9A650F;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* ACCOUNT SIDEBAR */
+
+        .more-payment-sidebar {
+            position: sticky;
+            top: 25px;
+            min-width: 0;
+        }
+
+        .more-payment-sidebar .panel {
+            padding: 21px;
+        }
+
+        .account-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 21px;
+        }
+
+        .account-heading small {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .account-status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 9px;
+            color: var(--green);
+        }
+
+        .account-status .status-dot {
+            width: 6px;
+            height: 6px;
+        }
+
+        .avatar {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            background: var(--navy);
+            color: var(--gold);
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 13px;
+        }
+
+        .account h2 {
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .account-balance-section {
+            margin: 22px 0 17px;
+            padding: 16px;
+            background: #F6F8FC;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .balance {
+            display: block;
+            margin-top: 5px;
+            color: var(--navy);
+            font-family: 'Poppins', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            overflow-wrap: anywhere;
+        }
+
+        /* SIDEBAR LIMITS AND LINKS */
+
+        .sidebar-payment-limits h3,
+        .payment-security-panel h3,
+        .wallet-shortcuts h3 {
+            color: var(--navy);
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar-limit-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+        }
+
+        .sidebar-limit-row:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-limit-row span {
+            color: var(--muted);
+        }
+
+        .sidebar-limit-row strong {
+            color: var(--navy);
+        }
+
+        .security-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            background: #F0F8F4;
+            border-radius: 9px;
+            font-size: 19px;
+            margin-bottom: 13px;
+        }
+
+        .wallet-shortcuts a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            color: #526077;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .wallet-shortcuts a span:last-child {
+            margin-left: auto;
+        }
+
+        .wallet-shortcuts a:hover {
+            color: var(--navy);
+        }
+
+        /* FOOTER */
+
+        .more-payment-footer {
+            width: min(1440px, 100%);
+            margin: auto;
+            padding: 25px 34px 35px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-brand {
+            margin-bottom: 7px;
+            font-size: 19px;
+        }
+
+        .more-payment-footer p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .more-payment-footer small {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1050px) {
+            .more-payment-layout {
+                grid-template-columns: minmax(0, 1fr) 270px;
+                gap: 17px;
+                padding: 24px;
+            }
+
+            .limits-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .deposit-process-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 760px) {
+            .more-payment-layout {
+                display: flex;
+                flex-direction: column;
+                padding: 15px;
+                gap: 0;
+            }
+
+            .more-payment-main {
+                width: 100%;
+            }
+
+            .more-payment-topbar {
+                min-height: 45px;
+                margin-bottom: 19px;
+            }
+
+            .payment-brand {
+                font-size: 17px;
+            }
+
+            .back-to-wallet {
+                font-size: 11px;
+            }
+
+            .payment-intro {
+                padding: 25px 21px;
+                margin-bottom: 16px;
+            }
+
+            .payment-intro h1 {
+                font-size: 29px;
+                letter-spacing: -1px;
+            }
+
+            .payment-intro > p {
+                font-size: 12px;
+            }
+
+            .payment-hero-features {
+                gap: 12px;
+            }
+
+            .hero-feature {
+                font-size: 10px;
+            }
+
+            .payment-limits-panel,
+            .panel {
+                padding: 18px;
+                margin-bottom: 16px;
+            }
+
+            .limits-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .limit-item:last-child {
+                grid-column: span 2;
+            }
+
+            .payment-method-list {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+
+            .method-card {
+                padding: 16px;
+            }
+
+            .panel-head h2 {
+                font-size: 18px;
+            }
+
+            .deposit-process-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px;
+            }
+
+            .process-card {
+                padding: 15px;
+            }
+
+            .payment-support-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 17px;
+            }
+
+            .support-link {
+                padding-left: 57px;
+            }
+
+            .more-payment-sidebar {
+                position: static;
+                width: 100%;
+            }
+
+            .more-payment-footer {
+                padding: 22px 15px 30px;
+            }
+        }
+
+        /* SMALL PHONES */
+
+        @media (max-width: 380px) {
+            .more-payment-layout {
+                padding: 11px;
+            }
+
+            .payment-intro {
+                padding: 21px 16px;
+            }
+
+            .payment-intro h1 {
+                font-size: 25px;
+            }
+
+            .payment-hero-features {
+                flex-direction: column;
+                gap: 9px;
+            }
+
+            .method-region {
+                font-size: 8px;
+            }
+
+            .deposit-amount-information {
+                flex-direction: column;
+            }
+
+            .deposit-process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-brand {
+                font-size: 15px;
+            }
+        }
+
+        /* ACCESSIBILITY */
+
+        button:focus-visible,
+        a:focus-visible,
+        summary:focus-visible,
+        input:focus-visible {
+            outline: 3px solid rgba(245,166,35,.45);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="more-payment-app">
+
+    <main class="more-payment-layout">
+
+        <section class="more-payment-main">
+
+            <!-- NAVIGATION -->
+
+            <header class="more-payment-topbar">
+
+                <a href="wallet.html" class="back-to-wallet">
+                    <span aria-hidden="true">←</span>
+                    Back to Wallet
+                </a>
+
+                <a href="dashboard.html" class="payment-brand">
+                    SMM<span>ARIA</span>
+                </a>
+
+            </header>
+
+
+            <!-- HERO -->
+
+            <section class="payment-intro">
+
+                <div class="payment-eyebrow">
+                    <span class="status-dot"></span>
+                    SMMARIA SECURE PAYMENTS
+                </div>
+
+                <h1>More ways to fund your wallet.</h1>
+
+                <p>
+                    Choose from our additional international payment
+                    channels. Follow the simple instructions to complete
+                    your deposit and get back to growing your business.
+                </p>
+
+                <div class="payment-hero-features">
+
+                    <div class="hero-feature">
+                        <span>🔒</span>
+                        Secure checkout
+                    </div>
+
+                    <div class="hero-feature">
+                        <span>⚡</span>
+                        Easy deposits
+                    </div>
+
+                    <div class="hero-feature">
+                        <span>🌍</span>
+                        Global channels
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DEPOSIT LIMITS -->
+
+            <section class="payment-limits-panel">
+
+                <div class="limits-heading">
+
+                    <div class="limits-icon">💳</div>
+
+                    <div>
+                        <h2>Deposit limits</h2>
+                        <p>Know your limits before making a deposit.</p>
+                    </div>
+
+                </div>
+
+                <div class="limits-grid">
+
+                    <div class="limit-item">
+                        <span>Standard minimum</span>
+                        <strong>$1 USD</strong>
+                    </div>
+
+                    <div class="limit-item">
+                        <span> minimum</span>
+                        <strong>$5 USD</strong>
+                    </div>
+
+                    <div class="limit-item">
+                        <span>Google Pay minimum</span>
+                        <strong>$2 USD</strong>
+                    </div>
+
+                    <div class="limit-item">
+                        <span>PayPal minimum</span>
+                        <strong>$5 USD</strong>
+                    </div>
+
+                    <div class="limit-item">
+                        <span>Maximum deposit</span>
+                        <strong>$2,000 USD</strong>
+                    </div>
+
+                </div>
+
+                <p class="limits-note">
+                    The minimum deposit is different for some payment
+                    channels. All methods have a maximum deposit limit
+                    of $2,000 USD.
+                </p>
+
+            </section>
+
+
+            <!-- PAYMENT METHODS -->
+
+            <section class="panel payment-method-panel" id="methodPicker">
+
+                <div class="panel-head">
+
+                    <div>
+                        <small>SUPPORTED INFINITEPAY CHANNELS</small>
+
+                        <h2>Choose your payment method</h2>
+
+                        <p class="section-description">
+                            Select a payment method to see its deposit
+                            instructions and continue.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="payment-search-wrapper">
+
+                    <span aria-hidden="true">⌕</span>
+
+                    <input
+                        id="methodSearch"
+                        type="search"
+                        placeholder="Search payment methods..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <!-- PAYMENT METHOD LIST -->
+
+                <div id="methodList" class="payment-method-list">
+
+                    <!--  -->
+
+                    <article class="method-card" data-method-card="applepay">
+
+                        <div class="method-card-top">
+
+                            <div class="method-icon apple-icon">A</div>
+
+                            <div class="method-information">
+                                <h3></h3>
+                                <p>Fast and convenient Apple device payments.</p>
+                            </div>
+
+                            <span class="method-region">Global</span>
+
+                        </div>
+
+                        <div class="method-pricing">
+                            <span>Minimum: <strong>$5</strong></span>
+                            <span>Maximum: <strong>$2,000</strong></span>
+                        </div>
+
+                        <details class="method-guide">
+
+                            <summary>How to deposit using </summary>
+
+                            <ol>
+                                <li>Select .</li>
+                                <li>Enter an amount between $5 and $2,000.</li>
+                                <li>Press Continue to create your payment.</li>
+                                <li>Open the secure payment checkout.</li>
+                                <li>Select  if it is available.</li>
+                                <li>Authorize the payment using your Apple device.</li>
+                                <li>Return to SMMARIA and wait for verification.</li>
+                            </ol>
+
+                        </details>
+
+                        <button type="button" class="method-select-btn" data-method-id="applepay">
+                            Select 
+                        </button>
+
+                    </article>
+
+
+                    <!-- GOOGLE PAY -->
+
+                    <article class="method-card" data-method-card="googlepay">
+
+                        <div class="method-card-top">
+
+                            <div class="method-icon google-icon">G</div>
+
+                            <div class="method-information">
+                                <h3>Google Pay</h3>
+                                <p>Simple payments using your Google Wallet.</p>
+                            </div>
+
+                            <span class="method-region">Global</span>
+
+                        </div>
+
+                        <div class="method-pricing">
+                            <span>Minimum: <strong>$2</strong></span>
+                            <span>Maximum: <strong>$2,000</strong></span>
+                        </div>
+
+                        <details class="method-guide">
+
+                            <summary>How to deposit using Google Pay</summary>
+
+                            <ol>
+                                <li>Select Google Pay.</li>
+                                <li>Enter an amount between $2 and $2,000.</li>
+                                <li>Press Continue.</li>
+                                <li>Open the secure payment checkout.</li>
+                                <li>Choose Google Pay if available.</li>
+                                <li>Select your saved card and authorize payment.</li>
+                                <li>Return to SMMARIA and wait for verification.</li>
+                            </ol>
+
+                        </details>
+
+                        <button type="button" class="method-select-btn" data-method-id="googlepay">
+                            Select Google Pay
+                        </button>
+
+                    </article>
+
+
+                    <!-- PAYPAL -->
+
+                    <article class="method-card" data-method-card="paypal">
+
+                        <div class="method-card-top">
+
+                            <div class="method-icon paypal-icon">P</div>
+
+                            <div class="method-information">
+                                <h3>PayPal</h3>
+                                <p>Pay securely using your PayPal account.</p>
+                            </div>
+
+                            <span class="method-region">Global</span>
+
+                        </div>
+
+                        <div class="method-pricing">
+                            <span>Minimum: <strong>$5</strong></span>
+                            <span>Maximum: <strong>$2,000</strong></span>
+                        </div>
+
+                        <details class="method-guide">
+
+                            <summary>How to deposit using PayPal</summary>
+
+                            <ol>
+                                <li>Select PayPal.</li>
+                                <li>Enter an amount between $5 and $2,000.</li>
+                                <li>Press Continue.</li>
+                                <li>Open the secure PayPal checkout.</li>
+                                <li>Sign in to your PayPal account.</li>
+                                <li>Review and authorize the payment.</li>
+                                <li>Return to SMMARIA and wait for confirmation.</li>
+                            </ol>
+
+                        </details>
+
+                        <button type="button" class="method-select-btn" data-method-id="paypal">
+                            Select PayPal
+                        </button>
+
+                    </article>
+
+
+                    <!-- CASH APP -->
+
+                    <article class="method-card" data-method-card="cashapp">
+
+                        <div class="method-card-top">
+
+                            <div class="method-icon cashapp-icon">$</div>
+
+                            <div class="method-information">
+                                <h3>Cash App</h3>
+                                <p>Fund your wallet through Cash App.</p>
+                            </div>
+
+                            <span class="method-region">Supported regions</span>
+
+                        </div>
+
+                        <div class="method-pricing">
+                            <span>Minimum: <strong>$1</strong></span>
+                            <span>Maximum: <strong>$2,000</strong></span>
+                        </div>
+
+                        <details class="method-guide">
+
+                            <summary>How to deposit using Cash App</summary>
+
+                            <ol>
+                                <li>Select Cash App.</li>
+                                <li>Enter your deposit amount.</li>
+                                <li>Press Continue.</li>
+                                <li>Follow the gateway payment instructions.</li>
+                                <li>Complete the payment through Cash App.</li>
+                                <li>Return to SMMARIA and wait for verification.</li>
+                            </ol>
+
+                        </details>
+
+                        <button type="button" class="method-select-btn" data-method-id="cashapp">
+                            Select Cash App
+                        </button>
+
+                    </article>
+
+
+                    <!-- CASH APP PERSONAL -->
+
+                    <article class="method-card" data-method-card="ecashapp">
+
+                        <div class="method-card-top">
+
+                            <div class="method-icon cashapp-icon">$</div>
+
+                            <div class="method-information">
+                                <h3>Cash App Personal</h3>
+                                <p>Alternative Cash App payment channel.</p>
+                            </div>
+
+                            <span class="method-region">Supported regions</span>
+
+                        </div>
+
+                        <div class="method-pricing">
+                            <span>Minimum: <strong>$1</strong></span>
+                            <span>Maximum: <strong>$2,000</strong></span>
+                        </div>
+
+                        <details class="method-guide">
+
+                            <summary>How to deposit using Cash App Personal</summary>
+
+                            <ol>
+                                <li>Select Cash App Personal.</li>
+                                <li>Enter your deposit amount.</li>
+                                <li>Continue to the payment instructions.</li>
+                                <li>Review the recipient and payment details.</li>
+                                <li>Complete the payment using Cash App.</li>
+                                <li>Return to SMMARIA and wait for confirmation.</li>
+                            </ol>
+
+                        </details>
+
+                        <button type="button" class="method-select-btn" data-method-id="ecashapp">
+                            Select Cash App Personal
+                        </button>
+
+                    </article>
+
+
+                    <!-- ZELLE -->
+
+                    <article class="method-card" data-method-card="zelle">
+
+                        <div class="method-card-top">
+
+                            <div class="method-icon zelle-icon">Z</div>
+
+                            <div class="method-information">
+                                <h3>Zelle</h3>
+                                <p>Convenient bank-linked payments.</p>
+                            </div>
+
+                            <span class="method-region">United States</span>
+
+                        </div>
+
+                        <div class="method-pricing">
+                            <span>Minimum: <strong>$1</strong></span>
+                            <span>Maximum: <strong>$2,000</strong></span>
+                        </div>
+
+                        <details class="method-guide">
+
+                            <summary>How to deposit using Zelle</summary>
+
+                            <ol>
+                                <li>Select Zelle.</li>
+                                <li>Enter your deposit amount.</li>
+                                <li>Press Continue.</li>
+                                <li>Review the gateway payment instructions.</li>
+                                <li>Complete the payment through your participating bank.</li>
+                                <li>Return to SMMARIA and wait for verification.</li>
+                            </ol>
+
+                        </details>
+
+                        <button type="button" class="method-select-btn" data-method-id="zelle">
+                            Select Zelle
+                        </button>
+
+                    </article>
+
+
+                    <!-- BTC PAY -->
+
+                    <article class="method-card" data-method-card="btcpay">
+
+                        <div class="method-card-top">
+
+                            <div class="method-icon bitcoin-icon">₿</div>
+
+                            <div class="method-information">
+                                <h3>BTC Pay</h3>
+                                <p>Cryptocurrency payment channel.</p>
+                            </div>
+
+                            <span class="method-region">Crypto</span>
+
+                        </div>
+
+                        <div class="method-pricing">
+                            <span>Minimum: <strong>$1</strong></span>
+                            <span>Maximum: <strong>$2,000</strong></span>
+                        </div>
+
+                        <details class="method-guide">
+
+                            <summary>How to deposit using BTC Pay</summary>
+
+                            <ol>
+                                <li>Select BTC Pay.</li>
+                                <li>Enter your deposit amount.</li>
+                                <li>Press Continue.</li>
+                                <li>Open the generated cryptocurrency checkout.</li>
+                                <li>Review the supported currency and network.</li>
+                                <li>Complete the payment from your cryptocurrency wallet.</li>
+                                <li>Wait for gateway verification.</li>
+                            </ol>
+
+                        </details>
+
+                        <button type="button" class="method-select-btn" data-method-id="btcpay">
+                            Select BTC Pay
+                        </button>
+
+                    </article>
+
+
+                    <!-- BANK CARD -->
+
+                    <article class="method-card" data-method-card="card">
+
+                        <div class="method-card-top">
+
+                            <div class="method-icon card-icon">💳</div>
+
+                            <div class="method-information">
+                                <h3>Visa / Mastercard</h3>
+                                <p>Pay using a supported debit or credit card.</p>
+                            </div>
+
+                            <span class="method-region">Global</span>
+
+                        </div>
+
+                        <div class="method-pricing">
+                            <span>Minimum: <strong>$1</strong></span>
+                            <span>Maximum: <strong>$2,000</strong></span>
+                        </div>
+
+                        <details class="method-guide">
+
+                            <summary>How to deposit using your bank card</summary>
+
+                            <ol>
+                                <li>Select Visa / Mastercard.</li>
+                                <li>Enter your deposit amount.</li>
+                                <li>Press Continue.</li>
+                                <li>Open the secure card checkout.</li>
+                                <li>Enter your card details on the gateway page.</li>
+                                <li>Complete any required bank authentication.</li>
+                                <li>Return to SMMARIA and wait for confirmation.</li>
+                            </ol>
+
+                        </details>
+
+                        <button type="button" class="method-select-btn" data-method-id="card">
+                            Select Card
+                        </button>
+
+                    </article>
+
+
+                    <!-- CHIME -->
+
+                    <article class="method-card" data-method-card="chime">
+
+                        <div class="method-card-top">
+
+                            <div class="method-icon chime-icon">C</div>
+
+                            <div class="method-information">
+                                <h3>Chime</h3>
+                                <p>Alternative digital banking payment channel.</p>
+                            </div>
+
+                            <span class="method-region">United States</span>
+
+                        </div>
+
+                        <div class="method-pricing">
+                            <span>Minimum: <strong>$1</strong></span>
+                            <span>Maximum: <strong>$2,000</strong></span>
+                        </div>
+
+                        <details class="method-guide">
+
+                            <summary>How to deposit using Chime</summary>
+
+                            <ol>
+                                <li>Select Chime.</li>
+                                <li>Enter your deposit amount.</li>
+                                <li>Press Continue.</li>
+                                <li>Review the gateway payment instructions.</li>
+                                <li>Complete the payment through your supported Chime option.</li>
+                                <li>Return to SMMARIA and wait for verification.</li>
+                            </ol>
+
+                        </details>
+
+                        <button type="button" class="method-select-btn" data-method-id="chime">
+                            Select Chime
+                        </button>
+
+                    </article>
+
+                </div>
+
+
+                <div id="noMethodsFound" class="empty-methods" hidden>
+                    No matching payment methods found.
+                </div>
+
+                <p class="payment-availability-note">
+                    Payment options depend on the channels enabled for
+                    the SMMARIA merchant account. A method may not be
+                    available for every customer or region.
+                </p>
+
+            </section>
+
+
+            <!-- SELECTED PAYMENT METHOD -->
+
+            <section class="panel payment-selection-panel" id="paymentSelectionPanel">
+
+                <div class="panel-head">
+
+                    <div>
+                        <small>YOUR DEPOSIT</small>
+                        <h2 id="selectedTitle">Select a payment method</h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="changeMethodBtn"
+                        class="link"
+                        hidden
+                    >
+                        Change method
+                    </button>
+
+                </div>
+
+
+                <div id="selectedMethodView" class="selected">
+
+                    <div class="empty-selection">
+
+                        <div class="empty-selection-icon">💳</div>
+
+                        <h3>Ready to make a deposit?</h3>
+
+                        <p>
+                            Choose one of the payment methods above.
+                            We will guide you through the process.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DEPOSIT FORM -->
+
+                <div id="paymentFormWrap" hidden>
+
+                    <div class="deposit-form-heading">
+
+                        <h3>Enter deposit amount</h3>
+
+                        <p>
+                            Choose how much you would like to add
+                            to your SMMARIA wallet.
+                        </p>
+
+                    </div>
+
+                    <label for="depositAmount">
+                        Deposit amount (USD)
+                    </label>
+
+                    <div class="amount">
+
+                        <span>$</span>
+
+                        <input
+                            id="depositAmount"
+                            type="number"
+                            min="1"
+                            max="2000"
+                            step="0.01"
+                            placeholder="10.00"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                    <div class="deposit-amount-information">
+
+                        <span id="minimumAmountText">
+                            Minimum deposit: $1
+                        </span>
+
+                        <span>Maximum: $2,000</span>
+
+                    </div>
+
+                    <div class="deposit-security-note">
+
+                        <span>🔒</span>
+
+                        <p>
+                            Your payment will be processed through the
+                            secure payment gateway. Your wallet balance
+                            is updated only after successful verification.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="continuePaymentBtn"
+                        class="primary"
+                    >
+                        Continue to payment
+                    </button>
+
+                    <p
+                        id="paymentMessage"
+                        class="message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- HOW PAYMENTS WORK -->
+
+            <section class="payment-explainer">
+
+                <div class="explainer-heading">
+
+                    <small>THE DEPOSIT PROCESS</small>
+
+                    <h2>How your wallet deposit works</h2>
+
+                    <p>
+                        Funding your SMMARIA wallet is designed to be
+                        simple and secure.
+                    </p>
+
+                </div>
+
+
+                <div class="deposit-process-grid">
+
+                    <article class="process-card">
+                        <div class="process-number">01</div>
+                        <div class="process-icon">💳</div>
+                        <h3>Choose a method</h3>
+                        <p>
+                            Select your preferred payment channel
+                            and review its minimum deposit requirement.
+                        </p>
+                    </article>
+
+                    <article class="process-card">
+                        <div class="process-number">02</div>
+                        <div class="process-icon">🧾</div>
+                        <h3>Create your deposit</h3>
+                        <p>
+                            Enter your deposit amount and continue
+                            to the secure gateway checkout.
+                        </p>
+                    </article>
+
+                    <article class="process-card">
+                        <div class="process-number">03</div>
+                        <div class="process-icon">🔐</div>
+                        <h3>Complete payment</h3>
+                        <p>
+                            Follow the payment provider's instructions
+                            and authorize your transaction.
+                        </p>
+                    </article>
+
+                    <article class="process-card">
+                        <div class="process-number">04</div>
+                        <div class="process-icon">💰</div>
+                        <h3>Receive wallet credit</h3>
+                        <p>
+                            Once the gateway confirms successful
+                            payment, your SMMARIA wallet is credited.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT TRANSACTIONS -->
+
+            <section class="panel payment-transactions-panel">
+
+                <div class="panel-head">
+
+                    <div>
+                        <small>WALLET ACTIVITY</small>
+                        <h2>Recent transactions</h2>
+
+                        <p class="section-description">
+                            Track your latest wallet deposits and payments.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshWalletBtn"
+                        class="link"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div
+                    id="transactionList"
+                    class="transaction-list"
+                    aria-live="polite"
+                >
+                    Loading transactions...
+                </div>
+
+            </section>
+
+
+            <!-- SUPPORT -->
+
+            <section class="payment-support-card">
+
+                <div class="support-content">
+
+                    <div class="support-icon">💬</div>
+
+                    <div>
+                        <h3>Need help with your deposit?</h3>
+
+                        <p>
+                            If you experience any payment difficulties,
+                            our support team can help you investigate
+                            your transaction.
+                        </p>
+                    </div>
+
+                </div>
+
+                <a href="tickets.html" class="support-link">
+                    Contact Support →
+                </a>
+
+            </section>
+
+        </section>
+
+
+        <!-- ACCOUNT SIDEBAR -->
+
+        <aside class="more-payment-sidebar">
+
+
+            <!-- ACCOUNT INFORMATION -->
+
+            <section class="panel account">
+
+                <div class="account-heading">
+
+                    <small>YOUR ACCOUNT</small>
+
+                    <span class="account-status">
+                        <span class="status-dot"></span>
+                        Account session
+                    </span>
+
+                </div>
+
+                <div id="userAvatar" class="avatar">
+                    S
+                </div>
+
+                <h2 id="userName">
+                    Loading account...
+                </h2>
+
+                <p id="userEmail" class="hint"></p>
+
+                <div class="account-balance-section">
+
+                    <p class="hint">
+                        Available wallet balance
+                    </p>
+
+                    <strong id="walletBalance" class="balance">
+                        —
+                    </strong>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="sideRefreshBtn"
+                    class="secondary"
+                >
+                    Refresh balance
+                </button>
+
+            </section>
+
+
+            <!-- PAYMENT LIMITS -->
+
+            <section class="panel sidebar-payment-limits">
+
+                <h3>Payment limits</h3>
+
+                <div class="sidebar-limit-row">
+                    <span>Minimum</span>
+                    <strong>From $1</strong>
+                </div>
+
+                <div class="sidebar-limit-row">
+                    <span>Maximum</span>
+                    <strong>$2,000</strong>
+                </div>
+
+                <div class="sidebar-limit-row">
+                    <span>Currency</span>
+                    <strong>USD</strong>
+                </div>
+
+            </section>
+
+
+            <!-- SECURITY -->
+
+            <section class="panel payment-security-panel">
+
+                <div class="security-icon">🔒</div>
+
+                <h3>Your payments are protected</h3>
+
+                <p class="hint">
+                    Payment requests are verified by the payment gateway.
+                    Your wallet is credited after successful confirmation.
+                </p>
+
+            </section>
+
+
+            <!-- WALLET SHORTCUTS -->
+
+            <section class="panel wallet-shortcuts">
+
+                <h3>Wallet shortcuts</h3>
+
+                <a href="wallet.html">
+                    <span>💰</span>
+                    Main wallet
+                    <span>→</span>
+                </a>
+
+                <a href="transactions.html">
+                    <span>📋</span>
+                    Transactions
+                    <span>→</span>
+                </a>
+
+                <a href="tickets.html">
+                    <span>🎧</span>
+                    Support
+                    <span>→</span>
+                </a>
+
+            </section>
+
+        </aside>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="more-payment-footer">
+
+        <div class="footer-brand">
+            SMM<span>ARIA</span>
+        </div>
+
+        <p>
+            Secure payments. Simple deposits. Better growth.
+        </p>
+
+        <small>
+            © <span id="currentYear">2026</span>
+            SMMARIA. All rights reserved.
+        </small>
+
+    </footer>
+
+</div>
+
+
+<!-- =================================================
+     MAIN SMMARIA APPLICATION
+     Existing application scripts
+================================================== -->
+
+<script type="module" src="assets/js/app.js"></script>
+
+
+<!-- =================================================
+     INDEPENDENT PAYMENT APPLICATION
+     Authentication, wallet, gateway and transactions
+================================================== -->
+
+<script type="module" src="more-payment-methods/js/app.js"></script>
+
+</body>
+</html>
