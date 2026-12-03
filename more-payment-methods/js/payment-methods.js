@@ -60,8 +60,8 @@ export const PAYMENT_METHODS = Object.freeze([
     ]
   },
   {
-    id: "applepay", name: "Apple Pay", region: "Global", icon: "🍎",
-    description: "Pay using Apple Pay", minAmount: 5, maxAmount: MAX_DEPOSIT_USD,
+    id: "applepay", name: "Apple Pay", region: "Global", icon: "A",
+    description: "Fast and convenient Apple device payments.", minAmount: 5, maxAmount: MAX_DEPOSIT_USD,
     instructions: [
       "Choose Apple Pay. The minimum deposit for this channel is $5.",
       "Enter an amount between $5 and $2,000, then continue.",
@@ -72,7 +72,7 @@ export const PAYMENT_METHODS = Object.freeze([
   },
   {
     id: "googlepay", name: "Google Pay", region: "Global", icon: "G",
-    description: "Pay using Google Pay", minAmount: 2, maxAmount: MAX_DEPOSIT_USD,
+    description: "Simple payments using your Google Wallet.", minAmount: 2, maxAmount: MAX_DEPOSIT_USD,
     instructions: [
       "Choose Google Pay. The minimum deposit for this channel is $2.",
       "Enter an amount between $2 and $2,000, then continue.",
@@ -108,28 +108,93 @@ export const PAYMENT_METHODS = Object.freeze([
 export const getMethodById = id =>
   PAYMENT_METHODS.find(method => method.id === id) || null;
 
+const ICON_CLASS_BY_METHOD = Object.freeze({
+  applepay: "apple-icon",
+  googlepay: "google-icon",
+  paypal: "paypal-icon",
+  cashapp: "cashapp-icon",
+  ecashapp: "cashapp-icon",
+  zelle: "zelle-icon",
+  btcpay: "bitcoin-icon",
+  card: "card-icon",
+  chime: "chime-icon"
+});
+
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+})[character]);
+
+const formatAmount = amount =>
+  Number(amount).toLocaleString("en-US", { maximumFractionDigits: 2 });
+
+/**
+ * Render payment methods using the card markup and CSS classes already
+ * defined in more-payment-methods.html. No additional stylesheet is needed.
+ */
 export function renderMethodList(methods, container, onSelect, selectedId = null) {
-  if (!methods.length) {
-    container.innerHTML = '<p class="empty">No matching payment methods.</p>';
+  if (!container) return;
+
+  if (!Array.isArray(methods) || methods.length === 0) {
+    container.innerHTML = '<p class="empty-methods">No matching payment methods.</p>';
     return;
   }
 
-  container.innerHTML = methods.map(method => `
-    <button class="method ${method.id === selectedId ? "chosen" : ""}"
-      type="button" data-method-id="${method.id}">
-      <span class="method-icon">${method.icon}</span>
-      <span class="method-copy">
-        <b>${method.name}</b>
-        <small>${method.region} · Min $${method.minAmount} · Max $${method.maxAmount.toLocaleString("en-US")}</small>
-      </span>
-      <span class="chevron" aria-hidden="true">›</span>
-    </button>
-  `).join("");
+  container.innerHTML = methods.map(method => {
+    const id = escapeHtml(method.id);
+    const name = escapeHtml(method.name);
+    const icon = escapeHtml(method.icon);
+    const description = escapeHtml(method.description);
+    const region = escapeHtml(method.region);
+    const iconClass = ICON_CLASS_BY_METHOD[method.id] || "";
+    const isSelected = method.id === selectedId;
+    const instructions = (Array.isArray(method.instructions) ? method.instructions : [])
+      .map(step => `<li>${escapeHtml(step)}</li>`)
+      .join("");
 
-  container.querySelectorAll("[data-method-id]").forEach(button => {
+    return `
+      <article
+        class="method-card${isSelected ? " selected-method" : ""}"
+        data-method-card="${id}"
+      >
+        <div class="method-card-top">
+          <div class="method-icon ${iconClass}" aria-hidden="true">${icon}</div>
+
+          <div class="method-information">
+            <h3>${name}</h3>
+            <p>${description}</p>
+          </div>
+
+          <span class="method-region">${region}</span>
+        </div>
+
+        <div class="method-pricing">
+          <span>Minimum: <strong>$${formatAmount(method.minAmount)}</strong></span>
+          <span>Maximum: <strong>$${formatAmount(method.maxAmount)}</strong></span>
+        </div>
+
+        <details class="method-guide">
+          <summary>How to deposit using ${name}</summary>
+          <ol>${instructions}</ol>
+        </details>
+
+        <button
+          class="method-select-btn"
+          type="button"
+          data-select-method="${id}"
+          aria-pressed="${isSelected ? "true" : "false"}"
+        >Select</button>
+      </article>
+    `;
+  }).join("");
+
+  container.querySelectorAll("[data-select-method]").forEach(button => {
     button.addEventListener("click", () => {
-      const method = getMethodById(button.dataset.methodId);
-      if (method) onSelect(method);
+      const method = getMethodById(button.dataset.selectMethod);
+      if (method && typeof onSelect === "function") onSelect(method);
     });
   });
 }

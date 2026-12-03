@@ -17,6 +17,27 @@ function message(text, type = "") {
   $("paymentMessage").className = `message ${type}`.trim();
 }
 
+function getVisibleMethods() {
+  const query = $("methodSearch").value.trim().toLowerCase();
+
+  if (!query) return PAYMENT_METHODS;
+
+  return PAYMENT_METHODS.filter(method =>
+    `${method.name} ${method.region} ${method.id} ${method.description}`
+      .toLowerCase()
+      .includes(query)
+  );
+}
+
+function renderAvailableMethods() {
+  renderMethodList(
+    getVisibleMethods(),
+    $("methodList"),
+    selectMethod,
+    selectedMethod?.id || null
+  );
+}
+
 function renderSelectedMethod(method) {
   const instructions = method.instructions.map((step, index) =>
     `<li><span class="instruction-number">${index + 1}</span><span>${step}</span></li>`
@@ -46,6 +67,7 @@ function selectMethod(method) {
   selectedMethod = method;
   $("selectedTitle").textContent = method.name;
   renderSelectedMethod(method);
+  renderAvailableMethods();
 
   const amountInput = $("depositAmount");
   amountInput.min = String(method.minAmount);
@@ -79,7 +101,7 @@ function showPicker() {
   $("methodPicker").hidden = false;
   $("depositAmount").value = "";
   message("");
-  renderMethodList(PAYMENT_METHODS, $("methodList"), selectMethod);
+  renderAvailableMethods();
 }
 
 async function refreshWallet() {
@@ -160,15 +182,9 @@ function init() {
   // Authentication gate: the page does not initialize wallet/payment UI without a token.
   if (!requireAuthentication()) return;
 
-  renderMethodList(PAYMENT_METHODS, $("methodList"), selectMethod);
+  renderAvailableMethods();
 
-  $("methodSearch").addEventListener("input", event => {
-    const query = event.target.value.trim().toLowerCase();
-    const filtered = PAYMENT_METHODS.filter(method =>
-      `${method.name} ${method.region} ${method.id}`.toLowerCase().includes(query)
-    );
-    renderMethodList(filtered, $("methodList"), selectMethod, selectedMethod?.id);
-  });
+  $("methodSearch").addEventListener("input", renderAvailableMethods);
 
   $("depositAmount").addEventListener("input", () => {
     if ($("paymentMessage").classList.contains("error")) message("");
