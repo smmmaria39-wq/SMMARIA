@@ -1,382 +1,94 @@
 
 /* =====================================================
-   SMMARIA BUY ACCOUNT MARKETPLACE
-   Compact Premium Marketplace Redesign
+   SMMARIA MARKETPLACE — RESPONSIVE & THEME FIX
+   Append this section to the bottom of the CSS file
    ===================================================== */
 
+/* Theme-aware marketplace colours */
 :root {
-    --market-gold: var(--color-gold, #f5a623);
-    --market-navy: #0d1930;
-    --market-card: #1e2b40;
-    --market-card-hover: #24344d;
-    --market-border: #35465f;
-    --market-text: #f1f5fb;
-    --market-muted: #aebbd0;
-    --market-green: #10b981;
+    --market-card: var(--bg-card, #1e2b40);
+    --market-border: var(--border-color, #35465f);
+    --market-text: var(--text-primary, #f1f5fb);
+    --market-muted: var(--text-secondary, #aebbd0);
 }
 
-/* MAIN LAYOUT */
-
-.marketplace-layout {
-    display: grid;
-    grid-template-columns: 250px minmax(0, 1fr);
-    gap: 20px;
-    margin-top: 22px;
-    align-items: start;
-    min-width: 0;
+/* Light mode support */
+html[data-theme="light"],
+body[data-theme="light"],
+html.light-mode,
+body.light-mode,
+body.theme-light {
+    --market-card: #ffffff;
+    --market-border: #e2e5eb;
+    --market-text: #202938;
+    --market-muted: #687386;
 }
 
-.marketplace-content {
-    min-width: 0;
-}
-
-/* PAGE INTRODUCTION */
-
-.marketplace-eyebrow {
-    display: block;
-    color: var(--market-gold);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    margin-bottom: 7px;
-}
-
-.marketplace-intro {
-    max-width: 650px;
-    color: var(--market-muted);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.marketplace-section-heading,
-.marketplace-results-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 14px;
-}
-
-.marketplace-results-heading {
-    align-items: flex-end;
-}
-
-.marketplace-results-heading p,
-.marketplace-section-heading p {
-    color: var(--market-muted);
-    font-size: 12px;
-    margin: 5px 0 0;
-}
-
-.marketplace-results-meta {
-    color: var(--market-muted);
-    font-size: 11px;
-    white-space: nowrap;
-}
-
-/* =====================================================
-   PROMOTIONAL CARDS
-   ===================================================== */
-
-.promo-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    margin: 20px 0 26px;
-}
-
-.promo-card {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 14px;
-    min-width: 0;
-    padding: 17px;
-    border-radius: 11px;
-    background: linear-gradient(135deg, #1e2b40, #17243a);
-    border: 1px solid var(--market-border);
-}
-
-.promo-card--accent {
-    border-left: 3px solid var(--market-gold);
-}
-
-.promo-icon {
-    display: grid;
-    place-items: center;
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
-    border-radius: 9px;
-    background: rgba(245, 166, 35, .12);
-    font-size: 20px;
-}
-
-.promo-content {
-    min-width: 0;
-}
-
-.promo-label {
-    color: var(--market-gold);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.promo-title {
-    margin: 5px 0;
-    color: var(--market-text);
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.promo-text {
-    margin: 0 0 10px;
-    color: var(--market-muted);
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-.country-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-}
-
-.country-tags span {
-    padding: 4px 7px;
-    border: 1px solid rgba(245, 166, 35, .2);
-    border-radius: 4px;
-    background: rgba(245, 166, 35, .07);
-    color: #e9bd75;
-    font-size: 9px;
-    font-weight: 600;
-}
-
-/* =====================================================
-   COMPACT CATEGORY CARDS
-   ===================================================== */
-
-.marketplace-category-section {
-    margin-bottom: 25px;
-}
-
-.categories-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-    gap: 10px;
-    margin-bottom: 22px;
-}
-
-/* Category card rendered by existing JS */
-
-.category-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    min-width: 0;
-    min-height: 112px;
-    padding: 13px;
-    overflow: hidden;
-    text-align: left;
-    cursor: pointer;
-    background: var(--market-card);
-    border: 1px solid var(--market-border);
-    border-radius: 9px;
-    transition: border-color .2s ease,
-                background .2s ease,
-                transform .2s ease;
-}
-
-.category-card:hover {
-    transform: translateY(-2px);
-    background: var(--market-card-hover);
-    border-color: var(--market-gold);
-}
-
-.category-card.is-active {
-    background: rgba(245, 166, 35, .09);
-    border: 1px solid var(--market-gold);
-    box-shadow: inset 0 0 0 1px rgba(245, 166, 35, .12);
-}
-
-.category-card__icon {
-    display: grid;
-    place-items: center;
-    width: 31px;
-    height: 31px;
-    margin-bottom: 9px;
-    border-radius: 7px;
-    background: rgba(245, 166, 35, .1);
-    color: var(--market-gold);
-    font-size: 17px;
-}
-
-.category-card__name {
-    width: 100%;
-    margin: 0 0 4px;
-    color: var(--market-text);
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-}
-
-.category-card__count {
-    color: var(--market-muted);
-    font-size: 10px;
-}
-
-.category-card__status {
-    margin-top: 6px;
-    color: var(--market-green);
-    font-size: 9px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.category-card__status--empty {
-    color: #e5a3a3;
-}
-
-/* =====================================================
-   FILTER SIDEBAR
-   ===================================================== */
-
-.marketplace-filters {
-    position: sticky;
-    top: 90px;
-    height: fit-content;
-    padding: 17px;
-    border: 1px solid var(--market-border);
-    border-radius: 10px;
-    background: var(--market-card);
-}
-
-.marketplace-filters h3 {
-    margin: 0 0 16px;
-    color: var(--market-text);
-    font-family: Poppins, sans-serif;
-    font-size: 15px;
-}
-
-.filter-group {
-    margin-bottom: 14px;
-}
-
-.filter-group label {
-    display: block;
-    margin-bottom: 6px;
-    color: var(--market-muted);
-    font-size: 11px;
-}
-
-.marketplace-filters input,
-.marketplace-filters select {
-    width: 100%;
-    min-height: 38px;
-    padding: 8px 10px;
-    color: var(--market-text);
-    background: #111e32;
-    border: 1px solid var(--market-border);
-    border-radius: 6px;
-    font-size: 11px;
-}
-
-.marketplace-filters input:focus,
-.marketplace-filters select:focus {
-    outline: none;
-    border-color: var(--market-gold);
-    box-shadow: 0 0 0 2px rgba(245, 166, 35, .12);
-}
-
-.marketplace-filters select option {
-    color: var(--market-text);
-    background: #111e32;
-}
-
-/* =====================================================
-   PROFESSIONAL ACCOUNT CARDS
-   ===================================================== */
-
+/* Main account grid — three columns on wider screens */
 .accounts-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
     align-items: stretch;
+    min-width: 0;
 }
 
+/* Compact account cards */
 .account-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
     min-width: 0;
-    padding: 16px;
-    gap: 11px;
+    padding: 12px;
+    gap: 9px;
     overflow: hidden;
-    background: linear-gradient(145deg, #202e43, #19263b);
+    color: var(--market-text);
+    background: var(--market-card);
     border: 1px solid var(--market-border);
     border-radius: 10px;
-    transition: transform .2s ease,
-                border-color .2s ease,
-                box-shadow .2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
 }
 
-.account-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(245, 166, 35, .65);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, .16);
+/* Smaller contained account image */
+.account-card__image {
+    width: 100%;
+    height: 115px !important;
+    max-height: 115px;
+    overflow: hidden;
+    margin-bottom: 3px;
+    border-radius: 7px;
+    background: var(--bg-secondary, #f1f3f6);
 }
 
-/* Account heading */
+.account-card__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+}
 
+/* Account header */
 .account-card__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 9px;
-    min-width: 0;
+    gap: 8px;
 }
 
 .account-card__platform {
     color: var(--market-text);
-    font-family: Poppins, sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: capitalize;
-    overflow-wrap: anywhere;
+    font-size: 13px;
 }
 
 .account-card__username {
-    margin-top: 3px;
-    color: var(--market-gold);
     font-size: 11px;
-    overflow-wrap: anywhere;
 }
 
 /* Account specifications */
-
 .account-card__specs {
-    display: grid;
-    gap: 0;
-    padding: 10px 0;
-    margin: 0;
-    list-style: none;
-    border-top: 1px solid rgba(148, 163, 184, .12);
-    border-bottom: 1px solid rgba(148, 163, 184, .12);
-    color: var(--market-muted);
+    padding: 8px 0;
     font-size: 11px;
+    border-color: var(--market-border);
 }
 
 .account-card__specs li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 5px 0;
-    margin: 0;
+    padding: 4px 0;
 }
 
 .account-card__specs li span {
@@ -386,539 +98,205 @@
 .account-card__specs strong {
     color: var(--market-text);
     font-size: 11px;
-    font-weight: 600;
-    text-align: right;
+}
+
+/* Account description */
+.account-card__description {
+    min-width: 0;
+    padding: 7px 0;
+    color: var(--market-muted);
+    border-bottom: 1px solid var(--market-border);
     overflow-wrap: anywhere;
 }
 
-/* Account footer */
+.account-card__description strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--market-text);
+    font-size: 11px;
+}
 
+.account-card__description p {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--market-muted);
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+/* Price and purchase button */
 .account-card__footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 4px;
+    gap: 8px;
+    padding-top: 3px;
 }
 
 .account-card__price {
-    color: var(--market-gold);
-    font-family: Poppins, sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-    white-space: nowrap;
+    font-size: 18px;
 }
-
-/* Purchase buttons */
 
 .account-card button,
 .account-card .btn,
-.account-card .btn-primary,
-.account-card__footer a {
-    min-height: 36px;
-    padding: 9px 13px;
-    color: #fff;
-    background: #0c1d58;
-    border: 1px solid #243b80;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: background .2s ease, border-color .2s ease;
+.account-card .btn-primary {
+    min-height: 34px;
+    padding: 8px 11px;
+    font-size: 10px;
 }
 
-.account-card button:hover,
-.account-card .btn:hover,
-.account-card .btn-primary:hover,
-.account-card__footer a:hover {
-    background: #152d75;
-    border-color: var(--market-gold);
-}
-
-/* =====================================================
-   STOCK BADGES
-   ===================================================== */
-
-.stock-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 7px;
-    border-radius: 4px;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: .3px;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.stock-badge--in {
-    color: #34d399;
-    background: rgba(16, 185, 129, .12);
-}
-
-.stock-badge--low {
-    color: #fbbf24;
-    background: rgba(245, 158, 11, .12);
-}
-
-.stock-badge--out {
-    color: #f87171;
-    background: rgba(239, 68, 68, .12);
-}
-
-/* =====================================================
-   CATEGORY SKELETON LOADING
-   ===================================================== */
-
-.category-skeleton,
-.account-skeleton {
-    background: var(--market-card);
-    border: 1px solid var(--market-border);
-    border-radius: 9px;
-    overflow: hidden;
-}
-
-.category-skeleton {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-height: 112px;
-    padding: 13px;
-    gap: 8px;
-}
-
-.skeleton-line,
-.skeleton-category-icon,
-.skeleton-account-avatar,
-.skeleton-account-badge,
-.skeleton-account-button {
-    background: linear-gradient(
-        90deg,
-        #29394f 25%,
-        #394b63 50%,
-        #29394f 75%
-    );
-    background-size: 200% 100%;
-    animation: marketplaceShimmer 1.4s ease infinite;
-    border-radius: 5px;
-}
-
-.skeleton-category-icon {
-    width: 31px;
-    height: 31px;
-    border-radius: 7px;
-}
-
-.skeleton-line {
-    height: 9px;
-    width: 100%;
-}
-
-.skeleton-category-title {
-    width: 75%;
-}
-
-.skeleton-category-count {
-    width: 45%;
-}
-
-.skeleton-category-status {
-    width: 55%;
-    height: 7px;
-}
-
-/* =====================================================
-   ACCOUNT SKELETON LOADING
-   ===================================================== */
-
-.account-skeleton {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 16px;
-    min-width: 0;
-}
-
-.skeleton-account-top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.skeleton-account-avatar {
-    width: 40px;
-    height: 40px;
-    flex: 0 0 40px;
-    border-radius: 9px;
-}
-
-.skeleton-account-identity {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.skeleton-account-name {
-    width: 75%;
-}
-
-.skeleton-account-handle {
-    width: 50%;
-    height: 7px;
-}
-
-.skeleton-account-badge {
-    width: 58px;
-    height: 20px;
-}
-
-.skeleton-account-details {
-    display: grid;
-    gap: 10px;
-    padding: 12px 0;
-    border-top: 1px solid rgba(148, 163, 184, .12);
-    border-bottom: 1px solid rgba(148, 163, 184, .12);
-}
-
-.skeleton-account-details .skeleton-line:nth-child(odd) {
-    width: 90%;
-}
-
-.skeleton-account-details .skeleton-line:nth-child(even) {
-    width: 70%;
-}
-
-.skeleton-account-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.skeleton-account-price {
-    width: 65px;
-    height: 18px;
-}
-
-.skeleton-account-button {
-    width: 110px;
-    height: 36px;
-    border-radius: 6px;
-}
-
-@keyframes marketplaceShimmer {
-    0% {
-        background-position: 100% 0;
-    }
-    100% {
-        background-position: -100% 0;
-    }
-}
-
-/* =====================================================
-   PURCHASE MODAL — PRESERVED
-   ===================================================== */
-
-.purchase-info {
-    padding: 15px;
-    margin-bottom: 15px;
+/* Category cards follow the active theme */
+.category-card {
     color: var(--market-text);
-    background: var(--market-navy);
-    border: 1px solid var(--market-border);
-    border-radius: 8px;
+    background: var(--market-card);
+    border-color: var(--market-border);
 }
 
-.purchase-info__row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 8px;
-    font-size: 13px;
+.category-card__name {
+    color: var(--market-text);
 }
 
-.purchase-info__row--highlight {
-    padding-top: 9px;
-    margin-top: 9px;
-    color: var(--market-gold);
-    font-weight: 700;
-    border-top: 1px solid var(--market-border);
+.category-card__count {
+    color: var(--market-muted);
 }
 
-/* =====================================================
-   RESPONSIVE TABLET
-   ===================================================== */
+/* Promotional cards follow the active theme */
+.promo-card {
+    background: var(--market-card);
+    border-color: var(--market-border);
+}
 
-@media (max-width: 1024px) {
+.promo-title {
+    color: var(--market-text);
+}
+
+.promo-text {
+    color: var(--market-muted);
+}
+
+/* Search bar */
+.account-search-box {
+    background: var(--bg-card, #1e2b40);
+    border-color: var(--market-border);
+}
+
+.account-search-box input {
+    color: var(--market-text);
+}
+
+.account-search-box input::placeholder {
+    color: var(--market-muted);
+}
+
+/* Filters container if used elsewhere */
+.marketplace-filters {
+    background: var(--market-card);
+    border-color: var(--market-border);
+}
+
+.marketplace-filters h3 {
+    color: var(--market-text);
+}
+
+.marketplace-filters input,
+.marketplace-filters select {
+    color: var(--market-text);
+    background: var(--bg-secondary, #f1f3f6);
+    border-color: var(--market-border);
+}
+
+/* Purchase information */
+.purchase-info {
+    color: var(--market-text);
+    background: var(--market-card);
+    border-color: var(--market-border);
+}
+
+/* Loading skeleton */
+.account-skeleton,
+.category-skeleton {
+    background: var(--market-card);
+    border-color: var(--market-border);
+}
+
+/* Tablet and smaller laptops */
+@media (max-width: 1100px) {
+    .accounts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
     .marketplace-layout {
         grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .marketplace-filters {
-        position: static;
-        order: 1;
-    }
-
-    .marketplace-content {
-        order: 2;
-    }
-
-    .categories-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
-/* =====================================================
-   RESPONSIVE MOBILE
-   ===================================================== */
-
+/* Mobile phones */
 @media (max-width: 768px) {
-    .promo-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        margin-bottom: 22px;
+    .accounts-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .account-card {
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 12px;
+        gap: 8px;
+        box-sizing: border-box;
+    }
+
+    .account-card__image {
+        height: 125px !important;
+        max-height: 125px;
+    }
+
+    .account-card__platform {
+        font-size: 13px;
+    }
+
+    .account-card__price {
+        font-size: 18px;
+    }
+
+    .account-card__description p {
+        -webkit-line-clamp: 3;
     }
 
     .promo-card {
         padding: 13px;
     }
 
-    .categories-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
-    }
-
-    .category-card {
-        min-height: 100px;
-        padding: 11px;
-    }
-
-    .category-card__name {
-        font-size: 11px;
-    }
-
-    .category-card__count {
-        font-size: 9px;
-    }
-
-    .accounts-grid {
-        grid-template-columns: 1fr;
-        gap: 11px;
-    }
-
-    .account-card {
-        padding: 15px;
-        gap: 10px;
-    }
-
-    .account-card__platform {
-        font-size: 14px;
-    }
-
-    .account-card__price {
-        font-size: 19px;
-    }
-
-    .marketplace-filters {
-        padding: 15px;
-    }
-
     .marketplace-results-heading {
-        align-items: flex-start;
-        flex-direction: column;
         gap: 5px;
     }
 }
 
-/* =====================================================
-   SMALL MOBILE
-   ===================================================== */
-
+/* Small phones */
 @media (max-width: 380px) {
-    .categories-grid {
-        gap: 7px;
+    .account-card {
+        padding: 10px;
     }
 
-    .category-card {
-        min-height: 94px;
-        padding: 9px;
-    }
-
-    .category-card__name {
-        font-size: 10px;
+    .account-card__image {
+        height: 105px !important;
+        max-height: 105px;
     }
 
     .account-card__footer {
-        align-items: flex-start;
+        flex-wrap: wrap;
     }
 
     .account-card__price {
-        font-size: 17px;
+        font-size: 16px;
     }
 
     .account-card button,
     .account-card .btn,
-    .account-card .btn-primary,
-    .account-card__footer a {
-        padding: 8px 10px;
+    .account-card .btn-primary {
+        padding: 7px 9px;
         font-size: 10px;
     }
 }
-
-/* =====================================================
-   ACCESSIBILITY
-   ===================================================== */
-
-.category-card:focus-visible,
-.account-card button:focus-visible {
-    outline: 2px solid var(--market-gold);
-    outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .category-card,
-    .account-card,
-    .skeleton-line,
-    .skeleton-category-icon,
-    .skeleton-account-avatar,
-    .skeleton-account-badge,
-    .skeleton-account-button {
-        animation: none;
-        transition: none;
-    }
-}
-
-/* ==========================================
-   ACCOUNT SEARCH
-   ========================================== */
-
-.account-search-container {
-    margin-bottom: 16px;
-}
-
-.account-search-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 46px;
-    padding: 0 13px;
-    background: #111e32;
-    border: 1px solid var(--market-border, #35465f);
-    border-radius: 8px;
-}
-
-.account-search-box:focus-within {
-    border-color: var(--color-gold, #f5a623);
-    box-shadow: 0 0 0 2px rgba(245, 166, 35, .12);
-}
-
-.account-search-icon {
-    color: var(--color-gold, #f5a623);
-    font-size: 23px;
-}
-
-.account-search-box input {
-    flex: 1;
-    min-width: 0;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    color: #f1f5fb;
-    font-size: 12px;
-}
-
-.account-search-box input::placeholder {
-    color: #9eacc0;
-}
-
-.account-search-clear {
-    border: 0;
-    background: transparent;
-    color: var(--color-gold, #f5a623);
-    font-size: 11px;
-    cursor: pointer;
-}
-
-.account-search-status {
-    margin-top: 7px;
-    color: var(--text-secondary, #aebbd0);
-    font-size: 10px;
-}
-
-/* ==========================================
-   EMAIL CATEGORY SECTION
-   ========================================== */
-
-.email-category-group {
-    grid-column: 1 / -1;
-    margin-top: 8px;
-    padding: 13px;
-    background: rgba(245, 166, 35, .035);
-    border: 1px solid rgba(245, 166, 35, .22);
-    border-radius: 9px;
-}
-
-.email-category-heading {
-    margin-bottom: 11px;
-    color: var(--color-gold, #f5a623);
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.email-categories-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-    gap: 10px;
-}
-
-.category-card--email {
-    border-color: rgba(245, 166, 35, .3);
-}
-
-.category-card__email-label {
-    margin-bottom: 5px;
-    color: var(--color-gold, #f5a623);
-    font-size: 8px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-/* ==========================================
-   EMPTY SEARCH RESULTS
-   ========================================== */
-
-.marketplace-empty-state {
-    grid-column: 1 / -1;
-    padding: 35px 15px;
-    text-align: center;
-    color: var(--text-secondary);
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 9px;
-}
-
-.marketplace-empty-icon {
-    margin-bottom: 10px;
-    font-size: 28px;
-}
-
-.marketplace-empty-state h3 {
-    margin: 0 0 7px;
-    color: var(--text-primary);
-    font-size: 15px;
-}
-
-.marketplace-empty-state p {
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-@media (max-width: 768px) {
-    .email-categories-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
