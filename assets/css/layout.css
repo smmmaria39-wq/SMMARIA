@@ -545,3 +545,43 @@ html[data-theme="dark"] .auth-card {
         gap: 4px;
     }
 }
+/* =========================================
+   PLATFORM CATEGORY HORIZONTAL SCROLL
+========================================= */
+
+.platform-icons-card {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.platform-icons-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    padding: 2px 0 8px;
+    box-sizing: border-box;
+}
+
+.platform-icons-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================================
+   PLATFORM GRID - HORIZONTAL SCROLL
+========================================= */
+
+.platform-icons-grid {
+    display: grid;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 145px;
+    gap: 16px;
+    width: max-content;
+    align-content: start;
+}
