@@ -1,3 +1,4 @@
+
 // ===============================================
 // API Utility (Live Backend)
 // Connects directly to your Node.js + Express backend
@@ -27,9 +28,9 @@ async function request(endpoint, method = "GET", body = null) {
     config.body = JSON.stringify(body);
   }
 
-  // --- NEW: AbortController Timeout ---
+  // --- AbortController Timeout ---
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 15000); // 15 seconds
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
   config.signal = controller.signal;
 
   try {
@@ -39,16 +40,19 @@ async function request(endpoint, method = "GET", body = null) {
     if (!response.ok) {
       throw new Error(data.message || "Something went wrong");
     }
+
     return data;
   } catch (error) {
     if (error.name === "AbortError") {
       console.error(
         `API Timeout [${endpoint}]: Request took longer than 15 seconds.`,
       );
+
       throw new Error(
         "Request timed out. The server is taking too long to respond.",
       );
     }
+
     console.error(`API Error [${endpoint}]:`, error.message);
     throw error;
   } finally {
@@ -70,6 +74,10 @@ export const api = {
   createOrder: (serviceId, link, quantity) =>
     request("/orders", "POST", { serviceId, link, quantity }),
   getOrders: () => request("/orders"),
+
+  // Cancel an order
+  cancelOrder: (orderId) =>
+    request(`/orders/${encodeURIComponent(orderId)}/cancel`, "POST"),
 
   // Wallet & Payments
   getWallet: () => request("/wallet"),
