@@ -1,0 +1,14 @@
+/* Campaign builder and monitoring */
+.ab-campaign-card { display:grid; gap:13px; padding:16px; border:1px solid var(--ab-line); border-radius:11px; background:var(--ab-surface); }
+.ab-campaign-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.ab-campaign-name { font-weight:800; font-size:14px; }
+.ab-campaign-detail { color:var(--ab-muted); font-size:11px; line-height:1.6; }
+.ab-campaign-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.ab-campaign-metric { padding:10px; background:var(--ab-soft); border-radius:8px; }
+.ab-campaign-metric strong { display:block; font-size:16px; } .ab-campaign-metric span { color:var(--ab-muted); font-size:10px; }
+.ab-campaign-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.ab-calculation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:13px; background:var(--ab-soft); border-radius:10px; }
+.ab-calculation div { min-width:0; } .ab-calculation span { display:block; color:var(--ab-muted); font-size:10px; } .ab-calculation strong { display:block; margin-top:3px; font-size:14px; overflow-wrap:anywhere; }
+.ab-schedule-line { display:flex; align-items:center; gap:9px; padding:9px 0; border-bottom:1px solid var(--ab-line); font-size:12px; }
+.ab-schedule-line:last-child { border-bottom:0; }
+@media(max-width:460px) { .ab-campaign-metrics { grid-template-columns:1fr 1fr; } }

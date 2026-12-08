@@ -1,0 +1,6 @@
+/* Accessible modal dialogs */
+.ab-modal-backdrop { position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:18px; background:rgba(5,12,34,.62); }
+.ab-modal { width:min(100%,520px); max-height:min(88vh,760px); overflow:auto; padding:21px; border:1px solid var(--ab-line); border-radius:14px; background:var(--ab-surface); color:var(--ab-ink); box-shadow:0 24px 80px rgba(0,0,0,.25); }
+.ab-modal h2 { margin:0 0 8px; font-size:19px; } .ab-modal p { color:var(--ab-muted); font-size:13px; line-height:1.6; }
+.ab-modal-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin-top:18px; }
+body.ab-modal-open { overflow:hidden; }

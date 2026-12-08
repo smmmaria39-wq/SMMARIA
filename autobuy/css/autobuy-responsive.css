@@ -1,0 +1,14 @@
+/* Responsive refinements for Auto Buy */
+@media (max-width:760px) {
+  .autobuy-page { padding-bottom:20px; }
+  .ab-hero { border-radius:12px; }
+  .ab-grid { gap:12px; }
+  .ab-panel { border-radius:11px; }
+  .ab-field input,.ab-field select { min-height:46px; font-size:16px; }
+  .ab-table { min-width:590px; }
+}
+@media (max-width:390px) {
+  .ab-stats { grid-template-columns:1fr 1fr; }
+  .ab-hero h1 { font-size:24px; }
+  .ab-btn { padding:10px 12px; }
+}

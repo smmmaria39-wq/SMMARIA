@@ -1,0 +1,7 @@
+/* Execution and campaign history */
+.ab-history-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:13px; }
+.ab-history-toolbar input,.ab-history-toolbar select { min-height:38px; border:1px solid var(--ab-line); border-radius:8px; background:var(--ab-surface); color:var(--ab-ink); padding:8px 10px; font:inherit; font-size:12px; }
+.ab-history-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; padding:13px 0; border-bottom:1px solid var(--ab-line); }
+.ab-history-row:last-child { border-bottom:0; }
+.ab-history-primary { font-size:12px; font-weight:800; } .ab-history-secondary { margin-top:4px; color:var(--ab-muted); font-size:11px; line-height:1.5; }
+.ab-history-amount { text-align:right; font-size:12px; font-weight:800; }
