@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <!-- ==========================================
+         1. BASIC META & MOBILE VIEWPORT
+         ========================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    
+    <title>Auto Buy | SMMARIA Panel</title>
+    
+    <!-- ==========================================
+         2. SEO METADATA
+         ========================================== -->
+    <meta name="description" content="Schedule social media growth campaigns with SMMARIA Auto Buy. Choose a platform, service, quantity and delivery interval, then let scheduled orders run automatically.">
+    <meta name="keywords" content="SMM Panel, Social Media Marketing, SMM-MARIA, Best SMM Panel, Cheap SMM Panel, SaaS Platform, Social Media Growth, API Integration, Automated Marketing, Instagram Followers, TikTok Views, YouTube Subscribers, Facebook Likes, SEO Services, Digital Marketing Platform, SMM Reseller Panel, Social Media Management, Increase Twitter Followers, Twitch Viewers">
+    <meta name="author" content="SMM-MARIA">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://smmaria.site/auto-buy.html">
+    
+    <!-- ==========================================
+         3. THEME COLOR & WINDOWS TILES
+         ========================================== -->
+    <meta name="theme-color" content="#0f172a">
+    <meta name="msapplication-TileColor" content="#0f172a">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    
+    <!-- ==========================================
+         4. APPLE / IOS SUPPORT
+         ========================================== -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMM-MARIA">
+    
+    <!-- ==========================================
+         5. FAVICON SYSTEM (Modern Browsers)
+         Ensure these files exist in assets/icons/
+         ========================================== -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+    <link rel="shortcut icon" href="assets/icons/favicon.ico">
+    
+    <!-- ==========================================
+         6. PWA SUPPORT (Android/Installable)
+         ========================================== -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- ==========================================
+         7. SOCIAL SHARING & "BUTTON" UI PREVIEW
+         The og-image.png MUST be a 1200x630 graphic
+         designed to visually look like an app card 
+         with Login and Get Started buttons.
+         ========================================== -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SMM-MARIA">
+    <meta property="og:title" content="SMMARIA Auto Buy | Scheduled Social Growth">
+    <meta property="og:description" content="Set a total quantity, choose how much to deliver per order, and schedule recurring social media orders with SMMARIA Auto Buy.">
+    <meta property="og:image" content="assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://smmaria.site/auto-buy.html">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMMARIA Auto Buy | Scheduled Social Growth">
+    <meta name="twitter:description" content="Set a total quantity, choose how much to deliver per order, and schedule recurring social media orders with SMMARIA Auto Buy.">
+    <meta name="twitter:image" content="assets/images/og-image.png">
+    
+    <!-- ==========================================
+         8. GOOGLE FONTS: Inter & Poppins
+         ========================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ==========================================
+         9. CSS IMPORTS
+         ========================================== -->
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/cards.css">
+    <link rel="stylesheet" href="assets/css/buttons.css">
+    <link rel="stylesheet" href="assets/css/forms.css">
+    <link rel="stylesheet" href="assets/css/tables.css">
+    <link rel="stylesheet" href="assets/css/modal.css">
+    <link rel="stylesheet" href="assets/css/notifications.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- Auto Buy feature styles -->
+    <link rel="stylesheet" href="autobuy/css/autobuy.css">
+    <link rel="stylesheet" href="autobuy/css/autobuy-responsive.css">
+    <link rel="stylesheet" href="autobuy/css/autobuy-preview.css">
+    <link rel="stylesheet" href="autobuy/css/autobuy-campaign.css">
+    <link rel="stylesheet" href="autobuy/css/autobuy-history.css">
+    <link rel="stylesheet" href="autobuy/css/autobuy-modals.css">
+  
+
+      <!-- Auto Buy page styles -->
+
+    <style>
+        .autobuy-page { display:flex; flex-direction:column; gap:24px; }
+        .autobuy-hero {
+            position:relative; overflow:hidden; padding:clamp(24px,4vw,42px);
+            border:1px solid var(--border-color); border-radius:14px;
+            background:linear-gradient(120deg, rgba(245,166,35,.13), var(--bg-card) 58%);
+        }
+        .autobuy-hero__eyebrow { display:inline-flex; align-items:center; gap:8px; color:var(--color-gold); font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; margin-bottom:14px; }
+        .autobuy-hero h1 { font-family:var(--font-heading); font-size:clamp(1.65rem,3vw,2.45rem); line-height:1.2; letter-spacing:-.03em; color:var(--text-primary); margin:0 0 12px; max-width:760px; }
+        .autobuy-hero p { max-width:720px; color:var(--text-secondary); line-height:1.7; font-size:14.5px; margin:0; }
+        .autobuy-hero__actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+        .autobuy-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 16px; border-radius:8px; border:1px solid var(--border-color); text-decoration:none; font-weight:600; font-size:13px; cursor:pointer; }
+        .autobuy-btn--primary { background:var(--color-gold); color:#08164A; border-color:var(--color-gold); }
+        .autobuy-btn--secondary { background:var(--bg-card); color:var(--text-primary); }
+        .autobuy-section { scroll-margin-top:82px; }
+        .autobuy-section__heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:15px; }
+        .autobuy-section__heading h2 { font-family:var(--font-heading); color:var(--text-primary); font-size:clamp(1.15rem,2vw,1.45rem); margin:0 0 5px; }
+        .autobuy-section__heading p { color:var(--text-secondary); font-size:13.5px; line-height:1.6; margin:0; }
+        .autobuy-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+        .autobuy-card { background:var(--bg-card); border:1px solid var(--border-color); border-radius:11px; padding:18px; min-width:0; }
+        .autobuy-card__icon { width:38px; height:38px; display:grid; place-items:center; border-radius:9px; color:var(--color-gold); background:rgba(245,166,35,.12); margin-bottom:13px; }
+        .autobuy-card h3 { color:var(--text-primary); font-size:14px; margin:0 0 7px; }
+        .autobuy-card p { color:var(--text-secondary); font-size:13px; line-height:1.65; margin:0; }
+        .autobuy-layout { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr); gap:16px; align-items:start; }
+        .autobuy-panel { background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:clamp(16px,2.5vw,22px); }
+        .autobuy-panel h3 { color:var(--text-primary); font-size:15px; margin:0 0 7px; }
+        .autobuy-panel > p { color:var(--text-secondary); font-size:13px; line-height:1.6; margin:0 0 18px; }
+        .autobuy-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+        .autobuy-field { display:flex; flex-direction:column; gap:7px; min-width:0; }
+        .autobuy-field--full { grid-column:1/-1; }
+        .autobuy-field label { color:var(--text-primary); font-size:12.5px; font-weight:600; }
+        .autobuy-field input,.autobuy-field select { width:100%; min-height:43px; border:1px solid var(--border-color); border-radius:7px; padding:10px 12px; background:var(--bg-body); color:var(--text-primary); font:inherit; font-size:13px; }
+        .autobuy-field small { color:var(--text-muted); font-size:11.5px; line-height:1.45; }
+        .autobuy-note { display:flex; align-items:flex-start; gap:10px; padding:13px; border:1px solid rgba(245,166,35,.35); border-radius:8px; background:rgba(245,166,35,.07); color:var(--text-secondary); font-size:12px; line-height:1.6; margin-top:16px; }
+        .autobuy-note strong { color:var(--text-primary); }
+        .autobuy-steps { display:grid; gap:12px; counter-reset:autobuy-step; }
+        .autobuy-step { display:flex; gap:13px; align-items:flex-start; padding:14px; border:1px solid var(--border-color); border-radius:9px; background:var(--bg-card); counter-increment:autobuy-step; }
+        .autobuy-step:before { content:counter(autobuy-step); flex:0 0 30px; height:30px; display:grid; place-items:center; border:1px solid var(--color-gold); border-radius:50%; color:var(--color-gold); font-weight:700; font-size:13px; }
+        .autobuy-step h3 { color:var(--text-primary); font-size:13.5px; margin:0 0 4px; }
+        .autobuy-step p { color:var(--text-secondary); font-size:12.5px; line-height:1.6; margin:0; }
+        .autobuy-example { border:1px solid var(--border-color); border-radius:10px; padding:16px; background:var(--bg-body); }
+        .autobuy-example__row { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--border-color); font-size:12.5px; }
+        .autobuy-example__row:last-child { border-bottom:0; }
+        .autobuy-example__row span:first-child { color:var(--text-secondary); }
+        .autobuy-example__row strong { color:var(--text-primary); text-align:right; }
+        .autobuy-timeline { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:15px; }
+        .autobuy-timeline div { padding:11px 8px; border-radius:8px; background:var(--bg-card); border:1px solid var(--border-color); text-align:center; }
+        .autobuy-timeline strong { display:block; color:var(--text-primary); font-size:12px; margin-bottom:4px; }
+        .autobuy-timeline span { color:var(--text-muted); font-size:10.5px; }
+        .autobuy-platforms { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+        .autobuy-platform { display:flex; align-items:center; gap:9px; padding:12px; border:1px solid var(--border-color); border-radius:8px; background:var(--bg-card); color:var(--text-primary); font-size:12.5px; font-weight:600; }
+        .autobuy-platform i { width:8px; height:8px; border-radius:50%; background:var(--color-gold); flex:0 0 auto; }
+        .autobuy-faq { border-top:1px solid var(--border-color); padding:14px 0; }
+        .autobuy-faq:first-of-type { border-top:0; }
+        .autobuy-faq h3 { color:var(--text-primary); font-size:13px; margin:0 0 6px; }
+        .autobuy-faq p { color:var(--text-secondary); font-size:12.5px; line-height:1.65; margin:0; }
+        .autobuy-muted { color:var(--text-muted); font-size:11.5px; line-height:1.6; }
+        .autobuy-confirm-label { display:flex; align-items:flex-start; gap:9px; color:var(--text-primary); font-size:12px; line-height:1.55; }
+        .autobuy-confirm-label input { width:16px; min-height:16px; margin:1px 0 0; accent-color:var(--color-gold); flex:0 0 auto; }
+        [data-ab-wallet] { display:grid; gap:5px; color:var(--text-primary); font-size:22px; font-weight:700; }
+        [data-ab-wallet] .ab-help { font-size:11px; color:var(--text-muted); font-weight:400; }
+        [data-ab-preview] { margin-top:10px; }
+        [data-ab-preview] .ab-preview { color:var(--text-primary); }
+        @media(max-width:1000px) { .autobuy-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .autobuy-layout { grid-template-columns:1fr; } }
+        @media(max-width:650px) { .autobuy-grid,.autobuy-form-grid { grid-template-columns:1fr; } .autobuy-field--full { grid-column:auto; } .autobuy-platforms { grid-template-columns:repeat(2,minmax(0,1fr)); } .autobuy-timeline { grid-template-columns:repeat(2,minmax(0,1fr)); } .autobuy-hero__actions { flex-direction:column; } .autobuy-btn { width:100%; } }
+    </style>
+ 
+</head>
+<body data-page="autobuy">
+    <div class="app-container">
+        
+       <!-- SIDEBAR COMPONENT -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__header">
+                <a href="dashboard.html" class="sidebar__logo">
+                    <span class="logo-text">SMM<span class="text-gold">MARIA</span></span>
+                </a>
+                <button class="sidebar__collapse-btn" id="collapse-btn" aria-label="Collapse Sidebar">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+            </div>
+            
+            <nav class="sidebar__nav">
+                <ul class="sidebar__menu">
+                    <li class="sidebar__item "><a href="dashboard.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg><span class="link-text">Dashboard</span></a></li>
+                    <li class="sidebar__item"><a href="new-order.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg><span class="link-text">New Order</span></a></li>
+                    <li class="sidebar__item"><a href="mass-order.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg><span class="link-text">Mass Order</span></a></li>
+                    <li class="sidebar__item"><a href="services.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span class="link-text">Services</span></a></li>
+                    <li class="sidebar__item"><a href="orders.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"></path><polyline points="9 11 12 14 15 11"></polyline><line x1="12" y1="2" x2="12" y2="14"></line></svg><span class="link-text">Orders</span></a></li>
+                     <li class="sidebar__item"><a href="buy-account.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="link-text">Buy Account</span></a></li>
+                    <li class="sidebar__item"><a href="my-accounts.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="link-text">My Accounts</span></a></li>
+                    <li class="sidebar__item"><a href="tickets.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span class="link-text">Tickets</span><span class="badge badge--notification">3</span></a></li>
+                    <li class="sidebar__item"><a href="wallet.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg><span class="link-text">Wallet</span></a></li>
+                    <li class="sidebar__item"><a href="refill.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg><span class="link-text">Refill</span></a></li>
+                    <li class="sidebar__item"><a href="api.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span class="link-text">API</span></a></li>
+                    <li class="sidebar__item"><a href="affiliate.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span class="link-text">Affiliate</span></a></li>
+                    <li class="sidebar__item">
+                        <a href="buy-child-panel.html" class="sidebar__link">
+                            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span class="link-text"> Child Panel</span>
+                        </a>
+                    </li>
+                    <li class="sidebar__item active"><a href="auto%20buy.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span class="link-text">Auto Buy</span></a></li>
+                    <li class="sidebar__item"><a href="settings.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span class="link-text">Settings/Notifications</span></a></li>
+                    <li class="sidebar__item "><a href="invoice.html" class="sidebar__link"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line></svg><span class="link-text">Invoice</span></a></li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar__widgets">
+                <div class="sidebar__widget">
+                    <span class="sidebar__widget-label">Account Balance</span>
+                    <div class="widget-balance" data-widget="balance">
+                        <span class="widget-balance__amount" data-widget="balance-value">$0.00</span>
+                        <a href="wallet.html" class="widget-balance__btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
+                            Add Funds
+                        </a>
+                    </div>
+                </div>
+
+
+
+                <div class="sidebar__widget" data-widget-section="currency">
+                    <span class="sidebar__widget-label">
+                        <svg class="widget-label__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        Currency
+                    </span>
+                    <div class="widget-currency" data-widget="currency">
+                        <button class="widget-currency__selected" id="currencySelectedBtn" type="button">
+                            <span class="widget-currency__flag" id="currencyFlag">USD</span>
+                            <span class="widget-currency__code" id="currencyCode">USD</span>
+                            <svg class="widget-currency__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="widget-currency__dropdown" id="currencyDropdown">
+                            <div class="widget-currency__search">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                <input type="text" class="widget-currency__search-input" id="currencySearchInput" placeholder="Search currency..." autocomplete="off">
+                            </div>
+                            <div class="widget-currency__list" id="currencyList">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar__widget" data-widget-section="statistics">
+                    <span class="sidebar__widget-label">
+                        <svg class="widget-label__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+                        Statistics
+                    </span>
+                    <div class="widget-stats">
+                        <div class="widget-stat">
+                            <span class="widget-stat__label">Total</span>
+                            <span class="widget-stat__value" data-stat="total-orders">0</span>
+                        </div>
+                        <div class="widget-stat">
+                            <span class="widget-stat__label">Completed</span>
+                            <span class="widget-stat__value" data-stat="completed-orders">0</span>
+                        </div>
+                        <div class="widget-stat">
+                            <span class="widget-stat__label">Processing</span>
+                            <span class="widget-stat__value" data-stat="processing-orders">0</span>
+                        </div>
+                        <div class="widget-stat">
+                            <span class="widget-stat__label">Success</span>
+                            <span class="widget-stat__value widget-stat__value--accent" data-stat="success-rate">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar__widget" data-widget-section="services">
+                    <span class="sidebar__widget-label">
+                        <svg class="widget-label__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+                        Service Status
+                    </span>
+                    <div class="widget-services">
+                        <div class="widget-service" data-service-status="instagram" data-status="online">
+                            <span class="widget-service__dot" data-status-indicator></span>
+                            <span class="widget-service__name">Instagram</span>
+                            <span class="widget-service__status">Online</span>
+                        </div>
+                        <div class="widget-service" data-service-status="tiktok" data-status="online">
+                            <span class="widget-service__dot" data-status-indicator></span>
+                            <span class="widget-service__name">TikTok</span>
+                            <span class="widget-service__status">Online</span>
+                        </div>
+                        <div class="widget-service" data-service-status="facebook" data-status="online">
+                            <span class="widget-service__dot" data-status-indicator></span>
+                            <span class="widget-service__name">Facebook</span>
+                            <span class="widget-service__status">Online</span>
+                        </div>
+                        <div class="widget-service" data-service-status="youtube" data-status="online">
+                            <span class="widget-service__dot" data-status-indicator></span>
+                            <span class="widget-service__name">YouTube</span>
+                            <span class="widget-service__status">Online</span>
+                        </div>
+                        <div class="widget-service" data-service-status="telegram" data-status="online">
+                            <span class="widget-service__dot" data-status-indicator"></span>
+                            <span class="widget-service__name">Telegram</span>
+                            <span class="widget-service__status">Online</span>
+                        </div>
+                        <div class="widget-service" data-service-status="twitter" data-status="online">
+                            <span class="widget-service__dot" data-status-indicator></span>
+                            <span class="widget-service__name">Twitter/X</span>
+                            <span class="widget-service__status">Online</span>
+                        </div>
+                        <div class="widget-service" data-service-status="spotify" data-status="online">
+                            <span class="widget-service__dot" data-status-indicator></span>
+                            <span class="widget-service__name">Spotify</span>
+                            <span class="widget-service__status">Online</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar__widget" data-widget-section="help">
+                    <span class="sidebar__widget-label">
+                        <svg class="widget-label__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        Help & Support
+                    </span>
+                <div class="widget-help">
+                     <a href="support.html" class="widget-help__btn widget-help__btn--chat">
+                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                         Live Chat
+                    </a>
+                        <button class="widget-help__btn widget-help__btn--ticket" data-widget="open-ticket">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                            Open Ticket
+                        </button>
+                        <button class="widget-help__btn widget-help__btn--whatsapp" data-widget="whatsapp-support">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                            WhatsApp Support
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar__widget" data-widget-section="community">
+                    <span class="sidebar__widget-label">
+                        <svg class="widget-label__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        Community
+                    </span>
+                    <div class="widget-community">
+                        <a href="#" class="widget-community__link" data-community="telegram" title="Telegram">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        </a>
+                        <a href="#" class="widget-community__link" data-community="whatsapp" title="WhatsApp Group">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        </a>
+                        <a href="#" class="widget-community__link" data-community="discord" title="Discord">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar__footer">
+               <a href="login.html" class="sidebar__link sidebar__link--logout" onclick="handleLogout()"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg><span class="link-text">Logout</span></a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="main-wrapper">
+            
+            <!-- NAVBAR COMPONENT -->
+            <header class="navbar">
+                <div class="navbar__left">
+                    <button class="navbar__toggle" id="mobile-menu-toggle" aria-label="Open Menu">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <div class="navbar__search">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Search Auto Buy..." class="navbar__search-input" aria-label="Search">
+                    </div>
+                </div>
+                
+                <div class="navbar__right">
+                    <div class="navbar__balance">
+                        <span class="balance-label">Balance:</span>
+                       <span class="balance-amount text-gold">0.00</span>
+                    </div>
+                    
+                    <!-- NEW NOTIFICATION BUTTON -->
+        <a href="notifications.html" class="navbar__icon-btn" id="notif-btn" aria-label="Notifications" style="position: relative;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <!-- Badge will be injected here by JS -->
+        </a>
+                    
+                    <div class="navbar__profile">
+                        <div class="avatar">..</div>
+                        <div class="profile__info">
+                            <span class="profile__name">Guest</span>
+                            <span class="profile__role">User</span>
+                        </div>
+                     
+                    </div>
+                </div>
+            </header>
+
+            <!-- AUTO BUY PAGE CONTENT -->
+            <main class="content-area" id="page-content">
+
+                <div class="autobuy-page" data-autobuy-page>
+                    <section class="autobuy-hero">
+                        <div class="autobuy-hero__eyebrow">
+                            <span aria-hidden="true">●</span> SMMARIA AUTOMATION
+                        </div>
+                        <h1>Plan your growth. Let Auto Buy handle the schedule.</h1>
+                        <p>Auto Buy lets you split a large social media order into smaller scheduled orders. Choose a platform and service, set your total quantity, decide how much should be sent each time, and select an interval from 10 to 60 minutes.</p>
+                        <div class="autobuy-hero__actions">
+                            <a class="autobuy-btn autobuy-btn--primary" href="#autobuy-setup">Set up an Auto Buy campaign <span aria-hidden="true">→</span></a>
+                            <a class="autobuy-btn autobuy-btn--secondary" href="#how-to-buy">Learn how it works</a>
+                        </div>
+                    </section>
+
+                    <section class="autobuy-section" aria-labelledby="autobuy-benefits-title">
+                        <div class="autobuy-section__heading">
+                            <div>
+                                <h2 id="autobuy-benefits-title">Why use Auto Buy?</h2>
+                                <p>Schedule repeated order placements instead of returning to submit every batch manually.</p>
+                            </div>
+                        </div>
+                        <div class="autobuy-grid">
+                            <article class="autobuy-card">
+                                <div class="autobuy-card__icon" aria-hidden="true">◷</div>
+                                <h3>Save time</h3>
+                                <p>Set up your campaign once. Scheduled executions can be handled by the Auto Buy service without you manually submitting each batch.</p>
+                            </article>
+                            <article class="autobuy-card">
+                                <div class="autobuy-card__icon" aria-hidden="true">▤</div>
+                                <h3>Break orders into batches</h3>
+                                <p>Divide a larger target quantity into smaller orders using the batch size you choose.</p>
+                            </article>
+                            <article class="autobuy-card">
+                                <div class="autobuy-card__icon" aria-hidden="true">◷</div>
+                                <h3>Choose your pace</h3>
+                                <p>Select an interval from 10 to 60 minutes to control how frequently the next batch is scheduled.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="autobuy-layout" id="autobuy-setup">
+                        <div class="autobuy-panel">
+                            <h3>Set up your Auto Buy campaign</h3>
+                            <p>Choose the service and delivery schedule you want. Your available service options and final pricing will be provided by SMMARIA when the Auto Buy modules are connected.</p>
+                            <form id="autobuy-campaign-form" data-ab-campaign-form autocomplete="off">
+                                <div class="autobuy-form-grid">
+                                    <div class="autobuy-field">
+                                        <label for="autobuy-platform">1. Select platform</label>
+                                        <select id="autobuy-platform" name="platformId" required>
+                                            <option value="">Choose a platform</option>
+                                            <option value="instagram">Instagram</option>
+                                            <option value="tiktok">TikTok</option>
+                                            <option value="facebook">Facebook</option>
+                                            <option value="youtube">YouTube</option>
+                                            <option value="telegram">Telegram</option>
+                                            <option value="twitter">X / Twitter</option>
+                                            <option value="whatsapp">WhatsApp</option>
+                                        </select>
+                                        <small>Select the platform where you want the service.</small>
+                                    </div>
+                                    <div class="autobuy-field">
+                                        <label for="autobuy-service">2. Select service</label>
+                                        <select id="autobuy-service" name="serviceId" required>
+                                            <option value="">Select a platform first</option>
+                                        </select>
+                                        <small>Available services will depend on the selected platform.</small>
+                                    </div>
+                                    <div class="autobuy-field autobuy-field--full">
+                                        <label for="autobuy-link">3. Target profile or post link</label>
+                                        <input id="autobuy-link" name="targetUrl" type="url" placeholder="Paste a public profile, channel, post or video URL" required>
+                                        <small>Auto Buy checks whether this is the correct type of link for the selected service.</small>
+                                        <div data-ab-link-status class="ab-link-state" aria-live="polite">Paste a link to validate it.</div>
+                                        <div data-ab-preview aria-live="polite"></div>
+                                    </div>
+                                    <div class="autobuy-field">
+                                        <label for="autobuy-total">4. Total quantity</label>
+                                        <input id="autobuy-total" name="totalQuantity" type="number" min="1" step="1" placeholder="e.g. 1000" required>
+                                        <small>The full quantity you want the campaign to order.</small>
+                                    </div>
+                                    <div class="autobuy-field">
+                                        <label for="autobuy-batch">5. Quantity per execution</label>
+                                        <input id="autobuy-batch" name="batchQuantity" type="number" min="1" step="1" placeholder="e.g. 50" required>
+                                        <small>How much should be submitted each time.</small>
+                                    </div>
+                                    <div class="autobuy-field">
+                                        <label for="autobuy-duration">6. Campaign duration</label>
+                                        <select id="autobuy-duration" name="durationDays" required>
+                                            <option value="7">7 days</option>
+                                            <option value="14">14 days</option>
+                                            <option value="21">21 days</option>
+                                            <option value="30" selected>Full month (30 days)</option>
+                                            <option value="31">31 days</option>
+                                        </select>
+                                        <small>Choose how long Auto Buy should keep scheduling batches.</small>
+                                    </div>
+                                    <div class="autobuy-field">
+                                        <label for="autobuy-start">Campaign start (optional)</label>
+                                        <input id="autobuy-start" name="startAt" type="datetime-local">
+                                        <small>Leave blank to start as soon as the backend activates the campaign.</small>
+                                    </div>
+                                    <div class="autobuy-field autobuy-field--full">
+                                        <label for="autobuy-interval">7. Execution interval</label>
+                                        <select id="autobuy-interval" name="intervalMinutes" required>
+                                            <option value="">Choose interval</option>
+                                            <option value="10">Every 10 minutes</option>
+                                            <option value="15">Every 15 minutes</option>
+                                            <option value="20">Every 20 minutes</option>
+                                            <option value="25">Every 25 minutes</option>
+                                            <option value="30">Every 30 minutes</option>
+                                            <option value="35">Every 35 minutes</option>
+                                            <option value="40">Every 40 minutes</option>
+                                            <option value="45">Every 45 minutes</option>
+                                            <option value="50">Every 50 minutes</option>
+                                            <option value="55">Every 55 minutes</option>
+                                            <option value="60">Every 60 minutes (1 hour)</option>
+                                        </select>
+                                        <small>Choose how long the system waits between scheduled executions.</small>
+                                    </div>
+                                </div>
+                                <div class="autobuy-field autobuy-field--full" style="margin-top:14px;">
+                                    <label for="autobuy-daily-budget">Optional daily spending limit (USD)</label>
+                                    <input id="autobuy-daily-budget" name="dailyBudget" type="number" min="0" step="0.01" placeholder="No daily limit">
+                                    <small>Optional safeguard. The backend must enforce this limit across scheduled executions.</small>
+                                </div>
+                                <div class="autobuy-field autobuy-field--full" style="margin-top:12px;">
+                                    <label for="autobuy-total-budget">Optional maximum campaign budget (USD)</label>
+                                    <input id="autobuy-total-budget" name="totalBudget" type="number" min="0" step="0.01" placeholder="No campaign budget cap">
+                                </div>
+                                <div class="autobuy-note">
+                                    <span aria-hidden="true">ⓘ</span>
+                                    <div><strong>Wallet protection:</strong> Auto Buy uses your existing SMMARIA wallet. Each batch should be charged securely by the backend only when its execution is accepted. The page never deducts funds itself.</div>
+                                </div>
+                                <div class="autobuy-field autobuy-field--full" style="margin-top:14px;">
+                                    <label class="autobuy-confirm-label"><input type="checkbox" name="targetConfirmed" required> I have checked the target preview and confirm this is the exact account or content I want to use.</label>
+                                </div>
+                                <div data-ab-calculation aria-live="polite" style="margin-top:14px;"></div>
+                                <div data-ab-form-message aria-live="polite" style="margin-top:12px;"></div>
+                                <button class="autobuy-btn autobuy-btn--primary" type="submit" style="margin-top:14px;">Create Auto Buy campaign</button>
+                            </form>
+                        </div>
+
+                        <aside class="autobuy-panel">
+                            <h3>Example schedule</h3>
+                            <p>For a campaign with 1,000 total units, 50 units per execution and a 30-minute interval:</p>
+                            <div class="autobuy-example">
+                                <div class="autobuy-example__row"><span>Total quantity</span><strong>1,000</strong></div>
+                                <div class="autobuy-example__row"><span>Per execution</span><strong>50</strong></div>
+                                <div class="autobuy-example__row"><span>Interval</span><strong>30 minutes</strong></div>
+                                <div class="autobuy-example__row"><span>Planned executions</span><strong>20</strong></div>
+                            </div>
+                            <div class="autobuy-timeline" aria-label="Illustrative schedule">
+                                <div><strong>Batch 1</strong><span>50 units</span></div>
+                                <div><strong>+30 min</strong><span>Batch 2</span></div>
+                                <div><strong>+30 min</strong><span>Batch 3</span></div>
+                                <div><strong>Continue</strong><span>Until target</span></div>
+                            </div>
+                            <p class="autobuy-muted" style="margin:14px 0 0;">Illustrative schedule only. Actual execution depends on service limits, available wallet funds, supplier acceptance and campaign status.</p>
+                        </aside>
+                    </section>
+
+                    <section class="autobuy-section" aria-labelledby="autobuy-live-title">
+                        <div class="autobuy-section__heading"><div><h2 id="autobuy-live-title">Your Auto Buy dashboard</h2><p>Monitor active campaigns, the next scheduled batches, wallet funds and generated orders.</p></div></div>
+                        <div class="autobuy-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+                            <div class="autobuy-panel"><h3>Available wallet balance</h3><div data-ab-wallet><span class="autobuy-muted">Loading your SMMARIA wallet…</span></div></div>
+                            <div class="autobuy-panel"><h3>Upcoming executions</h3><div data-ab-schedule><div class="autobuy-muted">Your schedule will appear here.</div></div></div>
+                        </div>
+                        <div class="autobuy-panel" style="margin-top:14px;"><h3>Campaigns</h3><p>Pause, resume or cancel future executions. Orders already submitted remain in your SMMARIA Orders history.</p><div data-ab-campaign-list><div class="autobuy-muted">Your campaigns will appear here.</div></div></div>
+                        <div class="autobuy-panel" style="margin-top:14px;"><h3>Auto Buy order history</h3><div data-ab-orders><div class="autobuy-muted">Generated orders will appear here.</div></div></div>
+                        <div class="autobuy-panel" style="margin-top:14px;"><h3>Execution activity</h3><div data-ab-history><div class="autobuy-muted">Execution history will appear here.</div></div></div>
+                        <div class="autobuy-panel" style="margin-top:14px;"><h3>Notifications</h3><div data-ab-notifications><div class="autobuy-muted">Campaign alerts will appear here.</div></div></div>
+                        <div data-ab-global-message aria-live="polite" style="margin-top:12px;"></div>
+                    </section>
+
+                    <section class="autobuy-section" id="how-to-buy">
+                        <div class="autobuy-section__heading">
+                            <div>
+                                <h2>How to buy with Auto Buy</h2>
+                                <p>Follow these steps when creating a scheduled campaign.</p>
+                            </div>
+                        </div>
+                        <div class="autobuy-steps">
+                            <article class="autobuy-step"><div><h3>Fund your SMMARIA wallet</h3><p>Make sure your wallet has enough funds for the batches you want to schedule. Auto Buy uses your existing SMMARIA wallet rather than a separate Auto Buy balance.</p></div></article>
+                            <article class="autobuy-step"><div><h3>Choose a platform and service</h3><p>Select the social platform, then choose an available service such as followers, views, likes, shares or another supported service.</p></div></article>
+                            <article class="autobuy-step"><div><h3>Paste and verify your target link</h3><p>Auto Buy checks the platform and expected target type, then requests a preview where supported. Confirm the displayed account, channel, post or video before continuing.</p></div></article>
+                            <article class="autobuy-step"><div><h3>Set your total and batch quantities</h3><p>Enter the full amount you want to order and the smaller quantity to be submitted in each execution. The final batch can be smaller if the remaining quantity is less than your batch size.</p></div></article>
+                            <article class="autobuy-step"><div><h3>Choose your duration and interval</h3><p>Run a campaign for up to a full month and choose an execution interval from 10 to 60 minutes. The backend scheduler continues even when you close the page.</p></div></article>
+                            <article class="autobuy-step"><div><h3>Review and activate your campaign</h3><p>Check the service, target link, total quantity, batch size, interval and estimated cost before confirming. Once activated, the backend scheduler can process due executions.</p></div></article>
+                            <article class="autobuy-step"><div><h3>Track the generated orders</h3><p>Each execution will appear in your regular SMMARIA Orders history with the <strong>Auto Buy Orders</strong> label so you can identify scheduled orders.</p></div></article>
+                        </div>
+                    </section>
+
+                    <section class="autobuy-section">
+                        <div class="autobuy-section__heading">
+                            <div>
+                                <h2>Platforms and service types</h2>
+                                <p>Auto Buy is intended to support the platforms and services available in your SMMARIA service catalogue.</p>
+                            </div>
+                        </div>
+                        <div class="autobuy-platforms">
+                            <div class="autobuy-platform"><i></i> Instagram</div>
+                            <div class="autobuy-platform"><i></i> TikTok</div>
+                            <div class="autobuy-platform"><i></i> Facebook</div>
+                            <div class="autobuy-platform"><i></i> YouTube</div>
+                            <div class="autobuy-platform"><i></i> Telegram</div>
+                            <div class="autobuy-platform"><i></i> X / Twitter</div>
+                            <div class="autobuy-platform"><i></i> WhatsApp</div>
+                        </div>
+                        <div class="autobuy-note">
+                            <span aria-hidden="true">ⓘ</span>
+                            <div>Not every platform offers every service type. The selectable services should be based on the active services configured in SMMARIA, including their minimum and maximum order quantities.</div>
+                        </div>
+                    </section>
+
+                    <section class="autobuy-section">
+                        <div class="autobuy-section__heading">
+                            <div>
+                                <h2>Important things to know</h2>
+                                <p>Understand how scheduled orders and wallet charges are expected to work.</p>
+                            </div>
+                        </div>
+                        <div class="autobuy-panel">
+                            <div class="autobuy-faq">
+                                <h3>Do I need to keep the page open?</h3>
+                                <p>No. The scheduler is designed to run on the Auto Buy backend, not in your browser. Once a campaign is activated, it should continue according to its schedule even if you close the page or log out.</p>
+                            </div>
+                            <div class="autobuy-faq">
+                                <h3>How are orders charged?</h3>
+                                <p>Each generated order should use the normal SMMARIA service price and secure backend wallet deduction process. The campaign should not charge the full planned amount twice or deduct money in the browser.</p>
+                            </div>
+                            <div class="autobuy-faq">
+                                <h3>Where can I find my Auto Buy orders?</h3>
+                                <p>Generated orders should appear in your existing Orders page and carry the <strong>Auto Buy Orders</strong> source label.</p>
+                            </div>
+                            <div class="autobuy-faq">
+                                <h3>What if my wallet does not have enough funds?</h3>
+                                <p>A scheduled execution should not be submitted unless the backend can safely confirm and reserve or deduct the required amount. The campaign should report a clear status when an execution cannot proceed.</p>
+                            </div>
+                            <div class="autobuy-faq">
+                                <h3>Can I choose any quantity or interval?</h3>
+                                <p>Quantities must comply with the selected service's minimum and maximum limits. The interval choices on this page range from 10 to 60 minutes.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+
+               <!-- DESKTOP FOOTER COMPONENT -->
+            <footer class="footer">
+                <p class="footer__text">© 2026 SMMMARIA Panel. All rights reserved.</p>
+                <div class="footer__links">
+                    <a href="terms.html">Terms</a>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </footer>
+        </div>
+
+        <!-- MOBILE BOTTOM NAVIGATION -->
+        <nav class="mobile-nav">
+            <a href="dashboard.html" class="mobile-nav__link">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="services.html" class="mobile-nav__link">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <span>Services</span>
+            </a>
+            <a href="orders.html" class="mobile-nav__link">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"></path><polyline points="9 11 12 14 15 11"></polyline><line x1="12" y1="2" x2="12" y2="14"></line></svg>
+                <span>Orders</span>
+            </a>
+            <a href="wallet.html" class="mobile-nav__link">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                <span>Wallet</span>
+            </a>
+              <a href="updates.html" class="mobile-nav__link">
+    <svg viewBox="0 0 24 24"
+         width="22"
+         height="22"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <!-- Updates / Announcement Icon -->
+        <path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"></path>
+        <path d="M8 9h8"></path>
+        <path d="M8 13h5"></path>
+        <path d="M8 17h3"></path>
+        <path d="M2 11h4"></path>
+    </svg>
+
+    <span>Updates</span>
+</a>
+        </nav>
+
+        <!-- MOBILE OVERLAY -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    </div>
+
+    <!-- JS Imports -->
+    <script>
+      window.SMMARIA_AUTO_BUY_CONFIG = Object.assign({}, window.SMMARIA_AUTO_BUY_CONFIG || {}, {
+        apiBaseUrl: (window.SMMARIA_AUTO_BUY_CONFIG && window.SMMARIA_AUTO_BUY_CONFIG.apiBaseUrl) || window.SMMARIA_AUTO_BUY_API_URL || window.SMMARIA_API_URL || "",
+        mainApiBaseUrl: window.SMMARIA_API_URL || "",
+        apiPrefix: "/api/v1/auto-buy",
+        currency: "USD"
+      });
+    </script>
+    <script type="module" src="assets/js/app.js"></script>
+    <script type="module" src="autobuy/js/app.js"></script>
+</body>
+</html>
