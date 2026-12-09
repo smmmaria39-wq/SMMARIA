@@ -4,7 +4,7 @@
  * Set this to the deployed Auto Buy backend BASE URL only.
  * Do not append /api/v1/auto-buy; apiPrefix adds it automatically.
  */
-const AUTO_BUY_BACKEND_URL = "https://YOUR-AUTO-BUY-BACKEND-URL";
+const AUTO_BUY_BACKEND_URL = " https://auto-buy-backend-production.up.railway.app";
 
 const supplied = typeof window !== "undefined"
   ? (window.SMMARIA_AUTO_BUY_CONFIG || {})
