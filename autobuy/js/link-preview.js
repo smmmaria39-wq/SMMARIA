@@ -7,9 +7,17 @@ import {
   validateResolvedTarget
 } from "./link-validator.js";
 
+// ======================================================
+// STATE
+// ======================================================
+
 let timer = null;
 let activeController = null;
 let requestSequence = 0;
+
+// ======================================================
+// BIND LINK PREVIEW
+// ======================================================
 
 export function bindLinkPreview({
   platformInput,
@@ -24,18 +32,28 @@ export function bindLinkPreview({
     return () => {};
   }
 
+  // --------------------------------------------------
+  // UPDATE AND REVALIDATE
+  // --------------------------------------------------
+
   const update = () => {
     clearTimeout(timer);
 
+    // Cancel any previous request.
     activeController?.abort();
     activeController = null;
 
+    // Invalidate all previous validation results.
     requestSequence += 1;
+
     const sequence = requestSequence;
 
     if (confirmInput) {
       confirmInput.checked = false;
     }
+
+    // Immediately clear the saved campaign validation.
+    onValidated?.(null);
 
     timer = setTimeout(async () => {
       const url = urlInput.value.trim();
@@ -48,7 +66,6 @@ export function bindLinkPreview({
           "Paste a target link to check it."
         );
 
-        onValidated?.(null);
         return;
       }
 
@@ -75,9 +92,10 @@ export function bindLinkPreview({
       );
 
       try {
-        // ------------------------------------------
+
+        // ==========================================
         // STEP 1: LOCAL PLATFORM VALIDATION
-        // ------------------------------------------
+        // ==========================================
 
         const validation = await validateTarget({
           platformId: platformInput?.value,
@@ -85,7 +103,9 @@ export function bindLinkPreview({
           url
         });
 
-        if (sequence !== requestSequence) return;
+        if (sequence !== requestSequence) {
+          return;
+        }
 
         if (!validation.valid) {
           showError(
@@ -96,14 +116,16 @@ export function bindLinkPreview({
           );
 
           onValidated?.(null);
+
           return;
         }
 
-        // ------------------------------------------
+        // ==========================================
         // STEP 2: BACKEND DESTINATION RESOLUTION
-        // ------------------------------------------
+        // ==========================================
 
         const controller = new AbortController();
+
         activeController = controller;
 
         setStatus(
@@ -126,7 +148,9 @@ export function bindLinkPreview({
           }
         );
 
-        if (sequence !== requestSequence) return;
+        if (sequence !== requestSequence) {
+          return;
+        }
 
         const preview =
           response?.preview ||
@@ -134,9 +158,9 @@ export function bindLinkPreview({
           response?.data ||
           response;
 
-        // ------------------------------------------
-        // STEP 3: VERIFY THE RESOLVED DESTINATION
-        // ------------------------------------------
+        // ==========================================
+        // STEP 3: VERIFY RESOLVED DESTINATION
+        // ==========================================
 
         const resolved = validateResolvedTarget({
           initialValidation: validation,
@@ -154,12 +178,18 @@ export function bindLinkPreview({
           );
 
           onValidated?.(null);
+
           return;
         }
 
-        // ------------------------------------------
-        // STEP 4: BUILD THE FINAL PREVIEW
-        // ------------------------------------------
+        // ==========================================
+        // STEP 4: BUILD FINAL VALIDATION RESULT
+        // ==========================================
+
+        const resolvedUrl =
+          resolved.resolvedUrl ||
+          preview.resolvedUrl ||
+          validation.url;
 
         const result = {
           ...validation,
@@ -168,20 +198,23 @@ export function bindLinkPreview({
 
           valid: true,
 
+          // Preserve the URL originally entered.
           originalUrl: validation.url,
 
-          url:
-            resolved.resolvedUrl ||
-            validation.url,
+          // Store the resolved destination separately.
+          resolvedUrl,
 
-          targetUrl:
-            resolved.resolvedUrl ||
-            validation.url,
+          url: resolvedUrl,
+          targetUrl: resolvedUrl,
 
           platformId: resolved.platformId,
           platformName: resolved.platformName,
           targetType: resolved.targetType
         };
+
+        // ==========================================
+        // STEP 5: RENDER SUCCESSFUL PREVIEW
+        // ==========================================
 
         renderPreview(previewRoot, result);
 
@@ -191,9 +224,22 @@ export function bindLinkPreview({
           "valid"
         );
 
-        onValidated?.(result);
+        // ==========================================
+        // STEP 6: SAVE VALIDATION FOR CAMPAIGN
+        // ==========================================
+
+        // IMPORTANT:
+        // Pass the original entered URL as argument 2.
+        // Do not pass the resolved URL here.
+        //
+        // campaign.js compares this URL with the
+        // original target URL in the campaign form.
+
+        onValidated?.(result, url);
 
       } catch (error) {
+
+        // Ignore requests that were cancelled or replaced.
         if (
           error.name === "AbortError" ||
           (
@@ -204,7 +250,9 @@ export function bindLinkPreview({
           return;
         }
 
-        if (sequence !== requestSequence) return;
+        if (sequence !== requestSequence) {
+          return;
+        }
 
         showError(
           previewRoot,
@@ -217,28 +265,57 @@ export function bindLinkPreview({
         onValidated?.(null);
 
       } finally {
-        activeController = null;
+
+        // Only clear the controller belonging to this request.
+        if (sequence === requestSequence) {
+          activeController = null;
+        }
       }
+
     }, CONFIG.previewDebounceMs);
   };
 
-  // Revalidate when any relevant selection changes.
-  [platformInput, serviceInput].filter(Boolean).forEach(element => {
-    element.addEventListener("change", update);
-  });
+  // ==================================================
+  // EVENT LISTENERS
+  // ==================================================
 
+  // Revalidate whenever platform or service changes.
+  [platformInput, serviceInput]
+    .filter(Boolean)
+    .forEach(element => {
+      element.addEventListener("change", update);
+    });
+
+  // Revalidate whenever the target URL changes.
   urlInput.addEventListener("input", update);
   urlInput.addEventListener("change", update);
+
+  // ==================================================
+  // INITIAL VALIDATION
+  // ==================================================
+
+  update();
+
+  // ==================================================
+  // CLEANUP
+  // ==================================================
 
   return () => {
     clearTimeout(timer);
 
+    requestSequence += 1;
+
     activeController?.abort();
     activeController = null;
 
-    [platformInput, serviceInput].filter(Boolean).forEach(element => {
-      element.removeEventListener("change", update);
-    });
+    // Clear saved validation when this binding is removed.
+    onValidated?.(null);
+
+    [platformInput, serviceInput]
+      .filter(Boolean)
+      .forEach(element => {
+        element.removeEventListener("change", update);
+      });
 
     urlInput.removeEventListener("input", update);
     urlInput.removeEventListener("change", update);
@@ -285,18 +362,25 @@ function renderPreview(root, data) {
     const box = document.createElement("div");
 
     box.className = "ab-message error";
+
     box.textContent =
       data.message || "Unable to validate this link.";
 
     root.append(box);
+
     return;
   }
 
   const card = document.createElement("div");
+
   card.className = "ab-preview";
 
-  // Preview media
+  // --------------------------------------------------
+  // PREVIEW MEDIA
+  // --------------------------------------------------
+
   const media = document.createElement("div");
+
   media.className = "ab-preview-media";
 
   const thumbnail =
@@ -313,23 +397,32 @@ function renderPreview(root, data) {
 
     image.onerror = () => {
       media.replaceChildren();
+
       media.textContent = "Preview unavailable";
     };
 
     media.append(image);
+
   } else {
+
     media.textContent =
       data.targetType === "profile"
         ? "Profile"
         : data.targetType === "video"
           ? "Video"
-          : "Content";
+          : data.targetType === "post"
+            ? "Post"
+            : "Content";
   }
 
-  // Preview body
+  // --------------------------------------------------
+  // PREVIEW BODY
+  // --------------------------------------------------
+
   const body = document.createElement("div");
 
   const title = document.createElement("div");
+
   title.className = "ab-preview-title";
 
   title.textContent =
@@ -339,6 +432,7 @@ function renderPreview(root, data) {
     `${data.platformName || data.platformId} ${data.targetType || "target"}`;
 
   const meta = document.createElement("div");
+
   meta.className = "ab-preview-meta";
 
   [
@@ -347,13 +441,18 @@ function renderPreview(root, data) {
     data.username
       ? `@${String(data.username).replace(/^@/, "")}`
       : ""
-  ].filter(Boolean).forEach(value => {
-    const span = document.createElement("span");
-    span.textContent = value;
-    meta.append(span);
-  });
+  ]
+    .filter(Boolean)
+    .forEach(value => {
+      const span = document.createElement("span");
+
+      span.textContent = value;
+
+      meta.append(span);
+    });
 
   const link = document.createElement("div");
+
   link.className = "ab-preview-link";
 
   link.textContent =
@@ -363,9 +462,15 @@ function renderPreview(root, data) {
     "";
 
   body.append(title, meta, link);
+
   card.append(media, body);
 
+  // --------------------------------------------------
+  // PREVIEW NOTE
+  // --------------------------------------------------
+
   const note = document.createElement("p");
+
   note.className = "ab-preview-note";
 
   note.textContent =
