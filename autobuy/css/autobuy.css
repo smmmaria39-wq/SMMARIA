@@ -77,3 +77,24 @@
 .ab-divider { height:1px; background:var(--ab-line); margin:16px 0; }
 @media (max-width:900px) { .ab-col-8,.ab-col-6,.ab-col-4 { grid-column:span 12; } .ab-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:480px) { .ab-panel { padding:15px; } .ab-stats { gap:8px; } .ab-stat { padding:12px; } .ab-stat strong { font-size:19px; } .ab-actions .ab-btn { flex:1; } }
+
+
+/* Dynamic platform cards rendered from the authenticated backend catalogue. */
+.ab-platform-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  background: var(--surface-color, #fff);
+}
+.ab-platform-card strong {
+  color: var(--text-primary, #111827);
+  overflow-wrap: anywhere;
+}
+.ab-platform-card .ab-muted {
+  color: var(--text-muted, #6b7280);
+  font-size: 12px;
+}
