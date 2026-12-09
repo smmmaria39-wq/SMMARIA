@@ -1,5 +1,6 @@
 import { initializeAuth, getCurrentUser } from "./auth.js";
 import { loadPlatforms, loadServices, renderServiceOptions, getServiceById } from "./services.js";
+import { CONFIG, money } from "./config.js";
 import { bindLinkPreview } from "./link-preview.js";
 import { setValidatedTarget, bindCampaignForm, loadCampaigns, updateCampaignAction } from "./campaign.js";
 import { startSchedulerDisplay } from "./scheduler.js";
@@ -43,6 +44,56 @@ function renderPlatformCards(platforms) {
   });
 }
 
+function renderSelectedServiceDetails(service) {
+  const root = $("[data-ab-service-details]");
+  if (!root) return;
+  root.replaceChildren();
+
+  if (!service) {
+    root.hidden = true;
+    return;
+  }
+
+  root.hidden = false;
+  const heading = document.createElement("strong");
+  heading.textContent = service.name;
+  root.append(heading);
+
+  const details = [
+    ["Service ID", service.id],
+    ["Selling price / 1,000", Number.isFinite(service.sellingPrice)
+      ? money(service.sellingPrice, service.currency)
+      : "Not provided by catalogue"],
+    ["Minimum quantity", Number.isFinite(service.min) ? service.min : "—"],
+    ["Maximum quantity", Number.isFinite(service.max) ? service.max : "—"],
+    ["Category", service.category || service.platformName || "—"]
+  ];
+
+  if (service.refill !== null && service.refill !== undefined && service.refill !== "") {
+    details.push(["Refill", String(service.refill)]);
+  }
+
+  const list = document.createElement("dl");
+  list.className = "ab-service-details__list";
+  details.forEach(([label, value]) => {
+    const row = document.createElement("div");
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = label;
+    description.textContent = String(value);
+    row.append(term, description);
+    list.append(row);
+  });
+  root.append(list);
+
+  if (service.description) {
+    const description = document.createElement("p");
+    description.className = "ab-service-details__description";
+    description.textContent = service.description;
+    root.append(description);
+  }
+}
+
 async function initializeServicePicker() {
   const platformSelect = $('[name="platformId"]');
   const serviceSelect = $('[name="serviceId"]');
@@ -57,13 +108,13 @@ async function initializeServicePicker() {
     serviceSelect.replaceChildren(new Option("Loading services…", ""));
     try {
       const services = await loadServices({
-        force: true,
         platformId: platformSelect.value
       });
       renderServiceOptions(serviceSelect, services);
       if (!services.length) {
         serviceSelect.replaceChildren(new Option("No active services for this platform", ""));
       }
+      renderSelectedServiceDetails(null);
     } catch (error) {
       serviceSelect.replaceChildren(new Option("Unable to load services", ""));
       showError(error);
@@ -77,9 +128,7 @@ async function initializeServicePicker() {
 
   serviceSelect.addEventListener("change", () => {
     const service = getServiceById(serviceSelect.value);
-    if (service && serviceSelect.selectedOptions[0]) {
-      serviceSelect.selectedOptions[0].dataset.category = service.category;
-    }
+    renderSelectedServiceDetails(service);
     document.dispatchEvent(new CustomEvent("autobuy:service-changed", { detail: service }));
   });
 }

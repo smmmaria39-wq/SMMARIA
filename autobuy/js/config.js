@@ -48,7 +48,7 @@ export const CONFIG = Object.freeze({
 export function endpoint(path) {
   if (!CONFIG.apiBaseUrl) {
     throw new Error(
-      "Auto Buy is not configured. Set SMMARIA_AUTO_BUY_API_URL to the deployed Auto Buy backend origin."
+      "Auto Buy is not configured. Set AUTO_BUY_BACKEND_URL in autobuy/js/config.js to the deployed backend origin."
     );
   }
 
