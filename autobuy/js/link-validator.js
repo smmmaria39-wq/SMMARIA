@@ -1,11 +1,14 @@
-import { api } from "./api.js";
-import { CONFIG } from "./config.js";
 import { validatePlatformServiceLink } from "./platforms.js";
 
-export async function validateTarget({ platformId, service, url }) {
-  const local = validatePlatformServiceLink({ platformId, service, url });
-  if (!local.valid) return local;
-  const remote = await api.post(CONFIG.endpoints.validateLink, { platformId, service, url: local.url, targetType: local.targetType });
-  if (remote?.valid === false) return { ...local, ...remote, valid: false };
-  return { ...local, ...(remote || {}), valid: true };
+/**
+ * The Auto Buy backend does not expose a separate /links/validate route.
+ * Perform strict format/platform checks in the browser, then use POST /preview
+ * as the backend's authoritative platform/URL validation.
+ */
+export async function validateTarget({ platformId, service = "", url }) {
+  return validatePlatformServiceLink({
+    platformId,
+    service,
+    url
+  });
 }

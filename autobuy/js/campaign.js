@@ -1,129 +1,331 @@
 import { api } from "./api.js";
 import { CONFIG, money } from "./config.js";
 import { requireAuthenticatedUser } from "./auth.js";
-import { getServiceById, validateServiceQuantity } from "./services.js";
+import { getServiceById } from "./services.js";
 import { calculateCampaign, renderCalculation } from "./calculator.js";
 
 let targetValidation = null;
 let campaignCache = [];
 
-export function setValidatedTarget(result) { targetValidation = result?.valid ? result : null; }
+function normalizeTargetUrl(value) {
+  try {
+    return new URL(String(value || "").trim()).href;
+  } catch {
+    return String(value || "").trim();
+  }
+}
+
+function normalizeCampaign(campaign = {}) {
+  const id = String(campaign.campaignId ?? campaign.id ?? "");
+  return { ...campaign, id, campaignId: id };
+}
+
+export function setValidatedTarget(result) {
+  targetValidation = result?.valid ? result : null;
+}
 
 export function readCampaignForm(form) {
   const data = new FormData(form);
-  return {
+  const rawStartAt = String(data.get("startAt") || "").trim();
+  const rawDailyBudget = String(data.get("dailyBudget") || "").trim();
+  const rawTotalBudget = String(data.get("totalBudget") || "").trim();
+
+  const payload = {
     platformId: String(data.get("platformId") || ""),
     serviceId: String(data.get("serviceId") || ""),
-    targetUrl: String(data.get("targetUrl") || "").trim(),
+    targetUrl: normalizeTargetUrl(data.get("targetUrl")),
     totalQuantity: Number(data.get("totalQuantity")),
     batchQuantity: Number(data.get("batchQuantity")),
     intervalMinutes: Number(data.get("intervalMinutes")),
     durationDays: Number(data.get("durationDays") || 30),
-    startAt: data.get("startAt") || null,
-    dailyBudget: data.get("dailyBudget") === "" ? null : Number(data.get("dailyBudget")),
-    totalBudget: data.get("totalBudget") === "" ? null : Number(data.get("totalBudget")),
     targetConfirmed: data.get("targetConfirmed") === "on"
   };
+
+  if (rawStartAt) {
+    const timestamp = new Date(rawStartAt).getTime();
+    if (Number.isFinite(timestamp) && timestamp > 0) payload.startAt = timestamp;
+  }
+
+  if (rawDailyBudget) payload.dailyBudget = Number(rawDailyBudget);
+  if (rawTotalBudget) payload.totalBudget = Number(rawTotalBudget);
+
+  return payload;
 }
 
 export function validateCampaignPayload(payload) {
   const service = getServiceById(payload.serviceId);
-  if (!service) return { valid: false, reason: "Select an active service from the catalogue." };
-  if (!targetValidation || targetValidation.url !== payload.targetUrl || !targetValidation.valid) return { valid: false, reason: "Validate and confirm the target link before creating the campaign." };
-  if (!payload.targetConfirmed) return { valid: false, reason: "Confirm that the preview shows the correct target." };
-  if (!Number.isInteger(payload.totalQuantity) || payload.totalQuantity <= 0) return { valid: false, reason: "Total campaign quantity must be a positive whole number." };
-  if (!Number.isInteger(payload.batchQuantity) || payload.batchQuantity < service.min || payload.batchQuantity > service.max) return { valid: false, reason: `Each batch must be between ${service.min} and ${service.max}.` };
+
+  if (!service || !service.active) {
+    return { valid: false, reason: "Select an active service from the catalogue." };
+  }
+
+  const canonicalUrl = normalizeTargetUrl(payload.targetUrl);
+  const validatedUrl = normalizeTargetUrl(targetValidation?.url || targetValidation?.targetUrl);
+
+  if (!targetValidation?.valid || validatedUrl !== canonicalUrl) {
+    return { valid: false, reason: "Validate the target link again before creating the campaign." };
+  }
+
+  if (!payload.targetConfirmed) {
+    return { valid: false, reason: "Confirm that the preview shows the correct target." };
+  }
+
+  if (!Number.isInteger(payload.totalQuantity) || payload.totalQuantity < service.min) {
+    return { valid: false, reason: `Total campaign quantity must be at least ${service.min}.` };
+  }
+
+  if (
+    !Number.isInteger(payload.batchQuantity) ||
+    payload.batchQuantity < service.min ||
+    payload.batchQuantity > service.max
+  ) {
+    return {
+      valid: false,
+      reason: `Each batch must be between ${service.min} and ${service.max}.`
+    };
+  }
+
   const estimate = calculateCampaign({ ...payload, service });
   if (!estimate.valid) return estimate;
-  if (!estimate.fitsDuration) return { valid: false, reason: "The selected number of executions cannot fit within this duration at the selected interval." };
+
+  if (!estimate.fitsDuration) {
+    return {
+      valid: false,
+      reason: "The selected executions cannot fit within this duration at the selected interval."
+    };
+  }
+
   return { valid: true, service, estimate };
 }
 
 export async function createCampaign(payload) {
   await requireAuthenticatedUser();
+
   const validation = validateCampaignPayload(payload);
   if (!validation.valid) throw new Error(validation.reason);
-  const response = await api.post(CONFIG.endpoints.campaigns, {
-    ...payload,
-    serviceName: validation.service.name,
-    expectedTotalCost: validation.estimate.totalCost,
-    targetType: targetValidation.targetType,
-    targetConfirmedAt: new Date().toISOString()
-  });
-  const campaign = response?.campaign || response;
-  if (!campaign?.id) throw new Error("The server did not return a campaign ID.");
-  campaignCache = [campaign, ...campaignCache.filter(item => item.id !== campaign.id)];
-  document.dispatchEvent(new CustomEvent("autobuy:campaign-created", { detail: campaign }));
+
+  // Send only fields accepted by the backend createCampaignSchema.
+  const requestBody = {
+    platformId: payload.platformId,
+    serviceId: payload.serviceId,
+    targetUrl: normalizeTargetUrl(payload.targetUrl),
+    totalQuantity: payload.totalQuantity,
+    batchQuantity: payload.batchQuantity,
+    intervalMinutes: payload.intervalMinutes,
+    durationDays: payload.durationDays,
+    targetConfirmed: true
+  };
+
+  if (Number.isFinite(payload.startAt)) requestBody.startAt = payload.startAt;
+  if (Number.isFinite(payload.dailyBudget) && payload.dailyBudget > 0) {
+    requestBody.dailyBudget = payload.dailyBudget;
+  }
+  if (Number.isFinite(payload.totalBudget) && payload.totalBudget > 0) {
+    requestBody.totalBudget = payload.totalBudget;
+  }
+
+  const response = await api.post(CONFIG.endpoints.campaigns, requestBody);
+  const campaignData = response?.campaign || response;
+
+  if (!campaignData || !(campaignData.campaignId || campaignData.id)) {
+    throw new Error("The backend did not return a valid campaign record.");
+  }
+
+  const campaign = normalizeCampaign(campaignData);
+  campaignCache = [
+    campaign,
+    ...campaignCache.filter(item => item.id !== campaign.id)
+  ];
+
+  document.dispatchEvent(new CustomEvent("autobuy:campaign-created", {
+    detail: campaign
+  }));
+
   return campaign;
 }
 
 export async function loadCampaigns({ force = false } = {}) {
   await requireAuthenticatedUser();
+
   if (!force && campaignCache.length) return [...campaignCache];
+
   const response = await api.get(CONFIG.endpoints.campaigns);
-  campaignCache = Array.isArray(response) ? response : response?.campaigns || [];
+  const list = Array.isArray(response) ? response : response?.campaigns;
+
+  if (!Array.isArray(list)) {
+    throw new Error("The backend returned an invalid campaign list.");
+  }
+
+  campaignCache = list.map(normalizeCampaign).filter(item => item.id);
   renderCampaigns(campaignCache);
   return [...campaignCache];
 }
 
 export async function updateCampaignAction(id, action) {
   await requireAuthenticatedUser();
-  const routes = { pause: CONFIG.endpoints.pauseCampaign, resume: CONFIG.endpoints.resumeCampaign, cancel: CONFIG.endpoints.cancelCampaign };
+
+  const routes = {
+    pause: CONFIG.endpoints.pauseCampaign,
+    resume: CONFIG.endpoints.resumeCampaign,
+    cancel: CONFIG.endpoints.cancelCampaign
+  };
+
   if (!routes[action]) throw new Error("Unsupported campaign action.");
-  const result = await api.post(routes[action](id), {});
-  campaignCache = campaignCache.map(item => item.id === id ? (result?.campaign || result) : item);
+
+  const response = await api.post(routes[action](id), {});
+  const updated = normalizeCampaign(response?.campaign || response);
+
+  if (updated.id) {
+    campaignCache = campaignCache.map(item =>
+      item.id === updated.id ? updated : item
+    );
+  }
+
   await loadCampaigns({ force: true });
-  return result;
+  return updated;
 }
 
 export function renderCampaigns(campaigns, root = document.querySelector("[data-ab-campaign-list]")) {
   if (!root) return;
+
   root.replaceChildren();
-  if (!campaigns.length) { const empty = document.createElement("div"); empty.className = "ab-empty"; empty.textContent = "You have no Auto Buy campaigns yet."; root.append(empty); return; }
-  campaigns.forEach(campaign => {
-    const card = document.createElement("article"); card.className = "ab-campaign-card";
-    const head = document.createElement("div"); head.className = "ab-campaign-head";
+
+  if (!campaigns.length) {
+    const empty = document.createElement("div");
+    empty.className = "ab-empty";
+    empty.textContent = "You have no Auto Buy campaigns yet.";
+    root.append(empty);
+    return;
+  }
+
+  campaigns.forEach(rawCampaign => {
+    const campaign = normalizeCampaign(rawCampaign);
+    const card = document.createElement("article");
+    card.className = "ab-campaign-card";
+
+    const head = document.createElement("div");
+    head.className = "ab-campaign-head";
+
     const identity = document.createElement("div");
-    const name = document.createElement("div"); name.className = "ab-campaign-name"; name.textContent = campaign.name || campaign.serviceName || "Auto Buy campaign";
-    const detail = document.createElement("div"); detail.className = "ab-campaign-detail"; detail.textContent = `${campaign.platformId || ""} · ${campaign.targetUrl || ""}`;
-    identity.append(name,detail);
-    const status = document.createElement("span"); status.className = `ab-status ${statusClass(campaign.status)}`; status.textContent = campaign.status || "Unknown";
-    head.append(identity,status);
-    const completed = Number(campaign.completedQuantity || 0), total = Number(campaign.totalQuantity || 0);
-    const progress = document.createElement("div"); progress.className = "ab-progress";
-    const bar = document.createElement("span"); bar.style.width = `${total ? Math.min(100, completed / total * 100) : 0}%`; progress.append(bar);
-    const metrics = document.createElement("div"); metrics.className = "ab-campaign-metrics";
-    [["Completed",completed],["Remaining",Math.max(0,total-completed)],["Next run",campaign.nextExecutionAt ? new Date(campaign.nextExecutionAt).toLocaleString() : "—"]].forEach(([label,value]) => { const box = document.createElement("div"); box.className = "ab-campaign-metric"; const strong = document.createElement("strong"); strong.textContent = value; const span = document.createElement("span"); span.textContent = label; box.append(strong,span); metrics.append(box); });
-    const actions = document.createElement("div"); actions.className = "ab-campaign-actions";
-    const allowed = campaign.status === "active" ? ["pause","cancel"] : campaign.status === "paused" ? ["resume","cancel"] : [];
-    allowed.forEach(action => { const btn = document.createElement("button"); btn.type = "button"; btn.className = action === "cancel" ? "ab-btn ab-btn-danger" : "ab-btn ab-btn-secondary"; btn.textContent = action[0].toUpperCase()+action.slice(1); btn.dataset.abAction = action; btn.dataset.campaignId = campaign.id; actions.append(btn); });
-    card.append(head,progress,metrics,actions); root.append(card);
+    const name = document.createElement("div");
+    name.className = "ab-campaign-name";
+    name.textContent = campaign.name || campaign.serviceName || "Auto Buy campaign";
+
+    const detail = document.createElement("div");
+    detail.className = "ab-campaign-detail";
+    detail.textContent = `${campaign.platformId || ""} · ${campaign.targetUrl || ""}`;
+    identity.append(name, detail);
+
+    const status = document.createElement("span");
+    status.className = `ab-status ${statusClass(campaign.status)}`;
+    status.textContent = campaign.status || "Unknown";
+    head.append(identity, status);
+
+    const completed = Number(campaign.completedQuantity || 0);
+    const total = Number(campaign.totalQuantity || 0);
+
+    const progress = document.createElement("div");
+    progress.className = "ab-progress";
+
+    const bar = document.createElement("span");
+    bar.style.width = `${total ? Math.min(100, completed / total * 100) : 0}%`;
+    progress.append(bar);
+
+    const metrics = document.createElement("div");
+    metrics.className = "ab-campaign-metrics";
+
+    [
+      ["Completed", completed],
+      ["Remaining", Number(campaign.remainingQuantity ?? Math.max(0, total - completed))],
+      ["Next run", campaign.nextExecutionAt
+        ? new Date(campaign.nextExecutionAt).toLocaleString()
+        : "—"]
+    ].forEach(([label, value]) => {
+      const box = document.createElement("div");
+      box.className = "ab-campaign-metric";
+
+      const strong = document.createElement("strong");
+      strong.textContent = value;
+
+      const span = document.createElement("span");
+      span.textContent = label;
+
+      box.append(strong, span);
+      metrics.append(box);
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "ab-campaign-actions";
+
+    const allowed = campaign.status === "active"
+      ? ["pause", "cancel"]
+      : ["paused", "insufficient_funds"].includes(campaign.status)
+        ? ["resume", "cancel"]
+        : [];
+
+    allowed.forEach(action => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = action === "cancel"
+        ? "ab-btn ab-btn-danger"
+        : "ab-btn ab-btn-secondary";
+      button.textContent = action[0].toUpperCase() + action.slice(1);
+      button.dataset.abAction = action;
+      button.dataset.campaignId = campaign.id;
+      actions.append(button);
+    });
+
+    card.append(head, progress, metrics, actions);
+    root.append(card);
   });
 }
-function statusClass(status) { return ["active","completed"].includes(status) ? "success" : ["paused","pending"].includes(status) ? "warning" : ["failed","cancelled"].includes(status) ? "danger" : ""; }
+
+function statusClass(status) {
+  if (["active", "completed"].includes(status)) return "success";
+  if (["paused", "pending", "insufficient_funds"].includes(status)) return "warning";
+  if (["failed", "cancelled"].includes(status)) return "danger";
+  return "";
+}
 
 export function bindCampaignForm(form = document.querySelector("[data-ab-campaign-form]")) {
   if (!form) return;
+
   const updateEstimate = () => {
     const payload = readCampaignForm(form);
     const service = getServiceById(payload.serviceId);
     const result = calculateCampaign({ ...payload, service });
     renderCalculation(form.querySelector("[data-ab-calculation]"), result);
   };
+
   form.addEventListener("input", updateEstimate);
   form.addEventListener("change", updateEstimate);
+
   form.addEventListener("submit", async event => {
     event.preventDefault();
+
     const button = form.querySelector('[type="submit"]');
     const message = form.querySelector("[data-ab-form-message]");
+
     try {
       if (button) button.disabled = true;
+
       const campaign = await createCampaign(readCampaignForm(form));
-      if (message) { message.className = "ab-message success"; message.textContent = `Campaign ${campaign.id} created successfully.`; }
-      form.reset(); targetValidation = null;
+
+      if (message) {
+        message.className = "ab-message success";
+        message.textContent = `Campaign ${campaign.id} created successfully.`;
+      }
+
+      form.reset();
+      targetValidation = null;
       await loadCampaigns({ force: true });
     } catch (error) {
-      if (message) { message.className = "ab-message error"; message.textContent = error.message; }
-    } finally { if (button) button.disabled = false; }
+      if (message) {
+        message.className = "ab-message error";
+        message.textContent = error.message;
+      }
+    } finally {
+      if (button) button.disabled = false;
+    }
   });
 }

@@ -1,69 +1,44 @@
-
 /**
- * SMMARIA AUTO BUY - FRONTEND CONFIGURATION
+ * SMMARIA AUTO BUY - FRONTEND API CONFIGURATION
  *
- * Enter your deployed backend URL below.
+ * Set this to the deployed Auto Buy backend BASE URL only.
+ * Do not append /api/v1/auto-buy; apiPrefix adds it automatically.
  */
-
 const AUTO_BUY_BACKEND_URL = "https://YOUR-AUTO-BUY-BACKEND-URL";
 
 const supplied = typeof window !== "undefined"
   ? (window.SMMARIA_AUTO_BUY_CONFIG || {})
   : {};
 
-const trimSlash = value =>
-  String(value || "").replace(/\/+$/, "");
+const trimTrailingSlashes = value => String(value || "").replace(/\/+$/, "");
 
 const configuredBackendUrl =
   supplied.apiBaseUrl ||
-  (typeof window !== "undefined" ? window.SMMARIA_API_URL : "") ||
+  (typeof window !== "undefined" ? window.SMMARIA_AUTO_BUY_API_URL : "") ||
   AUTO_BUY_BACKEND_URL;
 
 export const CONFIG = Object.freeze({
-  // Auto Buy backend URL
-  apiBaseUrl: trimSlash(configuredBackendUrl),
-
-  // API route prefix
+  apiBaseUrl: trimTrailingSlashes(configuredBackendUrl),
   apiPrefix: supplied.apiPrefix || "/api/v1/auto-buy",
-
-  // Optional main SMMARIA API
-  mainApiBaseUrl: trimSlash(
-    supplied.mainApiBaseUrl ||
-    (typeof window !== "undefined" ? window.SMMARIA_API_URL : "") ||
-    ""
-  ),
-
   requestTimeoutMs: Number(supplied.requestTimeoutMs || 20000),
-
   currency: supplied.currency || "USD",
 
   minimumIntervalMinutes: 10,
   maximumIntervalMinutes: 60,
   intervalStepMinutes: 5,
   defaultIntervalMinutes: 30,
-
   previewDebounceMs: 550,
-  previewProviders: supplied.previewProviders || {},
 
   endpoints: Object.freeze({
-    me: "/auth/me",
     services: "/services",
-    validateLink: "/links/validate",
-    previewLink: "/links/preview",
-
+    preview: "/preview",
     campaigns: "/campaigns",
     campaign: id => `/campaigns/${encodeURIComponent(id)}`,
-
-    pauseCampaign: id =>
-      `/campaigns/${encodeURIComponent(id)}/pause`,
-
-    resumeCampaign: id =>
-      `/campaigns/${encodeURIComponent(id)}/resume`,
-
-    cancelCampaign: id =>
-      `/campaigns/${encodeURIComponent(id)}/cancel`,
-
-    executions: "/executions",
+    pauseCampaign: id => `/campaigns/${encodeURIComponent(id)}/pause`,
+    resumeCampaign: id => `/campaigns/${encodeURIComponent(id)}/resume`,
+    cancelCampaign: id => `/campaigns/${encodeURIComponent(id)}/cancel`,
+    orders: "/orders",
+    history: "/history",
     wallet: "/wallet",
     notifications: "/notifications"
   })
@@ -79,14 +54,14 @@ export function endpoint(path) {
     );
   }
 
-  return `${CONFIG.apiBaseUrl}${CONFIG.apiPrefix}${path.startsWith("/")
-    ? path
-    : `/${path}`}`;
+  const normalizedPath = String(path || "");
+  return `${CONFIG.apiBaseUrl}${CONFIG.apiPrefix}${normalizedPath.startsWith("/")
+    ? normalizedPath
+    : `/${normalizedPath}`}`;
 }
 
 export function money(value, currency = CONFIG.currency) {
   const amount = Number(value);
-
   if (!Number.isFinite(amount)) return "—";
 
   try {
