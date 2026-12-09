@@ -4,13 +4,13 @@
  * Set this to the deployed Auto Buy backend BASE URL only.
  * Do not append /api/v1/auto-buy; apiPrefix adds it automatically.
  */
-const AUTO_BUY_BACKEND_URL = " https://auto-buy-backend-production.up.railway.app";
+const AUTO_BUY_BACKEND_URL = "https://auto-buy-backend-production.up.railway.app";
 
 const supplied = typeof window !== "undefined"
   ? (window.SMMARIA_AUTO_BUY_CONFIG || {})
   : {};
 
-const trimTrailingSlashes = value => String(value || "").replace(/\/+$/, "");
+const trimTrailingSlashes = value => String(value || "").trim().replace(/\/+$/, "");
 
 const configuredBackendUrl =
   supplied.apiBaseUrl ||
@@ -31,6 +31,7 @@ export const CONFIG = Object.freeze({
 
   endpoints: Object.freeze({
     services: "/services",
+    platforms: "/services/platforms",
     preview: "/preview",
     campaigns: "/campaigns",
     campaign: id => `/campaigns/${encodeURIComponent(id)}`,

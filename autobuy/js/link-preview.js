@@ -36,11 +36,19 @@ export function bindLinkPreview({
         return;
       }
 
-      const serviceOption = serviceInput?.selectedOptions?.[0];
-      const serviceType = serviceOption?.dataset.type || "";
+      if (!platformInput?.value) {
+        setStatus(statusRoot, "Select a platform before checking this link.", "invalid");
+        onValidated?.(null);
+        return;
+      }
+      if (!serviceInput?.value) {
+        setStatus(statusRoot, "Select a service before checking this link.", "invalid");
+        onValidated?.(null);
+        return;
+      }
+
       const validation = await validateTarget({
-        platformId: platformInput?.value,
-        service: serviceType,
+        platformId: platformInput.value,
         url
       });
 
