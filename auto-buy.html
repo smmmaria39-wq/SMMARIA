@@ -16,7 +16,7 @@
     <meta name="description" content="Schedule social media growth campaigns with SMMARIA Auto Buy. Choose a platform, service, quantity and delivery interval, then let scheduled orders run automatically.">
     <meta name="keywords" content="SMM Panel, Social Media Marketing, SMM-MARIA, Best SMM Panel, Cheap SMM Panel, SaaS Platform, Social Media Growth, API Integration, Automated Marketing, Instagram Followers, TikTok Views, YouTube Subscribers, Facebook Likes, SEO Services, Digital Marketing Platform, SMM Reseller Panel, Social Media Management, Increase Twitter Followers, Twitch Viewers">
     <meta name="author" content="SMM-MARIA">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="noindex, nofollow">
     <link rel="canonical" href="https://smmaria.site/auto-buy.html">
 
     <!-- ==========================================
@@ -1319,16 +1319,19 @@
 
     <!-- JS CONFIGURATION AND IMPORTS -->
     <script>
+        /*
+         * Set this to the deployed Auto Buy backend origin only.
+         * Do not use window.SMMARIA_API_URL here: that is the main panel API.
+         * Example: https://your-auto-buy-backend.up.railway.app
+         */
+        window.SMMARIA_AUTO_BUY_API_URL =
+            window.SMMARIA_AUTO_BUY_API_URL || "";
+
         window.SMMARIA_AUTO_BUY_CONFIG = Object.assign(
             {},
             window.SMMARIA_AUTO_BUY_CONFIG || {},
             {
-                apiBaseUrl:
-                    (window.SMMARIA_AUTO_BUY_CONFIG && window.SMMARIA_AUTO_BUY_CONFIG.apiBaseUrl) ||
-                    window.SMMARIA_AUTO_BUY_API_URL ||
-                    window.SMMARIA_API_URL ||
-                    "",
-                mainApiBaseUrl: window.SMMARIA_API_URL || "",
+                apiBaseUrl: window.SMMARIA_AUTO_BUY_API_URL,
                 apiPrefix: "/api/v1/auto-buy",
                 currency: "USD"
             }
