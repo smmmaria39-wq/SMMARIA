@@ -1,26 +1,25 @@
 /**
- * SMMARIA AUTO BUY - FRONTEND API CONFIGURATION
+ * SMMARIA AUTO BUY API CONFIGURATION.
  *
- * Set this to the deployed Auto Buy backend BASE URL only.
- * Do not append /api/v1/auto-buy; apiPrefix adds it automatically.
+ * Configure the Auto Buy backend origin separately from the main SMMARIA API.
+ * Example: https://your-auto-buy-service.up.railway.app
+ * Do not include /api/v1/auto-buy in apiBaseUrl.
  */
-const AUTO_BUY_BACKEND_URL = "https://auto-buy-backend-production.up.railway.app";
-
 const supplied = typeof window !== "undefined"
   ? (window.SMMARIA_AUTO_BUY_CONFIG || {})
   : {};
 
-const trimTrailingSlashes = value => String(value || "").trim().replace(/\/+$/, "");
+const trimBaseUrl = value => String(value || "").trim().replace(/\/+$/, "");
 
 const configuredBackendUrl =
   supplied.apiBaseUrl ||
   (typeof window !== "undefined" ? window.SMMARIA_AUTO_BUY_API_URL : "") ||
-  AUTO_BUY_BACKEND_URL;
+  "";
 
 export const CONFIG = Object.freeze({
-  apiBaseUrl: trimTrailingSlashes(configuredBackendUrl),
-  apiPrefix: supplied.apiPrefix || "/api/v1/auto-buy",
-  requestTimeoutMs: Number(supplied.requestTimeoutMs || 20000),
+  apiBaseUrl: trimBaseUrl(configuredBackendUrl),
+  apiPrefix: String(supplied.apiPrefix || "/api/v1/auto-buy").replace(/\/+$/, ""),
+  requestTimeoutMs: Math.max(5000, Number(supplied.requestTimeoutMs || 20000)),
   currency: supplied.currency || "USD",
 
   minimumIntervalMinutes: 10,
@@ -30,8 +29,8 @@ export const CONFIG = Object.freeze({
   previewDebounceMs: 550,
 
   endpoints: Object.freeze({
-    services: "/services",
     platforms: "/services/platforms",
+    services: "/services",
     preview: "/preview",
     campaigns: "/campaigns",
     campaign: id => `/campaigns/${encodeURIComponent(id)}`,
@@ -46,12 +45,9 @@ export const CONFIG = Object.freeze({
 });
 
 export function endpoint(path) {
-  if (
-    !CONFIG.apiBaseUrl ||
-    CONFIG.apiBaseUrl.includes("YOUR-AUTO-BUY-BACKEND-URL")
-  ) {
+  if (!CONFIG.apiBaseUrl) {
     throw new Error(
-      "Set AUTO_BUY_BACKEND_URL in config.js to your deployed Auto Buy backend URL."
+      "Auto Buy is not configured. Set SMMARIA_AUTO_BUY_API_URL to the deployed Auto Buy backend origin."
     );
   }
 

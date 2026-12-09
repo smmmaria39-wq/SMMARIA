@@ -15,93 +15,84 @@ function renderPlatformOptions(select, platforms) {
   select.replaceChildren(new Option("Select a platform", ""));
   platforms.forEach(platform => select.add(new Option(platform.name, platform.id)));
   select.disabled = platforms.length === 0;
-  if (platforms.length === 0) {
-    select.replaceChildren(new Option("No platforms currently available", ""));
-  }
 }
 
-function renderPlatformCatalogue(root, platforms) {
+function renderPlatformCards(platforms) {
+  const root = $("[data-ab-platform-list]");
   if (!root) return;
   root.replaceChildren();
+
   if (!platforms.length) {
-    const message = document.createElement("p");
-    message.className = "autobuy-muted";
-    message.textContent = "No platforms currently have active services.";
-    root.append(message);
+    const empty = document.createElement("p");
+    empty.className = "autobuy-muted";
+    empty.textContent = "No active platforms are currently available.";
+    root.append(empty);
     return;
   }
+
   platforms.forEach(platform => {
-    const item = document.createElement("div");
-    item.className = "autobuy-platform";
-    const indicator = document.createElement("i");
-    indicator.setAttribute("aria-hidden", "true");
-    const label = document.createElement("span");
-    label.textContent = platform.name;
-    item.append(indicator, label);
-    root.append(item);
+    const card = document.createElement("div");
+    card.className = "ab-platform-card";
+    const name = document.createElement("strong");
+    name.textContent = platform.name;
+    const count = document.createElement("span");
+    count.className = "ab-muted";
+    count.textContent = `${platform.serviceCount} active services`;
+    card.append(name, count);
+    root.append(card);
   });
 }
 
 async function initializeServicePicker() {
   const platformSelect = $('[name="platformId"]');
   const serviceSelect = $('[name="serviceId"]');
-  if (!platformSelect || !serviceSelect) return;
+  const platforms = await loadPlatforms({ force: true });
 
-  platformSelect.disabled = true;
-  serviceSelect.disabled = true;
-  try {
-    const platforms = await loadPlatforms({ force: true });
-    renderPlatformOptions(platformSelect, platforms);
-    renderPlatformCatalogue($("[data-ab-platform-list]"), platforms);
-  } catch (error) {
-    platformSelect.replaceChildren(new Option("Unable to load platforms", ""));
-    renderPlatformCatalogue($("[data-ab-platform-list]"), []);
-    showError(error);
-    return;
-  } finally {
-    platformSelect.disabled = platformSelect.options.length <= 1;
-  }
+  renderPlatformCards(platforms);
+  renderPlatformOptions(platformSelect, platforms);
+  if (!platformSelect || !serviceSelect) return;
 
   const refresh = async () => {
     serviceSelect.disabled = true;
     serviceSelect.replaceChildren(new Option("Loading services…", ""));
     try {
-      if (!platformSelect.value) {
-        serviceSelect.replaceChildren(new Option("Select a platform first", ""));
-        return;
-      }
-      const services = await loadServices({ force: true, platformId: platformSelect.value });
+      const services = await loadServices({
+        force: true,
+        platformId: platformSelect.value
+      });
       renderServiceOptions(serviceSelect, services);
-      if (!services.length) serviceSelect.replaceChildren(new Option("No active services for this platform", ""));
+      if (!services.length) {
+        serviceSelect.replaceChildren(new Option("No active services for this platform", ""));
+      }
     } catch (error) {
       serviceSelect.replaceChildren(new Option("Unable to load services", ""));
       showError(error);
     } finally {
-      serviceSelect.disabled = !platformSelect.value;
+      serviceSelect.disabled = false;
     }
   };
+
   platformSelect.addEventListener("change", refresh);
+  await refresh();
+
   serviceSelect.addEventListener("change", () => {
     const service = getServiceById(serviceSelect.value);
-    if (service) serviceSelect.selectedOptions[0].dataset.category = service.category;
+    if (service && serviceSelect.selectedOptions[0]) {
+      serviceSelect.selectedOptions[0].dataset.category = service.category;
+    }
     document.dispatchEvent(new CustomEvent("autobuy:service-changed", { detail: service }));
   });
-  serviceSelect.replaceChildren(new Option("Select a platform first", ""));
 }
-
-function renderGlobalError(error) {
+function displayError(error) {
   const root = $("[data-ab-global-message]");
-  if (!root) return;
-  root.className = "ab-message error";
-  root.textContent = error?.message || "Something went wrong.";
+  if (root) {
+    root.className = "ab-message error";
+    root.textContent = error?.message || "Something went wrong.";
+  }
 }
 
 function showError(error) {
-  const normalized = error instanceof Error ? error : new Error(String(error || "Something went wrong."));
-  // Emit the event for other page modules, but do not recursively re-emit it
-  // from the event listener below.
-  document.dispatchEvent(new CustomEvent("autobuy:error", { detail: normalized }));
-  renderGlobalError(normalized);
+  document.dispatchEvent(new CustomEvent("autobuy:error", { detail: error }));
 }
 
 function bindActions() {
@@ -116,7 +107,7 @@ function bindActions() {
     catch (error) { showError(error); }
     finally { button.disabled = false; }
   });
-  document.addEventListener("autobuy:error", event => renderGlobalError(event.detail || new Error("Auto Buy error")));
+  document.addEventListener("autobuy:error", event => displayError(event.detail || new Error("Auto Buy error")));
 }
 
 async function loadDashboardData() {
@@ -138,7 +129,6 @@ async function start() {
     const user = await initializeAuth();
     if (!user) return;
     document.dispatchEvent(new CustomEvent("autobuy:ready", { detail: getCurrentUser() }));
-    await initializeServicePicker();
     const form = $("[data-ab-campaign-form]");
     bindLinkPreview({
       platformInput: form?.querySelector('[name="platformId"]'),
@@ -150,7 +140,11 @@ async function start() {
       onValidated: setValidatedTarget
     });
     bindCampaignForm(form);
+
+    // Keep wallet/orders/history visible even if the service catalogue is down.
+    const serviceTask = initializeServicePicker().catch(showError);
     await loadDashboardData();
+    await serviceTask;
     startSchedulerDisplay();
   } catch (error) { showError(error); }
 }

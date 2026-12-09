@@ -3,69 +3,60 @@ import { configureApi } from "./api.js";
 let currentUser = null;
 let authReady = false;
 
-function firebaseAuth() {
-  return window.firebase?.auth?.() || window.smmariaAuth || null;
-}
+const TOKEN_STORAGE_KEY = "smmmaria_token";
 
-export async function getAuthToken(forceRefresh = false) {
-  const auth = firebaseAuth();
-  const user = auth?.currentUser || window.SMMARIA_USER || null;
-  if (!user) return null;
-
-  if (typeof user.getIdToken === "function") {
-    return user.getIdToken(Boolean(forceRefresh));
+/**
+ * Auto Buy authenticates with the same custom JWT used by the main SMMARIA
+ * panel. The Auto Buy server verifies the signature and derives the UID.
+ * Decoding the payload here is only for displaying signed-in state; it is
+ * never treated as server-side authentication.
+ */
+function readMainPanelToken() {
+  try {
+    return window.localStorage?.getItem(TOKEN_STORAGE_KEY) || "";
+  } catch {
+    return "";
   }
-
-  return user.token || null;
 }
 
-async function refreshAuthToken() {
-  return getAuthToken(true);
+function decodeJwtPayload(token) {
+  try {
+    const part = String(token).split(".")[1];
+    if (!part) return null;
+    const base64 = part.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
+    const binary = window.atob(padded);
+    const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    return null;
+  }
+}
+
+export async function getAuthToken() {
+  // This is the main panel's existing token, not a Firebase ID token.
+  return readMainPanelToken() || null;
 }
 
 export async function initializeAuth() {
-  configureApi({
-    getToken: () => getAuthToken(false),
-    onUnauthorized: refreshAuthToken
-  });
+  configureApi({ getToken: getAuthToken });
 
-  const auth = firebaseAuth();
+  const token = await getAuthToken();
+  const claims = token ? decodeJwtPayload(token) : null;
+  const globalUser = window.SMMARIA_USER || null;
+  const uid = claims?.id || globalUser?.uid || globalUser?.id || "";
 
-  if (auth?.onAuthStateChanged) {
-    await new Promise(resolve => {
-      let unsubscribe = null;
-      let settled = false;
+  currentUser = uid
+    ? {
+        uid: String(uid),
+        email: globalUser?.email || "",
+        displayName: globalUser?.displayName || globalUser?.username || ""
+      }
+    : null;
 
-      const finish = user => {
-        if (settled) return;
-        settled = true;
-        currentUser = user
-          ? {
-              uid: user.uid,
-              email: user.email || "",
-              displayName: user.displayName || ""
-            }
-          : null;
-        authReady = true;
-        unsubscribe?.();
-        resolve();
-      };
+  authReady = true;
 
-      unsubscribe = auth.onAuthStateChanged(finish);
-    });
-  } else {
-    const user = window.SMMARIA_USER || null;
-    currentUser = user
-      ? {
-          uid: user.uid || user.id,
-          email: user.email || "",
-          displayName: user.displayName || ""
-        }
-      : null;
-    authReady = true;
-  }
-
-  if (!currentUser?.uid) {
+  if (!currentUser) {
     document.dispatchEvent(new CustomEvent("autobuy:unauthenticated"));
     return null;
   }
@@ -84,8 +75,10 @@ export function isAuthReady() {
 
 export async function requireAuthenticatedUser() {
   const user = currentUser || await initializeAuth();
-  if (!user?.uid) {
-    throw new Error("Please sign in to SMMARIA before using Auto Buy.");
+  const token = await getAuthToken();
+
+  if (!user?.uid || !token) {
+    throw new Error("Please sign in to your SMMARIA account before using Auto Buy.");
   }
   return user;
 }

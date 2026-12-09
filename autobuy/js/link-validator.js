@@ -1,22 +1,14 @@
-import { inspectTargetUrl, normalizePlatformId } from "./platforms.js";
+import { validatePlatformServiceLink } from "./platforms.js";
 
 /**
- * Perform only generic URL checks in the browser. Platform/domain matching is
- * delegated to the existing backend POST /preview endpoint so the frontend
- * does not maintain a separate hardcoded platform or hostname allowlist.
+ * The Auto Buy backend does not expose a separate /links/validate route.
+ * Perform strict format/platform checks in the browser, then use POST /preview
+ * as the backend's authoritative platform/URL validation.
  */
-export async function validateTarget({ platformId, url }) {
-  const selectedPlatform = normalizePlatformId(platformId);
-  if (!selectedPlatform) {
-    return { valid: false, reason: "Select a platform before validating the target link." };
-  }
-
-  const inspected = inspectTargetUrl(url);
-  if (!inspected.valid) return inspected;
-
-  return {
-    valid: true,
-    platformId: selectedPlatform,
-    url: inspected.url
-  };
+export async function validateTarget({ platformId, service = "", url }) {
+  return validatePlatformServiceLink({
+    platformId,
+    service,
+    url
+  });
 }
