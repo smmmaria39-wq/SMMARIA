@@ -1318,24 +1318,7 @@
     </div>
 
     <!-- JS CONFIGURATION AND IMPORTS -->
-    <script>
-        /*
-         * Set this to the deployed Auto Buy backend origin only.
-         * Do not use window.SMMARIA_API_URL here: that is the main panel API.
-         * Example: https://your-auto-buy-backend.up.railway.app
-         */
-        window.SMMARIA_AUTO_BUY_API_URL =
-            window.SMMARIA_AUTO_BUY_API_URL || "";
-
-        window.SMMARIA_AUTO_BUY_CONFIG = Object.assign(
-            {},
-          window.SMMARIA_AUTO_BUY_CONFIG = {
-    apiBaseUrl: "https://auto-buy-backend-production.up.railway.app",
-    mainApiBaseUrl: window.SMMARIA_API_URL || "",
-    apiPrefix: "/api/v1/auto-buy",
-    currency: "USD"
-};
-    </script>
+    <!-- Auto Buy backend URL is configured in autobuy/js/config.js. -->
 
     <script type="module" src="assets/js/app.js"></script>
     <script type="module" src="autobuy/js/app.js"></script>
