@@ -34,9 +34,12 @@ function normalizeService(item = {}) {
 }
 
 function unwrapList(response, key, label) {
+  // The Auto Buy API returns { success: true, [key]: [...] }.
+  // Also accept a bare array for compatibility with existing deployments.
   const list = Array.isArray(response) ? response : response?.[key];
   if (!Array.isArray(list)) {
-    throw new Error(`The backend returned an invalid ${label} response.`);
+    const detail = response?.message || response?.error;
+    throw new Error(detail || `The backend returned an invalid ${label} response.`);
   }
   return list;
 }
@@ -45,13 +48,12 @@ export async function loadPlatforms({ force = false } = {}) {
   const cacheIsFresh = cachedPlatforms.length > 0 && Date.now() - lastLoaded < 60000;
   if (force || !cacheIsFresh) {
     const response = await api.get(CONFIG.endpoints.platforms);
-    cachedPlatforms = unwrapList(response, "platforms", "platform catalogue")
+    const nextPlatforms = unwrapList(response, "platforms", "platform catalogue")
       .map(normalizePlatform)
       .filter(platform => platform.id && platform.name)
       .sort((a, b) => a.name.localeCompare(b.name));
 
-    // The platform endpoint is derived from active services. Keep the
-    // service cache in sync with the same catalogue refresh window.
+    cachedPlatforms = nextPlatforms;
     lastLoaded = Date.now();
   }
   return cachedPlatforms.map(platform => ({ ...platform }));

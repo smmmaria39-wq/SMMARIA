@@ -89,10 +89,19 @@ async function initializeServicePicker() {
   serviceSelect.replaceChildren(new Option("Select a platform first", ""));
 }
 
-function showError(error) {
-  document.dispatchEvent(new CustomEvent("autobuy:error", { detail: error }));
+function renderGlobalError(error) {
   const root = $("[data-ab-global-message]");
-  if (root) { root.className = "ab-message error"; root.textContent = error.message || "Something went wrong."; }
+  if (!root) return;
+  root.className = "ab-message error";
+  root.textContent = error?.message || "Something went wrong.";
+}
+
+function showError(error) {
+  const normalized = error instanceof Error ? error : new Error(String(error || "Something went wrong."));
+  // Emit the event for other page modules, but do not recursively re-emit it
+  // from the event listener below.
+  document.dispatchEvent(new CustomEvent("autobuy:error", { detail: normalized }));
+  renderGlobalError(normalized);
 }
 
 function bindActions() {
@@ -107,7 +116,7 @@ function bindActions() {
     catch (error) { showError(error); }
     finally { button.disabled = false; }
   });
-  document.addEventListener("autobuy:error", event => showError(event.detail || new Error("Auto Buy error")));
+  document.addEventListener("autobuy:error", event => renderGlobalError(event.detail || new Error("Auto Buy error")));
 }
 
 async function loadDashboardData() {
