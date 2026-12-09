@@ -6,7 +6,7 @@
  * Responsibilities:
  * 1. Recognize supported social platforms from their domains.
  * 2. Normalize platform IDs, names and service categories.
- * 3. Detect account, video, post, channel and group URLs.
+ * 3. Detect account, video, photo, post, channel and group URLs.
  * 4. Validate URLs against the selected platform and service.
  * 5. Identify shortened URLs that need redirect resolution.
  */
@@ -147,17 +147,6 @@ export const SERVICE_TARGET_TYPES = {
 // 3. PLATFORM NORMALIZATION
 // ======================================================
 
-/**
- * Convert platform names, IDs and category labels
- * into canonical platform IDs.
- *
- * Examples:
- * "TikTok"
- * "tiktok_views"
- * "TikTok Views [Cheapest]"
- *
- * All resolve to "tiktok".
- */
 export function normalizePlatformId(value) {
   const raw = String(value || "")
     .trim()
@@ -203,9 +192,10 @@ export function normalizePlatformId(value) {
   return exact?.id || compact.replace(/\s+/g, "-");
 }
 
-/**
- * Get platform by ID, name or category.
- */
+// ======================================================
+// 4. GET PLATFORM
+// ======================================================
+
 export function getPlatform(platformId) {
   const id = normalizePlatformId(platformId);
 
@@ -213,19 +203,9 @@ export function getPlatform(platformId) {
 }
 
 // ======================================================
-// 4. DOMAIN RECOGNITION
+// 5. DOMAIN RECOGNITION
 // ======================================================
 
-/**
- * Match exact domains and legitimate subdomains.
- *
- * Example:
- * www.tiktok.com -> tiktok
- * vt.tiktok.com  -> tiktok
- *
- * Does NOT accept:
- * tiktok.com.fakewebsite.com
- */
 export function getPlatformFromHost(hostname) {
   const host = String(hostname || "")
     .toLowerCase()
@@ -246,7 +226,7 @@ export function getPlatformFromHost(hostname) {
 }
 
 // ======================================================
-// 5. URL TARGET DETECTION
+// 6. URL TARGET DETECTION
 // ======================================================
 
 function detectTargetType(platformId, host, path, url) {
@@ -256,30 +236,52 @@ function detectTargetType(platformId, host, path, url) {
 
   switch (platformId) {
 
+    // --------------------------------------------------
+    // TIKTOK
+    // --------------------------------------------------
+
     case "tiktok": {
+
+      // Normal TikTok video URL.
       if (/\/@[^/]+\/video\/\d+/i.test(path)) {
         return "video";
       }
 
+      // TikTok photo/carousel post URL.
       if (/\/@[^/]+\/photo\/\d+/i.test(path)) {
         return "post";
       }
 
+      // Other TikTok content paths.
+      if (/\/photo\/\d+/i.test(path)) {
+        return "post";
+      }
+
+      // TikTok profile URL.
       if (/^\/@[^/]+\/?$/i.test(path)) {
         return "profile";
       }
 
-      // Short links require redirect resolution.
+      // TikTok shortened share URLs.
+      // Their final destination may be a video OR photo post.
+      // Classify them as content links so views services
+      // accepting both types can proceed.
       if (
-        ["vt.tiktok.com", "vm.tiktok.com"].includes(host)
+        host === "vt.tiktok.com" ||
+        host === "vm.tiktok.com"
       ) {
-        return "unknown";
+        return "post";
       }
 
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // INSTAGRAM
+    // --------------------------------------------------
+
     case "instagram": {
+
       if (/^\/(p|reel|reels|tv)\//i.test(path)) {
         return "post";
       }
@@ -298,7 +300,12 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // YOUTUBE
+    // --------------------------------------------------
+
     case "youtube": {
+
       if (
         host === "youtu.be" ||
         url.searchParams.has("v") ||
@@ -317,7 +324,12 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // FACEBOOK
+    // --------------------------------------------------
+
     case "facebook": {
+
       if (
         /^\/(watch|reel|videos)\//i.test(path) ||
         /\/posts\//i.test(path) ||
@@ -341,8 +353,17 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // TELEGRAM
+    // --------------------------------------------------
+
     case "telegram": {
-      if (/^\/joinchat\//i.test(path) || url.searchParams.has("start")) {
+
+      if (
+        /^\/joinchat\//i.test(path) ||
+        /^\/\+/i.test(path) ||
+        url.searchParams.has("start")
+      ) {
         return "group";
       }
 
@@ -353,7 +374,12 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // X / TWITTER
+    // --------------------------------------------------
+
     case "x": {
+
       if (/\/status\/\d+/i.test(path)) {
         return "post";
       }
@@ -365,7 +391,12 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // WHATSAPP
+    // --------------------------------------------------
+
     case "whatsapp": {
+
       if (host === "wa.me") {
         return "profile";
       }
@@ -380,7 +411,12 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // THREADS
+    // --------------------------------------------------
+
     case "threads": {
+
       if (/\/post\//i.test(path)) {
         return "post";
       }
@@ -392,7 +428,12 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // SNAPCHAT
+    // --------------------------------------------------
+
     case "snapchat": {
+
       if (/\/add\//i.test(path)) {
         return "profile";
       }
@@ -404,7 +445,12 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // PINTEREST
+    // --------------------------------------------------
+
     case "pinterest": {
+
       if (/\/pin\/\d+/i.test(path)) {
         return "post";
       }
@@ -416,7 +462,12 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // REDDIT
+    // --------------------------------------------------
+
     case "reddit": {
+
       if (/\/comments\//i.test(path)) {
         return "post";
       }
@@ -432,7 +483,12 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // TWITCH
+    // --------------------------------------------------
+
     case "twitch": {
+
       if (/\/videos\/\d+/i.test(path)) {
         return "video";
       }
@@ -444,7 +500,12 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // LINKEDIN
+    // --------------------------------------------------
+
     case "linkedin": {
+
       if (/\/(posts|feed|pulse)\//i.test(path)) {
         return "post";
       }
@@ -456,15 +517,28 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // DISCORD
+    // --------------------------------------------------
+
     case "discord": {
-      if (/\/(invite|channels)\//i.test(path) || host === "discord.gg") {
+
+      if (
+        /\/(invite|channels)\//i.test(path) ||
+        host === "discord.gg"
+      ) {
         return "group";
       }
 
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // SPOTIFY
+    // --------------------------------------------------
+
     case "spotify": {
+
       if (/\/(track|album|playlist|episode|show)\//i.test(path)) {
         return "video";
       }
@@ -476,7 +550,12 @@ function detectTargetType(platformId, host, path, url) {
       return "unknown";
     }
 
+    // --------------------------------------------------
+    // SOUNDCLOUD
+    // --------------------------------------------------
+
     case "soundcloud": {
+
       if (segments.length >= 2) {
         return "video";
       }
@@ -494,12 +573,9 @@ function detectTargetType(platformId, host, path, url) {
 }
 
 // ======================================================
-// 6. UNIVERSAL URL CLASSIFICATION
+// 7. UNIVERSAL URL CLASSIFICATION
 // ======================================================
 
-/**
- * Identify the platform and target type from a URL.
- */
 export function classifySocialUrl(value) {
   let url;
 
@@ -519,6 +595,13 @@ export function classifySocialUrl(value) {
     };
   }
 
+  if (url.username || url.password) {
+    return {
+      valid: false,
+      reason: "URLs containing embedded login credentials are not accepted."
+    };
+  }
+
   const platform = getPlatformFromHost(url.hostname);
 
   if (!platform) {
@@ -530,9 +613,19 @@ export function classifySocialUrl(value) {
 
   const host = url.hostname
     .toLowerCase()
+    .replace(/\.$/, "")
     .replace(/^www\./, "");
 
-  const path = decodeURIComponent(url.pathname).toLowerCase();
+  let path;
+
+  try {
+    path = decodeURIComponent(url.pathname).toLowerCase();
+  } catch {
+    return {
+      valid: false,
+      reason: "The URL contains an invalid path."
+    };
+  }
 
   const targetType = detectTargetType(
     platform.id,
@@ -566,19 +659,20 @@ export function classifySocialUrl(value) {
 }
 
 // ======================================================
-// 7. SERVICE TYPE DETECTION
+// 8. SERVICE TYPE DETECTION
 // ======================================================
 
 /**
- * Identify service target type from a service ID,
- * service name, category or service object.
+ * Identify the expected target type from a service.
  *
- * Supports both:
- * "views"
- * "TikTok Video Views"
- * { name: "Instagram Followers" }
+ * TikTok views services accept both:
+ * - Video links
+ * - Photo-post links
+ *
+ * Other platforms retain their normal video-view rules.
  */
-export function getServiceTargetTypes(service) {
+
+export function getServiceTargetTypes(service, platformId = "") {
   const values = [];
 
   if (typeof service === "string" || typeof service === "number") {
@@ -591,6 +685,14 @@ export function getServiceTargetTypes(service) {
       service.category,
       service.description
     );
+
+    if (!platformId) {
+      platformId =
+        service.platformId ||
+        service.platform ||
+        service.platformName ||
+        "";
+    }
   }
 
   const text = values
@@ -598,6 +700,17 @@ export function getServiceTargetTypes(service) {
     .join(" ")
     .toLowerCase()
     .replace(/[_-]+/g, " ");
+
+  const selectedPlatform = normalizePlatformId(platformId);
+
+  // TikTok video views and general views can target
+  // either a video or a photo post.
+  if (
+    selectedPlatform === "tiktok" &&
+    /\b(views?|plays?)\b/.test(text)
+  ) {
+    return ["video", "post"];
+  }
 
   const rules = [
     [/\b(subscribers?|channel subscribers?)\b/, ["channel", "profile"]],
@@ -621,13 +734,9 @@ export function getServiceTargetTypes(service) {
 }
 
 // ======================================================
-// 8. FINAL PLATFORM + SERVICE VALIDATION
+// 9. FINAL PLATFORM + SERVICE VALIDATION
 // ======================================================
 
-/**
- * Validate the selected platform and service against
- * the detected destination URL.
- */
 export function validatePlatformServiceLink({
   platformId,
   service,
@@ -653,8 +762,9 @@ export function validatePlatformServiceLink({
     };
   }
 
-  // A shortened link may identify the platform without
-  // revealing whether the final destination is a profile/video.
+  // TikTok shortened URLs can represent either videos
+  // or photo posts. The frontend accepts them as content
+  // links, while backend resolution can verify the final URL.
   if (result.needsResolution) {
     return {
       ...result,
@@ -672,7 +782,10 @@ export function validatePlatformServiceLink({
     };
   }
 
-  const acceptedTypes = getServiceTargetTypes(service);
+  const acceptedTypes = getServiceTargetTypes(
+    service,
+    selectedPlatformId
+  );
 
   if (
     acceptedTypes.length &&
@@ -688,6 +801,7 @@ export function validatePlatformServiceLink({
   return {
     ...result,
     valid: true,
-    reason: null
+    reason: null,
+    acceptedTargetTypes: acceptedTypes
   };
 }
