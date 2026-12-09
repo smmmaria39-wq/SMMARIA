@@ -5,16 +5,17 @@
  * Example: https://your-auto-buy-service.up.railway.app
  * Do not include /api/v1/auto-buy in apiBaseUrl.
  */
+// Set the deployed Auto Buy backend origin here.
+// Keep this separate from the main SMMARIA API URL.
+const AUTO_BUY_BACKEND_URL = "https://auto-buy-backend-production.up.railway.app";
+
 const supplied = typeof window !== "undefined"
   ? (window.SMMARIA_AUTO_BUY_CONFIG || {})
   : {};
 
 const trimBaseUrl = value => String(value || "").trim().replace(/\/+$/, "");
 
-const configuredBackendUrl =
-  supplied.apiBaseUrl ||
-  (typeof window !== "undefined" ? window.SMMARIA_AUTO_BUY_API_URL : "") ||
-  "";
+const configuredBackendUrl = AUTO_BUY_BACKEND_URL;
 
 export const CONFIG = Object.freeze({
   apiBaseUrl: trimBaseUrl(configuredBackendUrl),
