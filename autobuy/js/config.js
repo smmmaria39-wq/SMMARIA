@@ -39,6 +39,7 @@ export const CONFIG = Object.freeze({
     resumeCampaign: id => `/campaigns/${encodeURIComponent(id)}/resume`,
     cancelCampaign: id => `/campaigns/${encodeURIComponent(id)}/cancel`,
     orders: "/orders",
+    executions: "/executions",
     history: "/history",
     wallet: "/wallet",
     notifications: "/notifications"
