@@ -1,3 +1,4 @@
+
 import { api } from "./api.js";
 import { CONFIG } from "./config.js";
 
@@ -5,34 +6,180 @@ let refreshTimer = null;
 let countdownTimer = null;
 let latestSchedule = [];
 
+const REFRESH_INTERVAL = 15000;
+const COUNTDOWN_INTERVAL = 1000;
+
+function getTimestamp(value) {
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return value;
+  }
+
+  if (typeof value === "string" && /^\d+$/.test(value.trim())) {
+    return Number(value);
+  }
+
+  const parsed = new Date(value).getTime();
+
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function formatExecutionTime(timestamp) {
+  return new Intl.DateTimeFormat(undefined, {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
+  }).format(new Date(timestamp));
+}
+
+function formatCountdown(timestamp) {
+  const difference = timestamp - Date.now();
+
+  if (difference <= 0) {
+    return "Due now — waiting for execution";
+  }
+
+  const totalSeconds = Math.floor(difference / 1000);
+
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  const parts = [];
+
+  if (days > 0) parts.push(`${days}d`);
+  if (hours > 0 || days > 0) parts.push(`${hours}h`);
+  if (minutes > 0 || hours > 0 || days > 0) {
+    parts.push(`${minutes}m`);
+  }
+
+  parts.push(`${seconds}s`);
+
+  return `Runs in ${parts.join(" ")}`;
+}
+
 export async function loadSchedule() {
-  const response = await api.get(`${CONFIG.endpoints.campaigns}?include=schedule`);
-  const campaigns = Array.isArray(response) ? response : response?.campaigns || [];
-  latestSchedule = campaigns.filter(item => item.status === "active" && item.nextExecutionAt).sort((a,b) => new Date(a.nextExecutionAt)-new Date(b.nextExecutionAt));
+  const response = await api.get(
+    `${CONFIG.endpoints.campaigns}?include=schedule`
+  );
+
+  const campaigns = Array.isArray(response)
+    ? response
+    : response?.campaigns || [];
+
+  latestSchedule = campaigns
+    .filter(item => {
+      return (
+        item.status === "active" &&
+        getTimestamp(item.nextExecutionAt) !== null
+      );
+    })
+    .sort((a, b) => {
+      return (
+        getTimestamp(a.nextExecutionAt) -
+        getTimestamp(b.nextExecutionAt)
+      );
+    });
+
   renderSchedule();
+
   return [...latestSchedule];
 }
-export function renderSchedule(root = document.querySelector("[data-ab-schedule]")) {
+
+export function renderSchedule(
+  root = document.querySelector("[data-ab-schedule]")
+) {
   if (!root) return;
+
   root.replaceChildren();
-  if (!latestSchedule.length) { const empty = document.createElement("div"); empty.className = "ab-empty"; empty.textContent = "No upcoming executions."; root.append(empty); return; }
-  latestSchedule.slice(0,12).forEach(item => {
-    const line = document.createElement("div"); line.className = "ab-schedule-line";
-    const name = document.createElement("strong"); name.textContent = item.serviceName || "Campaign";
-    const time = document.createElement("span"); time.className = "ab-muted"; time.textContent = new Date(item.nextExecutionAt).toLocaleString();
-    line.append(name,time); root.append(line);
+
+  if (!latestSchedule.length) {
+    const empty = document.createElement("div");
+    empty.className = "ab-empty";
+    empty.textContent = "No upcoming executions.";
+    root.append(empty);
+    return;
+  }
+
+  latestSchedule.slice(0, 12).forEach(item => {
+    const timestamp = getTimestamp(item.nextExecutionAt);
+
+    if (timestamp === null) return;
+
+    const line = document.createElement("div");
+    line.className = "ab-schedule-line";
+
+    const identity = document.createElement("div");
+    identity.className = "ab-schedule-identity";
+
+    const name = document.createElement("strong");
+    name.textContent = item.serviceName || "Campaign";
+
+    const executionTime = document.createElement("span");
+    executionTime.className = "ab-muted";
+    executionTime.textContent = formatExecutionTime(timestamp);
+
+    const countdown = document.createElement("span");
+    countdown.className = "ab-schedule-countdown";
+    countdown.dataset.abCountdown = String(timestamp);
+    countdown.textContent = formatCountdown(timestamp);
+
+    identity.append(name, executionTime);
+    line.append(identity, countdown);
+
+    root.append(line);
   });
 }
-export function startSchedulerDisplay(intervalMs = 60000) {
-  stopSchedulerDisplay();
-  loadSchedule().catch(error => document.dispatchEvent(new CustomEvent("autobuy:error",{detail:error})));
-  refreshTimer = setInterval(() => loadSchedule().catch(error => document.dispatchEvent(new CustomEvent("autobuy:error",{detail:error}))), intervalMs);
-  countdownTimer = setInterval(() => {
-    document.querySelectorAll("[data-ab-countdown]").forEach(node => {
-      const target = new Date(node.dataset.abCountdown).getTime();
-      const seconds = Math.max(0, Math.floor((target - Date.now()) / 1000));
-      node.textContent = seconds ? `${Math.floor(seconds/3600)}h ${Math.floor(seconds%3600/60)}m ${seconds%60}s` : "Due / processing";
-    });
-  },1000);
+
+export function updateScheduleCountdowns() {
+  document.querySelectorAll("[data-ab-countdown]").forEach(node => {
+    const timestamp = getTimestamp(node.dataset.abCountdown);
+
+    if (timestamp === null) {
+      node.textContent = "Schedule unavailable";
+      return;
+    }
+
+    node.textContent = formatCountdown(timestamp);
+  });
 }
-export function stopSchedulerDisplay() { clearInterval(refreshTimer); clearInterval(countdownTimer); refreshTimer = countdownTimer = null; }
+
+export function startSchedulerDisplay() {
+  stopSchedulerDisplay();
+
+  loadSchedule().catch(error => {
+    document.dispatchEvent(
+      new CustomEvent("autobuy:error", {
+        detail: error
+      })
+    );
+  });
+
+  // Refresh the actual backend schedule every 15 seconds.
+  refreshTimer = setInterval(() => {
+    loadSchedule().catch(error => {
+      document.dispatchEvent(
+        new CustomEvent("autobuy:error", {
+          detail: error
+        })
+      );
+    });
+  }, REFRESH_INTERVAL);
+
+  // Update the visible countdown every second.
+  countdownTimer = setInterval(
+    updateScheduleCountdowns,
+    COUNTDOWN_INTERVAL
+  );
+}
+
+export function stopSchedulerDisplay() {
+  if (refreshTimer) clearInterval(refreshTimer);
+  if (countdownTimer) clearInterval(countdownTimer);
+
+  refreshTimer = null;
+  countdownTimer = null;
+}
