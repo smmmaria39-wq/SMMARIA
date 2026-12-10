@@ -27,6 +27,8 @@ import { loadNotifications } from "./notifications.js";
 const $ = (selector, root = document) => root.querySelector(selector);
 
 let servicePickerSequence = 0;
+let dashboardLoadSequence = 0;
+let schedulerStarted = false;
 
 // ======================================================
 // PLATFORM OPTIONS
@@ -70,7 +72,8 @@ function renderPlatformCards(platforms) {
 
     const count = document.createElement("span");
     count.className = "ab-muted";
-    count.textContent = `${Number(platform.serviceCount) || 0} active services`;
+    count.textContent =
+      `${Number(platform.serviceCount) || 0} active services`;
 
     card.append(name, count);
     root.append(card);
@@ -106,8 +109,14 @@ function renderSelectedServiceDetails(service) {
         ? money(Number(service.sellingPrice), service.currency)
         : "Not provided by catalogue"
     ],
-    ["Minimum quantity", Number.isFinite(Number(service.min)) ? service.min : "—"],
-    ["Maximum quantity", Number.isFinite(Number(service.max)) ? service.max : "—"],
+    [
+      "Minimum quantity",
+      Number.isFinite(Number(service.min)) ? service.min : "—"
+    ],
+    [
+      "Maximum quantity",
+      Number.isFinite(Number(service.max)) ? service.max : "—"
+    ],
     ["Category", service.category || service.platformName || "—"]
   ];
 
@@ -149,11 +158,6 @@ function renderSelectedServiceDetails(service) {
 // SERVICE OPTION METADATA
 // ======================================================
 
-/**
- * Attach the actual service name, category and type to
- * each option so link-preview.js can validate the correct
- * service instead of relying only on its ID.
- */
 function attachServiceMetadata(select, services) {
   if (!select) return;
 
@@ -174,17 +178,10 @@ function attachServiceMetadata(select, services) {
       service.category ||
       "";
 
-    option.dataset.serviceType =
-      option.dataset.type;
-
-    option.dataset.serviceName =
-      service.name || "";
-
-    option.dataset.category =
-      service.category || "";
-
-    option.dataset.platformId =
-      service.platformId || "";
+    option.dataset.serviceType = option.dataset.type;
+    option.dataset.serviceName = service.name || "";
+    option.dataset.category = service.category || "";
+    option.dataset.platformId = service.platformId || "";
   });
 }
 
@@ -218,10 +215,12 @@ async function initializeServicePicker() {
 
     renderSelectedServiceDetails(null);
 
-    // Clear an earlier validated target whenever the platform
-    // changes. The URL must be checked against the new selection.
+    // A changed platform invalidates the previous target confirmation.
     const confirmation = $('[name="targetConfirmed"]');
-    if (confirmation) confirmation.checked = false;
+
+    if (confirmation) {
+      confirmation.checked = false;
+    }
 
     setValidatedTarget(null);
 
@@ -233,7 +232,7 @@ async function initializeServicePicker() {
         force: true
       });
 
-      // Ignore stale responses from an earlier platform selection.
+      // Ignore responses belonging to an earlier selection.
       if (
         sequence !== servicePickerSequence ||
         platformSelect.value !== selectedPlatform
@@ -281,7 +280,10 @@ async function initializeServicePicker() {
     renderSelectedServiceDetails(service);
 
     const confirmation = $('[name="targetConfirmed"]');
-    if (confirmation) confirmation.checked = false;
+
+    if (confirmation) {
+      confirmation.checked = false;
+    }
 
     setValidatedTarget(null);
 
@@ -305,11 +307,11 @@ async function initializeServicePicker() {
 function displayError(error) {
   const root = $("[data-ab-global-message]");
 
-  if (root) {
-    root.className = "ab-message error";
-    root.textContent =
-      error?.message || "Something went wrong.";
-  }
+  if (!root) return;
+
+  root.className = "ab-message error";
+  root.textContent =
+    error?.message || "Something went wrong.";
 }
 
 function showError(error) {
@@ -327,6 +329,7 @@ function showError(error) {
 function bindActions() {
   document.addEventListener("click", async event => {
     const button = event.target.closest("[data-ab-action]");
+
     if (!button) return;
 
     const action = button.dataset.abAction;
@@ -347,8 +350,13 @@ function bindActions() {
 
     try {
       await updateCampaignAction(id, action);
+
+      // Refresh order history after a campaign action.
+      await loadAutoBuyOrders();
+
     } catch (error) {
       showError(error);
+
     } finally {
       button.disabled = false;
     }
@@ -366,19 +374,52 @@ function bindActions() {
 // ======================================================
 
 async function loadDashboardData() {
+  const currentSequence = ++dashboardLoadSequence;
+
   const tasks = [
-    loadCampaigns({ force: true }),
-    loadWallet(),
-    loadAutoBuyOrders(),
-    loadHistory(),
-    loadNotifications()
+    {
+      name: "campaigns and executions",
+      run: () => loadCampaigns({ force: true })
+    },
+    {
+      name: "wallet",
+      run: () => loadWallet()
+    },
+    {
+      name: "Auto Buy orders",
+      run: () => loadAutoBuyOrders()
+    },
+    {
+      name: "history",
+      run: () => loadHistory()
+    },
+    {
+      name: "notifications",
+      run: () => loadNotifications()
+    }
   ];
 
-  const results = await Promise.allSettled(tasks);
+  const results = await Promise.allSettled(
+    tasks.map(task => task.run())
+  );
 
-  results
-    .filter(item => item.status === "rejected")
-    .forEach(item => showError(item.reason));
+  // Ignore errors from an older dashboard refresh.
+  if (currentSequence !== dashboardLoadSequence) {
+    return results;
+  }
+
+  results.forEach((result, index) => {
+    if (result.status === "rejected") {
+      console.error(
+        `Failed to load ${tasks[index].name}:`,
+        result.reason
+      );
+
+      showError(result.reason);
+    }
+  });
+
+  return results;
 }
 
 // ======================================================
@@ -421,18 +462,32 @@ async function start() {
 
     bindCampaignForm(form);
 
-    // Load independent dashboard data even if the catalogue fails.
-    const serviceTask = initializeServicePicker().catch(showError);
+    // Start the countdown independently of other dashboard requests.
+    if (!schedulerStarted) {
+      startSchedulerDisplay();
+      schedulerStarted = true;
+    }
 
-    await loadDashboardData();
-    await serviceTask;
+    // Load the service catalogue and dashboard independently.
+    const serviceTask = initializeServicePicker().catch(error => {
+      showError(error);
+    });
 
-    startSchedulerDisplay();
+    const dashboardTask = loadDashboardData();
+
+    await Promise.allSettled([
+      serviceTask,
+      dashboardTask
+    ]);
 
   } catch (error) {
     showError(error);
   }
 }
+
+// ======================================================
+// INITIALIZE
+// ======================================================
 
 if (document.readyState === "loading") {
   document.addEventListener(
