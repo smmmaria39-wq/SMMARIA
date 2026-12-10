@@ -12,7 +12,9 @@ import { normalizePlatformId } from "./platforms.js";
 
 let targetValidation = null;
 let targetValidationUrl = "";
+
 let campaignCache = [];
+let executionCache = [];
 
 // =====================================================
 // HELPERS
@@ -68,14 +70,136 @@ function showCampaignMessage(form, message, type = "error") {
 }
 
 // =====================================================
+// DATE AND EXECUTION HELPERS
+// =====================================================
+
+function normalizeTimestamp(value) {
+  if (
+    value === null ||
+    value === undefined ||
+    value === ""
+  ) {
+    return null;
+  }
+
+  let timestamp = Number(value);
+
+  if (Number.isFinite(timestamp)) {
+    // Support Unix seconds and milliseconds.
+    if (
+      timestamp > 0 &&
+      timestamp < 100000000000
+    ) {
+      timestamp *= 1000;
+    }
+
+    return timestamp > 0 ? timestamp : null;
+  }
+
+  timestamp = new Date(value).getTime();
+
+  return Number.isFinite(timestamp)
+    ? timestamp
+    : null;
+}
+
+function formatExecutionDate(value) {
+  const timestamp = normalizeTimestamp(value);
+
+  if (!timestamp) {
+    return "Date unavailable";
+  }
+
+  return new Date(timestamp).toLocaleString();
+}
+
+function executionStatusClass(status) {
+  const value = String(status || "").toLowerCase();
+
+  if (
+    [
+      "completed",
+      "success",
+      "successful"
+    ].includes(value)
+  ) {
+    return "success";
+  }
+
+  if (
+    [
+      "pending",
+      "processing",
+      "reserved",
+      "submitted",
+      "queued",
+      "reconciling"
+    ].includes(value)
+  ) {
+    return "warning";
+  }
+
+  if (
+    [
+      "failed",
+      "cancelled",
+      "canceled",
+      "refunded",
+      "insufficient_funds"
+    ].includes(value)
+  ) {
+    return "danger";
+  }
+
+  return "";
+}
+
+function getExecutionCampaignId(execution) {
+  return String(
+    execution?.campaignId ??
+    execution?.campaignID ??
+    execution?.campaign_id ??
+    ""
+  );
+}
+
+function getExecutionQuantity(execution) {
+  return (
+    execution?.quantity ??
+    execution?.batchQuantity ??
+    execution?.requestedQuantity ??
+    execution?.totalQuantity ??
+    "—"
+  );
+}
+
+function getExecutionDate(execution) {
+  return (
+    execution?.createdAt ??
+    execution?.executedAt ??
+    execution?.scheduledAt ??
+    execution?.updatedAt ??
+    execution?.timestamp ??
+    null
+  );
+}
+
+function getExecutionOrderId(execution) {
+  return (
+    execution?.orderId ??
+    execution?.supplierOrderId ??
+    execution?.externalOrderId ??
+    null
+  );
+}
+
+// =====================================================
 // TARGET VALIDATION
 // =====================================================
 
 /**
  * Called by link-preview.js after a target link has
  * successfully passed validation.
- *
- * sourceUrl is the original URL entered by the user.
  */
 export function setValidatedTarget(result, sourceUrl = "") {
   if (!result || result.valid !== true) {
@@ -192,9 +316,7 @@ export function validateCampaignPayload(payload) {
     };
   }
 
-  // ---------------------------------------------------
-  // Check that the target was validated.
-  // ---------------------------------------------------
+  // Verify that the target was validated.
 
   const submittedUrl = normalizeTargetUrl(
     payload.targetUrl
@@ -226,9 +348,7 @@ export function validateCampaignPayload(payload) {
     };
   }
 
-  // ---------------------------------------------------
-  // FIX: Compare normalized platform IDs.
-  // ---------------------------------------------------
+  // Verify the selected platform.
 
   const validatedPlatform = getCanonicalPlatform(
     targetValidation.platformId ||
@@ -251,9 +371,7 @@ export function validateCampaignPayload(payload) {
     };
   }
 
-  // ---------------------------------------------------
   // Confirm target preview.
-  // ---------------------------------------------------
 
   if (!payload.targetConfirmed) {
     return {
@@ -262,9 +380,7 @@ export function validateCampaignPayload(payload) {
     };
   }
 
-  // ---------------------------------------------------
   // Validate total quantity.
-  // ---------------------------------------------------
 
   if (
     !Number.isInteger(payload.totalQuantity) ||
@@ -276,9 +392,7 @@ export function validateCampaignPayload(payload) {
     };
   }
 
-  // ---------------------------------------------------
   // Validate batch quantity.
-  // ---------------------------------------------------
 
   if (
     !Number.isInteger(payload.batchQuantity) ||
@@ -291,9 +405,7 @@ export function validateCampaignPayload(payload) {
     };
   }
 
-  // ---------------------------------------------------
   // Validate interval and duration.
-  // ---------------------------------------------------
 
   if (
     !Number.isFinite(payload.intervalMinutes) ||
@@ -315,9 +427,7 @@ export function validateCampaignPayload(payload) {
     };
   }
 
-  // ---------------------------------------------------
   // Calculate campaign estimate.
-  // ---------------------------------------------------
 
   const estimate = calculateCampaign({
     ...payload,
@@ -356,6 +466,7 @@ export async function createCampaign(payload) {
   }
 
   // Send only fields accepted by the backend schema.
+
   const requestBody = {
     platformId: payload.platformId,
     serviceId: payload.serviceId,
@@ -426,6 +537,128 @@ export async function createCampaign(payload) {
 }
 
 // =====================================================
+// LOAD CAMPAIGN EXECUTIONS
+// =====================================================
+
+export async function loadCampaignExecutions() {
+  const endpoint = CONFIG.endpoints.executions;
+
+  if (!endpoint) {
+    throw new Error(
+      "The Auto Buy executions endpoint is not configured."
+    );
+  }
+
+  const response = await api.get(endpoint);
+
+  const list = Array.isArray(response)
+    ? response
+    : response?.executions ??
+      response?.data?.executions ??
+      response?.data;
+
+  if (!Array.isArray(list)) {
+    throw new Error(
+      "The backend returned an invalid execution list."
+    );
+  }
+
+  executionCache = list.filter(
+    item => item && typeof item === "object"
+  );
+
+  return [...executionCache];
+}
+
+// =====================================================
+// RENDER CAMPAIGN EXECUTIONS
+// =====================================================
+
+export function renderCampaignExecutions(
+  campaignId,
+  container
+) {
+  if (!container) return;
+
+  const executions = executionCache
+    .filter(execution =>
+      getExecutionCampaignId(execution) === String(campaignId)
+    )
+    .sort((a, b) => {
+      return (
+        (normalizeTimestamp(getExecutionDate(b)) || 0) -
+        (normalizeTimestamp(getExecutionDate(a)) || 0)
+      );
+    });
+
+  container.replaceChildren();
+
+  const heading = document.createElement("div");
+  heading.className = "ab-executions-heading";
+  heading.textContent =
+    `Execution history (${executions.length})`;
+
+  container.append(heading);
+
+  if (!executions.length) {
+    const empty = document.createElement("div");
+
+    empty.className = "ab-empty";
+    empty.textContent =
+      "No executions recorded for this campaign yet.";
+
+    container.append(empty);
+    return;
+  }
+
+  const list = document.createElement("div");
+  list.className = "ab-campaign-executions";
+
+  executions.forEach(execution => {
+    const item = document.createElement("div");
+    item.className = "ab-campaign-execution";
+
+    const details = document.createElement("div");
+    details.className = "ab-campaign-execution-details";
+
+    const quantity = document.createElement("strong");
+    quantity.textContent =
+      `Quantity: ${getExecutionQuantity(execution)}`;
+
+    const date = document.createElement("span");
+    date.textContent =
+      formatExecutionDate(getExecutionDate(execution));
+
+    details.append(quantity, date);
+
+    const status = document.createElement("span");
+
+    status.className =
+      `ab-status ${executionStatusClass(execution.status)}`;
+
+    status.textContent = String(
+      execution.status || "Unknown"
+    ).replaceAll("_", " ");
+
+    item.append(details, status);
+
+    const orderId = getExecutionOrderId(execution);
+
+    if (orderId) {
+      const order = document.createElement("small");
+
+      order.textContent = `Order ID: ${orderId}`;
+
+      item.append(order);
+    }
+
+    list.append(item);
+  });
+
+  container.append(list);
+}
+
+// =====================================================
 // LOAD CAMPAIGNS
 // =====================================================
 
@@ -454,6 +687,20 @@ export async function loadCampaigns({ force = false } = {}) {
   campaignCache = list
     .map(normalizeCampaign)
     .filter(item => item.id);
+
+  // Execution loading is separate so a temporary
+  // execution endpoint failure does not hide campaigns.
+
+  try {
+    await loadCampaignExecutions();
+  } catch (error) {
+    console.error(
+      "Unable to load Auto Buy executions:",
+      error
+    );
+
+    executionCache = [];
+  }
 
   renderCampaigns(campaignCache);
 
@@ -502,7 +749,9 @@ export async function updateCampaignAction(id, action) {
     );
   }
 
-  await loadCampaigns({ force: true });
+  await loadCampaigns({
+    force: true
+  });
 
   return updated;
 }
@@ -557,7 +806,10 @@ export function renderCampaigns(
 
   root.replaceChildren();
 
-  if (!Array.isArray(campaigns) || !campaigns.length) {
+  if (
+    !Array.isArray(campaigns) ||
+    !campaigns.length
+  ) {
     const empty = document.createElement("div");
 
     empty.className = "ab-empty";
@@ -574,7 +826,10 @@ export function renderCampaigns(
     const card = document.createElement("article");
     card.className = "ab-campaign-card";
 
-    // Header
+    // -----------------------------------------------
+    // HEADER
+    // -----------------------------------------------
+
     const head = document.createElement("div");
     head.className = "ab-campaign-head";
 
@@ -582,6 +837,7 @@ export function renderCampaigns(
 
     const name = document.createElement("div");
     name.className = "ab-campaign-name";
+
     name.textContent =
       campaign.name ||
       campaign.serviceName ||
@@ -591,13 +847,16 @@ export function renderCampaigns(
     detail.className = "ab-campaign-detail";
 
     detail.textContent = [
-      campaign.platformName || campaign.platformId || "",
+      campaign.platformName ||
+      campaign.platformId ||
+      "",
       campaign.targetUrl || ""
     ].filter(Boolean).join(" · ");
 
     identity.append(name, detail);
 
     const status = document.createElement("span");
+
     status.className =
       `ab-status ${statusClass(campaign.status)}`;
 
@@ -606,7 +865,10 @@ export function renderCampaigns(
 
     head.append(identity, status);
 
-    // Progress
+    // -----------------------------------------------
+    // PROGRESS
+    // -----------------------------------------------
+
     const completed = Number(
       campaign.completedQuantity || 0
     );
@@ -626,14 +888,20 @@ export function renderCampaigns(
     const bar = document.createElement("span");
 
     const percentage = total > 0
-      ? Math.min(100, Math.max(0, completed / total * 100))
+      ? Math.min(
+          100,
+          Math.max(0, completed / total * 100)
+        )
       : 0;
 
     bar.style.width = `${percentage}%`;
 
     progress.append(bar);
 
-    // Metrics
+    // -----------------------------------------------
+    // METRICS
+    // -----------------------------------------------
+
     const metrics = document.createElement("div");
     metrics.className = "ab-campaign-metrics";
 
@@ -649,9 +917,7 @@ export function renderCampaigns(
       {
         label: "Next run",
         value: campaign.nextExecutionAt
-          ? new Date(
-              campaign.nextExecutionAt
-            ).toLocaleString()
+          ? formatExecutionDate(campaign.nextExecutionAt)
           : "—"
       }
     ];
@@ -670,7 +936,24 @@ export function renderCampaigns(
       metrics.append(box);
     });
 
-    // Actions
+    // -----------------------------------------------
+    // EXECUTION HISTORY
+    // -----------------------------------------------
+
+    const executionSection = document.createElement("div");
+
+    executionSection.className =
+      "ab-campaign-execution-section";
+
+    renderCampaignExecutions(
+      campaign.id,
+      executionSection
+    );
+
+    // -----------------------------------------------
+    // ACTIONS
+    // -----------------------------------------------
+
     const actions = document.createElement("div");
     actions.className = "ab-campaign-actions";
 
@@ -710,10 +993,15 @@ export function renderCampaigns(
       actions.append(button);
     });
 
+    // -----------------------------------------------
+    // BUILD CARD
+    // -----------------------------------------------
+
     card.append(
       head,
       progress,
       metrics,
+      executionSection,
       actions
     );
 
@@ -732,7 +1020,6 @@ export function bindCampaignForm(
 ) {
   if (!form) return;
 
-  // Prevent duplicate event listeners.
   if (form.dataset.abCampaignBound === "true") {
     return;
   }
@@ -743,9 +1030,7 @@ export function bindCampaignForm(
     '[type="submit"]'
   );
 
-  // ---------------------------------------------------
-  // Update calculation when form values change.
-  // ---------------------------------------------------
+  // Update campaign estimate when form values change.
 
   const updateEstimate = () => {
     const payload = readCampaignForm(form);
@@ -768,9 +1053,7 @@ export function bindCampaignForm(
   form.addEventListener("input", updateEstimate);
   form.addEventListener("change", updateEstimate);
 
-  // ---------------------------------------------------
   // Submit campaign.
-  // ---------------------------------------------------
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
