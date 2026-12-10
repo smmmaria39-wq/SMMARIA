@@ -4,38 +4,44 @@ import { CONFIG } from "./config.js";
 import { requireAuthenticatedUser } from "./auth.js";
 import { getServiceById } from "./services.js";
 import { calculateCampaign, renderCalculation } from "./calculator.js";
+import { normalizePlatformId } from "./platforms.js";
 
-// ======================================================
-// 1. STATE
-// ======================================================
+// =====================================================
+// CAMPAIGN STATE
+// =====================================================
 
 let targetValidation = null;
 let targetValidationUrl = "";
 let campaignCache = [];
 
-// ======================================================
-// 2. HELPERS
-// ======================================================
+// =====================================================
+// HELPERS
+// =====================================================
 
 function normalizeTargetUrl(value) {
-  const raw = String(value || "").trim();
+  const input = String(value || "").trim();
 
-  if (!raw) return "";
+  if (!input) return "";
 
   try {
-    const url = new URL(raw);
+    const url = new URL(input);
 
-    // Normalize the URL consistently.
-    url.hash = "";
+    if (!["http:", "https:"].includes(url.protocol)) {
+      return input;
+    }
 
     return url.href;
   } catch {
-    return raw;
+    return input;
   }
 }
 
 function normalizeCampaign(campaign = {}) {
-  const id = String(campaign.campaignId ?? campaign.id ?? "");
+  const id = String(
+    campaign.campaignId ??
+    campaign.id ??
+    ""
+  );
 
   return {
     ...campaign,
@@ -44,22 +50,35 @@ function normalizeCampaign(campaign = {}) {
   };
 }
 
-// ======================================================
-// 3. TARGET VALIDATION STATE
-// ======================================================
+function getCanonicalPlatform(platformId) {
+  return normalizePlatformId(platformId || "");
+}
+
+function getCampaignMessageElement(form) {
+  return form?.querySelector("[data-ab-form-message]");
+}
+
+function showCampaignMessage(form, message, type = "error") {
+  const element = getCampaignMessageElement(form);
+
+  if (!element) return;
+
+  element.className = `ab-message ${type}`;
+  element.textContent = message;
+}
+
+// =====================================================
+// TARGET VALIDATION
+// =====================================================
 
 /**
- * Store the successful link validation.
+ * Called by link-preview.js after a target link has
+ * successfully passed validation.
  *
- * sourceUrl is the exact URL entered by the user
- * when the validation was performed.
- *
- * This is important for shortened TikTok URLs because
- * the resolved URL may differ from the entered URL.
+ * sourceUrl is the original URL entered by the user.
  */
-
 export function setValidatedTarget(result, sourceUrl = "") {
-  if (!result?.valid) {
+  if (!result || result.valid !== true) {
     targetValidation = null;
     targetValidationUrl = "";
     return;
@@ -72,39 +91,78 @@ export function setValidatedTarget(result, sourceUrl = "") {
     result.originalUrl ||
     result.targetUrl ||
     result.url ||
+    result.resolvedUrl ||
     ""
   );
 }
 
-// ======================================================
-// 4. READ CAMPAIGN FORM
-// ======================================================
+/**
+ * Clears the previously validated target.
+ */
+export function clearValidatedTarget() {
+  targetValidation = null;
+  targetValidationUrl = "";
+}
+
+// =====================================================
+// READ CAMPAIGN FORM
+// =====================================================
 
 export function readCampaignForm(form) {
   const data = new FormData(form);
 
-  const rawStartAt = String(data.get("startAt") || "").trim();
-  const rawDailyBudget = String(data.get("dailyBudget") || "").trim();
-  const rawTotalBudget = String(data.get("totalBudget") || "").trim();
+  const rawStartAt = String(
+    data.get("startAt") || ""
+  ).trim();
+
+  const rawDailyBudget = String(
+    data.get("dailyBudget") || ""
+  ).trim();
+
+  const rawTotalBudget = String(
+    data.get("totalBudget") || ""
+  ).trim();
 
   const payload = {
-    platformId: String(data.get("platformId") || ""),
-    serviceId: String(data.get("serviceId") || ""),
+    platformId: String(
+      data.get("platformId") || ""
+    ).trim(),
 
-    targetUrl: normalizeTargetUrl(data.get("targetUrl")),
+    serviceId: String(
+      data.get("serviceId") || ""
+    ).trim(),
 
-    totalQuantity: Number(data.get("totalQuantity")),
-    batchQuantity: Number(data.get("batchQuantity")),
-    intervalMinutes: Number(data.get("intervalMinutes")),
-    durationDays: Number(data.get("durationDays") || 30),
+    targetUrl: normalizeTargetUrl(
+      data.get("targetUrl")
+    ),
 
-    targetConfirmed: data.get("targetConfirmed") === "on"
+    totalQuantity: Number(
+      data.get("totalQuantity")
+    ),
+
+    batchQuantity: Number(
+      data.get("batchQuantity")
+    ),
+
+    intervalMinutes: Number(
+      data.get("intervalMinutes")
+    ),
+
+    durationDays: Number(
+      data.get("durationDays") || 30
+    ),
+
+    targetConfirmed:
+      data.get("targetConfirmed") === "on"
   };
 
   if (rawStartAt) {
     const timestamp = new Date(rawStartAt).getTime();
 
-    if (Number.isFinite(timestamp) && timestamp > 0) {
+    if (
+      Number.isFinite(timestamp) &&
+      timestamp > 0
+    ) {
       payload.startAt = timestamp;
     }
   }
@@ -120,9 +178,9 @@ export function readCampaignForm(form) {
   return payload;
 }
 
-// ======================================================
-// 5. VALIDATE CAMPAIGN PAYLOAD
-// ======================================================
+// =====================================================
+// CAMPAIGN VALIDATION
+// =====================================================
 
 export function validateCampaignPayload(payload) {
   const service = getServiceById(payload.serviceId);
@@ -134,38 +192,68 @@ export function validateCampaignPayload(payload) {
     };
   }
 
-  // --------------------------------------------------
-  // Check previously validated target URL.
-  // --------------------------------------------------
+  // ---------------------------------------------------
+  // Check that the target was validated.
+  // ---------------------------------------------------
 
-  const canonicalUrl = normalizeTargetUrl(payload.targetUrl);
+  const submittedUrl = normalizeTargetUrl(
+    payload.targetUrl
+  );
 
-  if (
-    !targetValidation?.valid ||
-    !targetValidationUrl ||
-    targetValidationUrl !== canonicalUrl
-  ) {
+  const validatedUrl = normalizeTargetUrl(
+    targetValidationUrl ||
+    targetValidation?.originalUrl ||
+    targetValidation?.url ||
+    targetValidation?.targetUrl ||
+    ""
+  );
+
+  if (!targetValidation?.valid) {
     return {
       valid: false,
-      reason: "Your target link has not been validated or has changed. Please validate it again."
+      reason: "Validate the target link again before creating the campaign."
     };
   }
 
-  // Make sure the validated platform matches the selected platform.
   if (
-    targetValidation.platformId &&
-    String(targetValidation.platformId).toLowerCase() !==
-      String(payload.platformId).toLowerCase()
+    !submittedUrl ||
+    !validatedUrl ||
+    submittedUrl !== validatedUrl
   ) {
     return {
       valid: false,
-      reason: "The selected platform has changed. Please validate the target link again."
+      reason: "The target link has changed. Please validate it again."
     };
   }
 
-  // --------------------------------------------------
-  // Target confirmation.
-  // --------------------------------------------------
+  // ---------------------------------------------------
+  // FIX: Compare normalized platform IDs.
+  // ---------------------------------------------------
+
+  const validatedPlatform = getCanonicalPlatform(
+    targetValidation.platformId ||
+    targetValidation.platform ||
+    ""
+  );
+
+  const selectedPlatform = getCanonicalPlatform(
+    payload.platformId
+  );
+
+  if (
+    validatedPlatform &&
+    selectedPlatform &&
+    validatedPlatform !== selectedPlatform
+  ) {
+    return {
+      valid: false,
+      reason: "The selected platform does not match the validated target link. Please check your platform selection."
+    };
+  }
+
+  // ---------------------------------------------------
+  // Confirm target preview.
+  // ---------------------------------------------------
 
   if (!payload.targetConfirmed) {
     return {
@@ -174,13 +262,13 @@ export function validateCampaignPayload(payload) {
     };
   }
 
-  // --------------------------------------------------
-  // Quantity validation.
-  // --------------------------------------------------
+  // ---------------------------------------------------
+  // Validate total quantity.
+  // ---------------------------------------------------
 
   if (
     !Number.isInteger(payload.totalQuantity) ||
-    payload.totalQuantity < service.min
+    payload.totalQuantity < Number(service.min)
   ) {
     return {
       valid: false,
@@ -188,10 +276,14 @@ export function validateCampaignPayload(payload) {
     };
   }
 
+  // ---------------------------------------------------
+  // Validate batch quantity.
+  // ---------------------------------------------------
+
   if (
     !Number.isInteger(payload.batchQuantity) ||
-    payload.batchQuantity < service.min ||
-    payload.batchQuantity > service.max
+    payload.batchQuantity < Number(service.min) ||
+    payload.batchQuantity > Number(service.max)
   ) {
     return {
       valid: false,
@@ -199,9 +291,33 @@ export function validateCampaignPayload(payload) {
     };
   }
 
-  // --------------------------------------------------
-  // Campaign calculation.
-  // --------------------------------------------------
+  // ---------------------------------------------------
+  // Validate interval and duration.
+  // ---------------------------------------------------
+
+  if (
+    !Number.isFinite(payload.intervalMinutes) ||
+    payload.intervalMinutes <= 0
+  ) {
+    return {
+      valid: false,
+      reason: "Enter a valid execution interval."
+    };
+  }
+
+  if (
+    !Number.isFinite(payload.durationDays) ||
+    payload.durationDays <= 0
+  ) {
+    return {
+      valid: false,
+      reason: "Enter a valid campaign duration."
+    };
+  }
+
+  // ---------------------------------------------------
+  // Calculate campaign estimate.
+  // ---------------------------------------------------
 
   const estimate = calculateCampaign({
     ...payload,
@@ -226,9 +342,9 @@ export function validateCampaignPayload(payload) {
   };
 }
 
-// ======================================================
-// 6. CREATE CAMPAIGN
-// ======================================================
+// =====================================================
+// CREATE CAMPAIGN
+// =====================================================
 
 export async function createCampaign(payload) {
   await requireAuthenticatedUser();
@@ -244,7 +360,9 @@ export async function createCampaign(payload) {
     platformId: payload.platformId,
     serviceId: payload.serviceId,
 
-    targetUrl: normalizeTargetUrl(payload.targetUrl),
+    targetUrl: normalizeTargetUrl(
+      payload.targetUrl
+    ),
 
     totalQuantity: payload.totalQuantity,
     batchQuantity: payload.batchQuantity,
@@ -277,7 +395,8 @@ export async function createCampaign(payload) {
     requestBody
   );
 
-  const campaignData = response?.campaign || response;
+  const campaignData =
+    response?.campaign || response;
 
   if (
     !campaignData ||
@@ -292,7 +411,9 @@ export async function createCampaign(payload) {
 
   campaignCache = [
     campaign,
-    ...campaignCache.filter(item => item.id !== campaign.id)
+    ...campaignCache.filter(
+      item => item.id !== campaign.id
+    )
   ];
 
   document.dispatchEvent(
@@ -304,18 +425,21 @@ export async function createCampaign(payload) {
   return campaign;
 }
 
-// ======================================================
-// 7. LOAD CAMPAIGNS
-// ======================================================
+// =====================================================
+// LOAD CAMPAIGNS
+// =====================================================
 
 export async function loadCampaigns({ force = false } = {}) {
   await requireAuthenticatedUser();
 
   if (!force && campaignCache.length) {
+    renderCampaigns(campaignCache);
     return [...campaignCache];
   }
 
-  const response = await api.get(CONFIG.endpoints.campaigns);
+  const response = await api.get(
+    CONFIG.endpoints.campaigns
+  );
 
   const list = Array.isArray(response)
     ? response
@@ -336,9 +460,9 @@ export async function loadCampaigns({ force = false } = {}) {
   return [...campaignCache];
 }
 
-// ======================================================
-// 8. UPDATE CAMPAIGN ACTION
-// ======================================================
+// =====================================================
+// PAUSE / RESUME / CANCEL CAMPAIGNS
+// =====================================================
 
 export async function updateCampaignAction(id, action) {
   await requireAuthenticatedUser();
@@ -353,8 +477,16 @@ export async function updateCampaignAction(id, action) {
     throw new Error("Unsupported campaign action.");
   }
 
+  const route = routes[action];
+
+  if (typeof route !== "function") {
+    throw new Error(
+      `The ${action} campaign endpoint is not configured correctly.`
+    );
+  }
+
   const response = await api.post(
-    routes[action](id),
+    route(id),
     {}
   );
 
@@ -364,7 +496,9 @@ export async function updateCampaignAction(id, action) {
 
   if (updated.id) {
     campaignCache = campaignCache.map(item =>
-      item.id === updated.id ? updated : item
+      item.id === updated.id
+        ? updated
+        : item
     );
   }
 
@@ -373,26 +507,64 @@ export async function updateCampaignAction(id, action) {
   return updated;
 }
 
-// ======================================================
-// 9. RENDER CAMPAIGNS
-// ======================================================
+// =====================================================
+// CAMPAIGN STATUS
+// =====================================================
+
+function statusClass(status) {
+  const value = String(status || "").toLowerCase();
+
+  if (
+    ["active", "completed"].includes(value)
+  ) {
+    return "success";
+  }
+
+  if (
+    [
+      "paused",
+      "pending",
+      "insufficient_funds"
+    ].includes(value)
+  ) {
+    return "warning";
+  }
+
+  if (
+    [
+      "failed",
+      "cancelled",
+      "canceled"
+    ].includes(value)
+  ) {
+    return "danger";
+  }
+
+  return "";
+}
+
+// =====================================================
+// RENDER CAMPAIGNS
+// =====================================================
 
 export function renderCampaigns(
   campaigns,
-  root = document.querySelector("[data-ab-campaign-list]")
+  root = document.querySelector(
+    "[data-ab-campaign-list]"
+  )
 ) {
   if (!root) return;
 
   root.replaceChildren();
 
-  if (!campaigns.length) {
+  if (!Array.isArray(campaigns) || !campaigns.length) {
     const empty = document.createElement("div");
 
     empty.className = "ab-empty";
-    empty.textContent = "You have no Auto Buy campaigns yet.";
+    empty.textContent =
+      "You have no Auto Buy campaigns yet.";
 
     root.append(empty);
-
     return;
   }
 
@@ -402,10 +574,7 @@ export function renderCampaigns(
     const card = document.createElement("article");
     card.className = "ab-campaign-card";
 
-    // --------------------------------------------------
-    // Campaign heading.
-    // --------------------------------------------------
-
+    // Header
     const head = document.createElement("div");
     head.className = "ab-campaign-head";
 
@@ -413,7 +582,6 @@ export function renderCampaigns(
 
     const name = document.createElement("div");
     name.className = "ab-campaign-name";
-
     name.textContent =
       campaign.name ||
       campaign.serviceName ||
@@ -422,87 +590,108 @@ export function renderCampaigns(
     const detail = document.createElement("div");
     detail.className = "ab-campaign-detail";
 
-    detail.textContent =
-      `${campaign.platformId || ""} · ${campaign.targetUrl || ""}`;
+    detail.textContent = [
+      campaign.platformName || campaign.platformId || "",
+      campaign.targetUrl || ""
+    ].filter(Boolean).join(" · ");
 
     identity.append(name, detail);
 
     const status = document.createElement("span");
+    status.className =
+      `ab-status ${statusClass(campaign.status)}`;
 
-    status.className = `ab-status ${statusClass(campaign.status)}`;
-    status.textContent = campaign.status || "Unknown";
+    status.textContent =
+      campaign.status || "Unknown";
 
     head.append(identity, status);
 
-    // --------------------------------------------------
-    // Progress.
-    // --------------------------------------------------
+    // Progress
+    const completed = Number(
+      campaign.completedQuantity || 0
+    );
 
-    const completed = Number(campaign.completedQuantity || 0);
-    const total = Number(campaign.totalQuantity || 0);
+    const total = Number(
+      campaign.totalQuantity || 0
+    );
+
+    const remaining = Number(
+      campaign.remainingQuantity ??
+      Math.max(0, total - completed)
+    );
 
     const progress = document.createElement("div");
     progress.className = "ab-progress";
 
     const bar = document.createElement("span");
 
-    bar.style.width =
-      `${total ? Math.min(100, completed / total * 100) : 0}%`;
+    const percentage = total > 0
+      ? Math.min(100, Math.max(0, completed / total * 100))
+      : 0;
+
+    bar.style.width = `${percentage}%`;
 
     progress.append(bar);
 
-    // --------------------------------------------------
-    // Metrics.
-    // --------------------------------------------------
-
+    // Metrics
     const metrics = document.createElement("div");
     metrics.className = "ab-campaign-metrics";
 
     const metricItems = [
-      ["Completed", completed],
-      [
-        "Remaining",
-        Number(
-          campaign.remainingQuantity ??
-          Math.max(0, total - completed)
-        )
-      ],
-      [
-        "Next run",
-        campaign.nextExecutionAt
-          ? new Date(campaign.nextExecutionAt).toLocaleString()
+      {
+        label: "Completed",
+        value: completed
+      },
+      {
+        label: "Remaining",
+        value: remaining
+      },
+      {
+        label: "Next run",
+        value: campaign.nextExecutionAt
+          ? new Date(
+              campaign.nextExecutionAt
+            ).toLocaleString()
           : "—"
-      ]
+      }
     ];
 
-    metricItems.forEach(([label, value]) => {
+    metricItems.forEach(item => {
       const box = document.createElement("div");
       box.className = "ab-campaign-metric";
 
       const strong = document.createElement("strong");
-      strong.textContent = String(value);
+      strong.textContent = String(item.value);
 
       const span = document.createElement("span");
-      span.textContent = label;
+      span.textContent = item.label;
 
       box.append(strong, span);
       metrics.append(box);
     });
 
-    // --------------------------------------------------
-    // Campaign actions.
-    // --------------------------------------------------
-
+    // Actions
     const actions = document.createElement("div");
     actions.className = "ab-campaign-actions";
 
-    const allowed = campaign.status === "active"
-      ? ["pause", "cancel"]
-      : ["paused", "insufficient_funds"].includes(campaign.status)
-        ? ["resume", "cancel"]
-        : [];
+    const campaignStatus = String(
+      campaign.status || ""
+    ).toLowerCase();
 
-    allowed.forEach(action => {
+    let allowedActions = [];
+
+    if (campaignStatus === "active") {
+      allowedActions = ["pause", "cancel"];
+    } else if (
+      [
+        "paused",
+        "insufficient_funds"
+      ].includes(campaignStatus)
+    ) {
+      allowedActions = ["resume", "cancel"];
+    }
+
+    allowedActions.forEach(action => {
       const button = document.createElement("button");
 
       button.type = "button";
@@ -512,7 +701,8 @@ export function renderCampaigns(
         : "ab-btn ab-btn-secondary";
 
       button.textContent =
-        action[0].toUpperCase() + action.slice(1);
+        action.charAt(0).toUpperCase() +
+        action.slice(1);
 
       button.dataset.abAction = action;
       button.dataset.campaignId = campaign.id;
@@ -520,51 +710,49 @@ export function renderCampaigns(
       actions.append(button);
     });
 
-    card.append(head, progress, metrics, actions);
+    card.append(
+      head,
+      progress,
+      metrics,
+      actions
+    );
 
     root.append(card);
   });
 }
 
-// ======================================================
-// 10. CAMPAIGN STATUS CLASS
-// ======================================================
-
-function statusClass(status) {
-  if (["active", "completed"].includes(status)) {
-    return "success";
-  }
-
-  if (
-    ["paused", "pending", "insufficient_funds"].includes(status)
-  ) {
-    return "warning";
-  }
-
-  if (["failed", "cancelled"].includes(status)) {
-    return "danger";
-  }
-
-  return "";
-}
-
-// ======================================================
-// 11. BIND CAMPAIGN FORM
-// ======================================================
+// =====================================================
+// BIND CAMPAIGN FORM
+// =====================================================
 
 export function bindCampaignForm(
-  form = document.querySelector("[data-ab-campaign-form]")
+  form = document.querySelector(
+    "[data-ab-campaign-form]"
+  )
 ) {
   if (!form) return;
 
-  // --------------------------------------------------
-  // Update campaign estimate.
-  // --------------------------------------------------
+  // Prevent duplicate event listeners.
+  if (form.dataset.abCampaignBound === "true") {
+    return;
+  }
+
+  form.dataset.abCampaignBound = "true";
+
+  const submitButton = form.querySelector(
+    '[type="submit"]'
+  );
+
+  // ---------------------------------------------------
+  // Update calculation when form values change.
+  // ---------------------------------------------------
 
   const updateEstimate = () => {
     const payload = readCampaignForm(form);
 
-    const service = getServiceById(payload.serviceId);
+    const service = getServiceById(
+      payload.serviceId
+    );
 
     const result = calculateCampaign({
       ...payload,
@@ -580,56 +768,139 @@ export function bindCampaignForm(
   form.addEventListener("input", updateEstimate);
   form.addEventListener("change", updateEstimate);
 
-  // --------------------------------------------------
+  // ---------------------------------------------------
   // Submit campaign.
-  // --------------------------------------------------
+  // ---------------------------------------------------
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const button = form.querySelector('[type="submit"]');
-
-    const message = form.querySelector(
-      "[data-ab-form-message]"
-    );
-
     try {
-      if (button) {
-        button.disabled = true;
+      if (submitButton) {
+        submitButton.disabled = true;
       }
+
+      showCampaignMessage(
+        form,
+        "Creating your campaign...",
+        "info"
+      );
 
       const payload = readCampaignForm(form);
 
       const campaign = await createCampaign(payload);
 
-      if (message) {
-        message.className = "ab-message success";
+      showCampaignMessage(
+        form,
+        `Campaign ${campaign.id} created successfully.`,
+        "success"
+      );
 
-        message.textContent =
-          `Campaign ${campaign.id} created successfully.`;
-      }
-
-      // Clear the form and validation state after success.
       form.reset();
 
-      setValidatedTarget(null);
+      clearValidatedTarget();
 
       updateEstimate();
 
-      await loadCampaigns({ force: true });
+      await loadCampaigns({
+        force: true
+      });
 
     } catch (error) {
-      if (message) {
-        message.className = "ab-message error";
-
-        message.textContent =
-          error?.message || "Could not create the campaign.";
-      }
+      showCampaignMessage(
+        form,
+        error?.message ||
+          "Unable to create your campaign. Please try again.",
+        "error"
+      );
 
     } finally {
-      if (button) {
-        button.disabled = false;
+      if (submitButton) {
+        submitButton.disabled = false;
       }
     }
   });
+
+  updateEstimate();
+}
+
+// =====================================================
+// BIND CAMPAIGN ACTION BUTTONS
+// =====================================================
+
+export function bindCampaignActions(
+  root = document.querySelector(
+    "[data-ab-campaign-list]"
+  )
+) {
+  if (!root) return;
+
+  if (root.dataset.abActionsBound === "true") {
+    return;
+  }
+
+  root.dataset.abActionsBound = "true";
+
+  root.addEventListener("click", async event => {
+    const button = event.target.closest(
+      "[data-ab-action]"
+    );
+
+    if (!button || !root.contains(button)) {
+      return;
+    }
+
+    const action = button.dataset.abAction;
+    const campaignId = button.dataset.campaignId;
+
+    if (!campaignId || !action) return;
+
+    const originalText = button.textContent;
+
+    try {
+      button.disabled = true;
+      button.textContent = "Please wait...";
+
+      await updateCampaignAction(
+        campaignId,
+        action
+      );
+
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = originalText;
+
+      console.error(
+        `Campaign ${action} failed:`,
+        error
+      );
+
+      alert(
+        error?.message ||
+        `Unable to ${action} this campaign.`
+      );
+    }
+  });
+}
+
+// =====================================================
+// INITIALIZE CAMPAIGN MODULE
+// =====================================================
+
+export function initializeCampaigns() {
+  const form = document.querySelector(
+    "[data-ab-campaign-form]"
+  );
+
+  const list = document.querySelector(
+    "[data-ab-campaign-list]"
+  );
+
+  if (form) {
+    bindCampaignForm(form);
+  }
+
+  if (list) {
+    bindCampaignActions(list);
+  }
 }
