@@ -11,11 +11,16 @@ const COUNTDOWN_INTERVAL = 1000;
 
 function getTimestamp(value) {
   if (typeof value === "number" && Number.isFinite(value)) {
-    return value;
+    return value > 0 && value < 100000000000
+      ? value * 1000
+      : value;
   }
 
   if (typeof value === "string" && /^\d+$/.test(value.trim())) {
-    return Number(value);
+    const numeric = Number(value);
+    return numeric > 0 && numeric < 100000000000
+      ? numeric * 1000
+      : numeric;
   }
 
   const parsed = new Date(value).getTime();

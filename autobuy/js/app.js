@@ -29,6 +29,10 @@ const $ = (selector, root = document) => root.querySelector(selector);
 let servicePickerSequence = 0;
 let dashboardLoadSequence = 0;
 let schedulerStarted = false;
+let campaignRefreshTimer = null;
+let campaignRefreshInFlight = false;
+
+const CAMPAIGN_REFRESH_INTERVAL = 15000;
 
 // ======================================================
 // PLATFORM OPTIONS
@@ -373,6 +377,25 @@ function bindActions() {
 // DASHBOARD DATA
 // ======================================================
 
+function startCampaignCardRefresh() {
+  if (campaignRefreshTimer) {
+    clearInterval(campaignRefreshTimer);
+  }
+
+  campaignRefreshTimer = setInterval(async () => {
+    if (campaignRefreshInFlight) return;
+
+    campaignRefreshInFlight = true;
+    try {
+      await loadCampaigns({ force: true });
+    } catch (error) {
+      showError(error);
+    } finally {
+      campaignRefreshInFlight = false;
+    }
+  }, CAMPAIGN_REFRESH_INTERVAL);
+}
+
 async function loadDashboardData() {
   const currentSequence = ++dashboardLoadSequence;
 
@@ -465,6 +488,7 @@ async function start() {
     // Start the countdown independently of other dashboard requests.
     if (!schedulerStarted) {
       startSchedulerDisplay();
+      startCampaignCardRefresh();
       schedulerStarted = true;
     }
 

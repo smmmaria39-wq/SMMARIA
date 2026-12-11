@@ -113,6 +113,41 @@ function formatExecutionDate(value) {
   return new Date(timestamp).toLocaleString();
 }
 
+function formatExecutionCountdown(value) {
+  const timestamp = normalizeTimestamp(value);
+  if (!timestamp) return "Schedule unavailable";
+
+  const difference = timestamp - Date.now();
+  if (difference <= 0) return "Due now — waiting for execution";
+
+  const totalSeconds = Math.floor(difference / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const parts = [];
+
+  if (days) parts.push(`${days}d`);
+  if (hours || days) parts.push(`${hours}h`);
+  if (minutes || hours || days) parts.push(`${minutes}m`);
+  parts.push(`${seconds}s`);
+
+  return `Runs in ${parts.join(" ")}`;
+}
+
+function isExpiredCancelledCampaign(campaign, now = Date.now()) {
+  const status = String(campaign.status || "").toLowerCase();
+  if (status !== "cancelled" && status !== "canceled") return false;
+
+  const cancelledAt = normalizeTimestamp(
+    campaign.cancelledAt ?? campaign.updatedAt ?? campaign.createdAt
+  );
+
+  // If an old record has no usable timestamp, leave it visible rather than
+  // accidentally hiding it without being able to establish its age.
+  return cancelledAt !== null && now - cancelledAt >= 7 * 24 * 60 * 60 * 1000;
+}
+
 function executionStatusClass(status) {
   const value = String(status || "").toLowerCase();
 
@@ -686,7 +721,7 @@ export async function loadCampaigns({ force = false } = {}) {
 
   campaignCache = list
     .map(normalizeCampaign)
-    .filter(item => item.id);
+    .filter(item => item.id && !isExpiredCancelledCampaign(item));
 
   // Execution loading is separate so a temporary
   // execution endpoint failure does not hide campaigns.
@@ -915,10 +950,14 @@ export function renderCampaigns(
         value: remaining
       },
       {
-        label: "Next run",
+        label: "Next execution",
         value: campaign.nextExecutionAt
           ? formatExecutionDate(campaign.nextExecutionAt)
-          : "—"
+          : (campaign.activeExecutionId
+              ? "Execution in progress"
+              : (String(campaign.status).toLowerCase() === "active"
+                  ? "Waiting for schedule"
+                  : "—"))
       }
     ];
 
@@ -933,6 +972,19 @@ export function renderCampaigns(
       span.textContent = item.label;
 
       box.append(strong, span);
+
+      if (item.label === "Next execution" && campaign.nextExecutionAt) {
+        const countdown = document.createElement("small");
+        countdown.className = "ab-campaign-countdown ab-muted";
+        countdown.dataset.abCountdown = String(
+          normalizeTimestamp(campaign.nextExecutionAt)
+        );
+        countdown.textContent = formatExecutionCountdown(
+          campaign.nextExecutionAt
+        );
+        box.append(countdown);
+      }
+
       metrics.append(box);
     });
 
