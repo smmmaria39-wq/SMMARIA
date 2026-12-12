@@ -585,3 +585,15 @@ html[data-theme="dark"] .auth-card {
     width: max-content;
     align-content: start;
 }
+
+/* Layout resilience for narrow screens and variable content. */
+.app-container, .main-wrapper, .content-area { min-width: 0; }
+.content-area { width: 100%; padding-inline: var(--content-gutter, 16px); }
+.page-header { min-width: 0; flex-wrap: wrap; gap: var(--spacing-sm); }
+.page-title { overflow-wrap: break-word; }
+@media (max-width: 768px) {
+    .content-area { padding-inline: 14px; }
+    .page-header { align-items: flex-start; }
+    .auth-container { width: min(100% - 28px, 480px); }
+}
+

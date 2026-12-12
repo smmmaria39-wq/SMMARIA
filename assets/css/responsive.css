@@ -1101,3 +1101,17 @@ textarea:focus {
     }
 }
 
+/* Final responsive safeguards. Prefer local overflow handling over forced wrapping. */
+html, body { max-width: 100%; }
+body { overflow-x: clip; }
+:where(p, span, td, th, div, code) { overflow-wrap: break-word; }
+:where(input, select, textarea, button) { max-width: 100%; }
+.table-responsive, .code-block, pre { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+@media (max-width: 768px) {
+    .content-area, .main-wrapper, .page-content { min-width: 0; }
+    .table-responsive { max-width: 100%; }
+    .mobile-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .modal-overlay { padding: max(12px, env(safe-area-inset-top, 0px)) 12px max(12px, env(safe-area-inset-bottom, 0px)); }
+    .modal { max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow: auto; }
+}
+

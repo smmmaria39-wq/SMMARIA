@@ -1168,4 +1168,19 @@ html[data-theme="dark"] .content-area .stats-grid > .stat-card:not(:nth-child(6)
     }
 }
 
+/* Dashboard content resilience; existing component hooks remain unchanged. */
+.services-grid, .wallet-grid, .invoice-grid, .affiliate-grid { min-width: 0; }
+.service-card, .balance-card, .settings-card, .invoice-card, .affiliate-link-card { min-width: 0; }
+.service-card__title, .service-card__desc { overflow-wrap: anywhere; }
+.balance-card__amount { font-size: clamp(1.65rem, 4vw, var(--fs-4xl)); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.inbox-layout { min-width: 0; }
+.chat-message { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 768px) {
+    .services-grid, .invoice-grid, .affiliate-grid { grid-template-columns: minmax(0, 1fr); }
+    .filter-grid { grid-template-columns: minmax(0, 1fr); }
+    .inbox-layout { height: auto; min-height: 0; }
+    .chat-message { max-width: 90%; }
+    .settings-card { flex-direction: column; }
+    .settings-content { padding: 16px; }
+}
 

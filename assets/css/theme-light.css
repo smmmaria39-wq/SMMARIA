@@ -23,3 +23,8 @@ html[data-theme="light"] {
  --sidebar-text-active: #FFFFFF;
  --sidebar-hover: rgba(255, 255, 255, 0.05);
 }
+
+/* Light theme form-control and native UI synchronization. */
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="light"] :where(input, select, textarea) { color-scheme: light; }
+

@@ -58,3 +58,16 @@
     justify-content: flex-end;
     gap: var(--spacing-sm);
 }
+
+/* Modal viewport, keyboard and small-screen refinements. */
+.modal-overlay { overscroll-behavior: contain; }
+.modal { min-width: 0; max-height: calc(100dvh - 32px); overflow: auto; }
+.modal__header, .modal__footer { gap: var(--spacing-sm); flex-wrap: wrap; }
+.modal__title { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+    .modal-overlay { align-items: flex-end; padding: 12px 10px max(10px, env(safe-area-inset-bottom, 0px)); }
+    .modal { width: 100%; max-width: none; max-height: 90dvh; border-radius: 18px 18px 12px 12px; }
+    .modal__header, .modal__body, .modal__footer { padding: 16px; }
+    .modal__footer > .btn { flex: 1 1 auto; }
+}
+

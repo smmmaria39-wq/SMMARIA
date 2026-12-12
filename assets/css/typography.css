@@ -248,3 +248,13 @@ html[data-theme="dark"] .text-link:hover {
         transition: none !important;
     }
 }
+
+/* Readability refinements without changing existing utility classes. */
+:where(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
+:where(p, li) { text-wrap: pretty; }
+code, pre, .code-block { font-variant-ligatures: none; }
+@media (max-width: 480px) {
+    .text-display { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+    .text-page-title { font-size: clamp(1.35rem, 5vw, 1.8rem); }
+}
+

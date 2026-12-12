@@ -155,3 +155,10 @@
         font-size: 13px;
     }
 }
+
+/* Updates page media and modal viewport refinements. */
+#updates-page { min-width: 0; }
+#updates-page :where(img, video) { max-width: 100%; height: auto; }
+#updates-page .up-dialog { overscroll-behavior: contain; }
+@media (max-width: 480px) { #updates-page .up-dialog { max-height: 90dvh; padding: 18px; } }
+

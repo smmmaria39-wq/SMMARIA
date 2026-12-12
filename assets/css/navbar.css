@@ -1378,3 +1378,15 @@
 .ads-continue-btn:hover {
     background: #4338ca;
 }
+
+/* Navbar sizing, focus and safe-area refinements. */
+.navbar { min-width: 0; }
+.navbar__left, .navbar__right { min-width: 0; }
+.navbar__icon-btn, .navbar__toggle { flex: 0 0 auto; }
+.navbar__search-input { min-width: 0; }
+.navbar__profile { min-width: 0; }
+@media (max-width: 768px) {
+    .navbar { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+    .profile__info { min-width: 0; }
+}
+

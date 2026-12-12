@@ -109,3 +109,10 @@
     color: var(--text-muted);
     white-space: nowrap;
 }
+
+/* Orders page content resilience. */
+.orders-page, .orders-toolbar, .order-details { min-width: 0; }
+.orders-toolbar { flex-wrap: wrap; }
+.order-details { overflow-wrap: break-word; }
+@media (max-width: 600px) { .orders-toolbar > * { min-width: 0; max-width: 100%; } }
+
