@@ -1005,3 +1005,99 @@ textarea:focus {
     gap: 10px !important;
   }
 }
+
+/* ==========================================================
+   SMMARIA RESPONSIVE FIXES
+   Dashboard wallet layout compatibility
+   ========================================================== */
+
+/* Preserve the custom dashboard wallet layout */
+.dashboard-overview {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Keep the wallet card as one complete component */
+.dashboard-overview .wallet-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Protect wallet figures from generic mobile truncation */
+.dashboard-overview .wallet-card__balance {
+    max-width: 100%;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere;
+}
+
+/* Preserve Total Spent and Total Orders */
+.dashboard-overview .wallet-card__metric {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.dashboard-overview .wallet-card__metric .stat-card__value {
+    max-width: 100%;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere;
+}
+
+/* Allow metric labels to wrap */
+.dashboard-overview .wallet-card__metric .stat-card__label {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
+/* Protect the Add Funds button */
+.dashboard-overview .wallet-card__add-funds {
+    min-width: 0;
+    max-width: 100%;
+    white-space: nowrap;
+}
+
+/* Keep the three order status cards in one row */
+@media (max-width: 768px) {
+    .dashboard-overview > .stats-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        width: 100%;
+    }
+
+    .dashboard-overview > .stats-grid > .stat-card {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .dashboard-overview > .stats-grid .stat-card__label {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }
+
+    .dashboard-overview > .stats-grid .stat-card__value {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Smaller phones */
+@media (max-width: 360px) {
+    .dashboard-overview > .stats-grid {
+        gap: 7px !important;
+    }
+
+    .dashboard-overview > .stats-grid > .stat-card {
+        padding: 9px !important;
+    }
+}
+
