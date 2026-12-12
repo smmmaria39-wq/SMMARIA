@@ -358,11 +358,3 @@
         background: var(--bg-input, #f0f0f0);
     }
 }
-
-/* Respect reduced-motion preferences for animation utility classes. */
-@media (prefers-reduced-motion: reduce) {
-    .animate-fade-in, .animate-slide-in-left, .animate-page-enter, .animate-card-enter,
-    .modal-overlay.active .modal, .toast { animation: none !important; }
-    .btn, .mobile-nav__link, .sidebar { transition-duration: .01ms !important; }
-}
-

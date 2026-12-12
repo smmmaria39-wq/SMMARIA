@@ -73,16 +73,3 @@ table {
         scroll-behavior: auto !important;
     }
 }
-
-/* Cross-browser and mobile interaction refinements. */
-html { min-height: 100%; scroll-padding-top: calc(var(--navbar-height, 70px) + 16px); }
-body { min-width: 320px; overflow-wrap: break-word; }
-button, input, select, textarea { min-width: 0; }
-button { touch-action: manipulation; }
-img, video { height: auto; }
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-gold, #f5a623);
-    outline-offset: 3px;
-}
-::selection { background: rgba(245, 166, 35, .22); color: inherit; }
-

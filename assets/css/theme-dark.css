@@ -32,8 +32,3 @@ html[data-theme="dark"] {
     --sidebar-text-active: #fff;
     --sidebar-hover: #1A1A1A;
 }
-
-/* Dark theme form-control and native UI synchronization. */
-html[data-theme="dark"] { color-scheme: dark; }
-html[data-theme="dark"] :where(input, select, textarea) { color-scheme: dark; }
-

@@ -88,11 +88,3 @@ html[data-theme="dark"] .btn--outline:hover {
 .btn-icon--outline {
     border: 1px solid var(--border-color);
 }
-
-/* Button interaction and disabled-state consistency. */
-.btn, .btn-icon { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.btn { min-height: 40px; text-decoration: none; }
-.btn:focus-visible, .btn-icon:focus-visible { outline: 3px solid rgba(var(--color-gold-rgb, 245,166,35), .32); outline-offset: 2px; }
-.btn:disabled, .btn[aria-disabled="true"] { pointer-events: none; }
-@media (max-width: 480px) { .btn--block-mobile { width: 100%; } }
-

@@ -42,8 +42,3 @@
 .chart-bar:hover {
     opacity: 1;
 }
-
-/* Charts should shrink within cards instead of forcing page overflow. */
-.chart-card, .chart-container, .chart-placeholder { min-width: 0; max-width: 100%; }
-.chart-container { overflow: hidden; }
-

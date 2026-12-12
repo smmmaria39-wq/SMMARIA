@@ -518,22 +518,3 @@ a:focus-visible {
         padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
     }
 }
-
-/* Consistent card surfaces and fluid stat sizing. */
-.card, .stat-card, .chart-card, .quick-actions-card, .table-card {
-    min-width: 0;
-    background: var(--bg-card);
-    border-color: var(--border-color);
-    box-shadow: var(--shadow-card, var(--shadow-sm));
-}
-.card { overflow: clip; }
-.stat-card { border: 1px solid var(--border-color); border-radius: var(--radius-lg); }
-.stat-card__value { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-.stat-card__icon { flex: 0 0 auto; }
-@media (max-width: 480px) {
-    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .stat-card { padding: 13px; }
-    .stat-card__value { font-size: clamp(1.1rem, 5vw, 1.5rem); }
-    .card__header { padding: 14px 16px; flex-wrap: wrap; }
-}
-

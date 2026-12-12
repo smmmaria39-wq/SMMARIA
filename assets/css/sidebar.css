@@ -212,14 +212,3 @@ html[data-theme="dark"]
     display: none !important;
   }
 }
-
-/* Drawer accessibility and touch refinements. */
-.sidebar { overscroll-behavior: contain; scrollbar-gutter: stable; }
-.sidebar__link { min-height: 42px; }
-.sidebar__link:focus-visible, .sidebar__collapse-btn:focus-visible { outline-offset: -2px; }
-.sidebar-overlay { touch-action: manipulation; }
-@media (max-width: 768px) {
-    .sidebar { padding-bottom: calc(16px + var(--safe-area-bottom, 0px)); }
-    .sidebar__nav { -webkit-overflow-scrolling: touch; }
-}
-

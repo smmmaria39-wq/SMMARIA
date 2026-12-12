@@ -400,13 +400,3 @@
     0% { background-position: 200% 0; }
     100% { background-position: -200% 0; }
 }
-
-/* Toast and announcement safe-area positioning. */
-.toast-container { max-width: min(420px, calc(100vw - 24px)); }
-.toast { min-width: 0; overflow-wrap: break-word; }
-.announcement-bar { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
-@media (max-width: 600px) {
-    .toast-container { top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; left: 12px; width: auto; }
-    .toast { width: 100%; }
-}
-

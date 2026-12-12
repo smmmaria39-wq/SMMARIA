@@ -227,9 +227,3 @@
 .chat-composer .form-input {
     flex: 1;
 }
-
-/* Support content and ticket controls on mobile. */
-.support-container, .support-card, .ticket-form { min-width: 0; }
-.support-container img { max-width: 100%; height: auto; }
-@media (max-width: 600px) { .support-container { width: 100%; } .ticket-form .btn { width: 100%; } }
-

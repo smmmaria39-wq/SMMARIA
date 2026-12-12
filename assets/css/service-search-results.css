@@ -303,9 +303,3 @@
         }
     }
 }
-
-/* Search results layout resilience and focus visibility. */
-.service-search-results, .service-search-result { min-width: 0; }
-.service-search-result :where(h2, h3, p, span) { overflow-wrap: break-word; }
-.service-search-result:focus-within { outline: 2px solid var(--color-gold); outline-offset: 2px; }
-
