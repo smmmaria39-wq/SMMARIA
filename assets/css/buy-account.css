@@ -1101,3 +1101,291 @@
     }
 }
 
+/* =========================================================
+   SMMARIA MARKETPLACE — COMPLETE LIGHT THEME
+   Fixes dark account cards, invisible descriptions and search
+   ========================================================= */
+
+html[data-theme="light"] {
+    --market-gold: #d99016;
+    --market-navy: #f1f5fb;
+    --market-card: #ffffff;
+    --market-card-hover: #f8faff;
+    --market-border: #e1e7ef;
+    --market-text: #182338;
+    --market-muted: #64748b;
+    --market-green: #059669;
+}
+
+/* ACCOUNT CARDS */
+
+html[data-theme="light"] .account-card {
+    background: linear-gradient(145deg, #ffffff, #f8faff) !important;
+    border: 1px solid #dce3ed !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.045);
+}
+
+html[data-theme="light"] .account-card:hover {
+    background: #ffffff !important;
+    border-color: #e4ad4c !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .account-card__platform {
+    color: #172338 !important;
+}
+
+html[data-theme="light"] .account-card__username {
+    color: #bd790d !important;
+}
+
+/* ACCOUNT SPECIFICATIONS */
+
+html[data-theme="light"] .account-card__specs {
+    color: #64748b !important;
+    border-top-color: #e6ebf2 !important;
+    border-bottom-color: #e6ebf2 !important;
+}
+
+html[data-theme="light"] .account-card__specs li span {
+    color: #64748b !important;
+}
+
+html[data-theme="light"] .account-card__specs strong {
+    color: #1e293b !important;
+}
+
+/* DESCRIPTION — IMPORTANT READABILITY FIX */
+
+html[data-theme="light"] .account-card__description,
+html[data-theme="light"] .account-description,
+html[data-theme="light"] .description-content,
+html[data-theme="light"] .account-card [class*="description"] {
+    color: #334155 !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* Description paragraphs and text */
+html[data-theme="light"] .account-card__description p,
+html[data-theme="light"] .account-description p,
+html[data-theme="light"] .description-content p,
+html[data-theme="light"] .account-card [class*="description"] p {
+    color: #334155 !important;
+    opacity: 1 !important;
+    line-height: 1.85;
+}
+
+/* Description headings */
+html[data-theme="light"] .account-card__description h1,
+html[data-theme="light"] .account-card__description h2,
+html[data-theme="light"] .account-card__description h3,
+html[data-theme="light"] .account-description h1,
+html[data-theme="light"] .account-description h2,
+html[data-theme="light"] .account-description h3,
+html[data-theme="light"] .description-content h1,
+html[data-theme="light"] .description-content h2,
+html[data-theme="light"] .description-content h3 {
+    color: #172338 !important;
+}
+
+/* Bold description text */
+html[data-theme="light"] .account-card__description strong,
+html[data-theme="light"] .account-description strong,
+html[data-theme="light"] .description-content strong {
+    color: #111827 !important;
+}
+
+/* Description lists */
+html[data-theme="light"] .account-card__description li,
+html[data-theme="light"] .account-description li,
+html[data-theme="light"] .description-content li {
+    color: #334155 !important;
+}
+
+/* Description links */
+html[data-theme="light"] .account-card__description a,
+html[data-theme="light"] .account-description a,
+html[data-theme="light"] .description-content a {
+    color: #a66a08 !important;
+}
+
+/* SEARCH BAR */
+
+html[data-theme="light"] .account-search-box {
+    background: #ffffff !important;
+    border: 1px solid #dce3ed !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+}
+
+html[data-theme="light"] .account-search-box input {
+    color: #172338 !important;
+    background: transparent !important;
+}
+
+html[data-theme="light"] .account-search-box input::placeholder {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="light"] .account-search-status {
+    color: #64748b !important;
+}
+
+/* FILTER SIDEBAR */
+
+html[data-theme="light"] .marketplace-filters {
+    background: #ffffff !important;
+    border-color: #e1e7ef !important;
+}
+
+html[data-theme="light"] .marketplace-filters h3 {
+    color: #172338 !important;
+}
+
+html[data-theme="light"] .filter-group label {
+    color: #64748b !important;
+}
+
+html[data-theme="light"] .marketplace-filters input,
+html[data-theme="light"] .marketplace-filters select {
+    color: #172338 !important;
+    background: #f8fafc !important;
+    border-color: #dce3ed !important;
+}
+
+html[data-theme="light"] .marketplace-filters select option {
+    color: #172338 !important;
+    background: #ffffff !important;
+}
+
+/* CATEGORY CARDS */
+
+html[data-theme="light"] .category-card {
+    background: #ffffff !important;
+    border-color: #e1e7ef !important;
+}
+
+html[data-theme="light"] .category-card:hover {
+    background: #f8faff !important;
+    border-color: #d99a2b !important;
+}
+
+html[data-theme="light"] .category-card.is-active {
+    background: #fff8e9 !important;
+    border-color: #e0a12e !important;
+}
+
+html[data-theme="light"] .category-card__name {
+    color: #172338 !important;
+}
+
+html[data-theme="light"] .category-card__count {
+    color: #64748b !important;
+}
+
+/* PROMOTIONAL CARDS */
+
+html[data-theme="light"] .promo-card {
+    background: linear-gradient(135deg, #ffffff, #f8fafc) !important;
+    border-color: #e1e7ef !important;
+}
+
+html[data-theme="light"] .promo-title {
+    color: #172338 !important;
+}
+
+html[data-theme="light"] .promo-text {
+    color: #64748b !important;
+}
+
+/* EMPTY SEARCH RESULTS */
+
+html[data-theme="light"] .marketplace-empty-state {
+    color: #64748b !important;
+    background: #ffffff !important;
+    border-color: #e1e7ef !important;
+}
+
+html[data-theme="light"] .marketplace-empty-state h3 {
+    color: #172338 !important;
+}
+
+/* ACCOUNT PRICE */
+
+html[data-theme="light"] .account-card__price {
+    color: #c4810c !important;
+}
+
+/* KEEP PURCHASE BUTTONS STRONG AND READABLE */
+
+html[data-theme="light"] .account-card button,
+html[data-theme="light"] .account-card .btn,
+html[data-theme="light"] .account-card .btn-primary,
+html[data-theme="light"] .account-card__footer a {
+    color: #ffffff !important;
+    background: #142b68 !important;
+    border-color: #24458f !important;
+}
+
+html[data-theme="light"] .account-card button:hover,
+html[data-theme="light"] .account-card .btn:hover,
+html[data-theme="light"] .account-card .btn-primary:hover,
+html[data-theme="light"] .account-card__footer a:hover {
+    background: #1d3c85 !important;
+}
+
+/* PURCHASE INFORMATION */
+
+html[data-theme="light"] .purchase-info {
+    color: #172338 !important;
+    background: #f8fafc !important;
+    border-color: #e1e7ef !important;
+}
+
+/* EMAIL CATEGORY SECTION */
+
+html[data-theme="light"] .email-category-group {
+    background: #fffaf0 !important;
+    border-color: #f0dfbd !important;
+}
+
+/* SKELETON LOADING */
+
+html[data-theme="light"] .category-skeleton,
+html[data-theme="light"] .account-skeleton {
+    background: #ffffff !important;
+    border-color: #e1e7ef !important;
+}
+
+html[data-theme="light"] .skeleton-line,
+html[data-theme="light"] .skeleton-category-icon,
+html[data-theme="light"] .skeleton-account-avatar,
+html[data-theme="light"] .skeleton-account-badge,
+html[data-theme="light"] .skeleton-account-button {
+    background: linear-gradient(
+        90deg,
+        #e9edf3 25%,
+        #f5f7fa 50%,
+        #e9edf3 75%
+    ) !important;
+    background-size: 200% 100% !important;
+}
+
+/* LIGHT MODE MOBILE REFINEMENTS */
+
+@media (max-width: 768px) {
+    html[data-theme="light"] .account-card {
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    html[data-theme="light"] .account-card__description,
+    html[data-theme="light"] .account-description,
+    html[data-theme="light"] .description-content {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+}
+
+
