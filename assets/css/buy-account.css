@@ -921,3 +921,183 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* =====================================================
+   SMMARIA — ACCOUNT DESCRIPTION READABILITY
+   Structured typography, spacing and mobile wrapping
+   ===================================================== */
+
+/* Main description container */
+.account-card__description,
+.account-description,
+.description-content,
+.account-card [class*="description"] {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+
+    color: #dce5f2;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Description heading */
+.account-card__description h1,
+.account-card__description h2,
+.account-card__description h3,
+.account-description h1,
+.account-description h2,
+.account-description h3,
+.description-content h1,
+.description-content h2,
+.description-content h3 {
+    margin: 18px 0 9px;
+    color: #f5f7fc;
+    font-family: Poppins, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+/* First heading should not create excessive top spacing */
+.account-card__description h1:first-child,
+.account-card__description h2:first-child,
+.account-card__description h3:first-child,
+.account-description h1:first-child,
+.account-description h2:first-child,
+.account-description h3:first-child {
+    margin-top: 0;
+}
+
+/* Paragraph organisation */
+.account-card__description p,
+.account-description p,
+.description-content p {
+    margin: 0 0 13px;
+    color: #dce5f2;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.account-card__description p:last-child,
+.account-description p:last-child,
+.description-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Bold text */
+.account-card__description strong,
+.account-description strong,
+.description-content strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Lists */
+.account-card__description ul,
+.account-card__description ol,
+.account-description ul,
+.account-description ol,
+.description-content ul,
+.description-content ol {
+    display: grid;
+    gap: 8px;
+
+    margin: 10px 0 15px;
+    padding-left: 22px;
+
+    color: #dce5f2;
+    line-height: 1.75;
+}
+
+.account-card__description li,
+.account-description li,
+.description-content li {
+    padding-left: 3px;
+    margin: 0;
+}
+
+/* Links */
+.account-card__description a,
+.account-description a,
+.description-content a {
+    color: #f5b544;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(245, 181, 68, .4);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+/* Horizontal separators */
+.account-card__description hr,
+.account-description hr,
+.description-content hr {
+    margin: 15px 0;
+    border: 0;
+    border-top: 1px solid rgba(174, 187, 208, .18);
+}
+
+/* Keep long descriptions inside their cards */
+.account-card__description *,
+.account-description *,
+.description-content * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Mobile typography */
+@media (max-width: 768px) {
+    .account-card__description,
+    .account-description,
+    .description-content,
+    .account-card [class*="description"] {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .account-card__description p,
+    .account-description p,
+    .description-content p {
+        font-size: 13px;
+        line-height: 1.85;
+        margin-bottom: 12px;
+    }
+
+    .account-card__description h1,
+    .account-card__description h2,
+    .account-card__description h3,
+    .account-description h1,
+    .account-description h2,
+    .account-description h3 {
+        font-size: 14px;
+        margin-top: 16px;
+    }
+}
+
+/* Small screens */
+@media (max-width: 380px) {
+    .account-card__description,
+    .account-description,
+    .description-content {
+        font-size: 12.5px;
+        line-height: 1.8;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .account-card__description *,
+    .account-description *,
+    .description-content * {
+        scroll-behavior: auto;
+    }
+}
+
